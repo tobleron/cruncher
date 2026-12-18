@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRUNCHER — how the web app works internally</title>
+<style>
+  :root {
+    --bg: #0e1116;
+    --panel: #161b22;
+    --line: #2a313c;
+    --ink: #e6edf3;
+    --dim: #8b949e;
+    --accent: #58a6ff;
+    --good: #3fb950;
+    --warn: #d29922;
+    --hold: #6e7681;
+    --radius: 10px;
+    --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f6f8fa; --panel: #ffffff; --line: #d0d7de; --ink: #1f2328; --dim: #656d76; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans);
+    font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased;
+  }
+  header {
+    position: sticky; top: 0; z-index: 5; background: var(--panel);
+    border-bottom: 1px solid var(--line); padding: 18px 28px;
+  }
+  header h1 { margin: 0 0 4px; font-size: 20px; font-weight: 650; letter-spacing: -0.01em; }
+  header p { margin: 0; color: var(--dim); font-size: 13px; max-width: 78ch; }
+  .controls { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .controls button {
+    font: inherit; font-size: 12px; padding: 5px 12px; border-radius: 999px;
+    border: 1px solid var(--line); background: transparent; color: var(--dim); cursor: pointer;
+  }
+  .controls button:hover { color: var(--ink); border-color: var(--accent); }
+  main { max-width: 1180px; margin: 0 auto; padding: 26px 28px 80px; }
+
+  /* The spine: a root, then the branches hanging off it. */
+  .root {
+    background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent);
+    border-radius: var(--radius); padding: 16px 20px; margin-bottom: 26px;
+  }
+  .root h2 { margin: 0 0 6px; font-size: 17px; }
+  .root p { margin: 0; color: var(--dim); font-size: 13px; }
+
+  details { margin: 0 0 10px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+  details > summary {
+    cursor: pointer; list-style: none; padding: 12px 18px; display: flex; align-items: baseline; gap: 10px;
+    font-weight: 620; font-size: 15px;
+  }
+  details > summary::-webkit-details-marker { display: none; }
+  details > summary::before {
+    content: "▸"; color: var(--dim); font-size: 11px; transition: transform 0.15s ease;
+  }
+  details[open] > summary::before { transform: rotate(90deg); }
+  details > summary:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+  .branch { padding: 2px 18px 16px 40px; border-top: 1px solid var(--line); }
+
+  .note { color: var(--dim); font-size: 12.5px; font-weight: 400; margin-left: auto; text-align: right; }
+  .count {
+    font-family: var(--mono); font-size: 11px; color: var(--dim);
+    border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px;
+  }
+
+  /* A stage inside a branch. */
+  .stage { border-left: 2px solid var(--line); margin: 0 0 8px; padding-left: 14px; }
+  .stage > summary { padding: 8px 0; font-size: 14px; font-weight: 600; border: 0; background: none; }
+  .stage[open] > summary { background: none; }
+  .stage .body { padding: 0 0 12px; color: var(--dim); font-size: 13px; }
+  .stage .body p { margin: 0 0 6px; }
+
+  .chip {
+    display: inline-block; font-family: var(--mono); font-size: 11px; padding: 1px 7px;
+    border-radius: 6px; border: 1px solid var(--line); color: var(--dim); margin-right: 6px;
+  }
+  .chip.cost { color: var(--good); border-color: color-mix(in srgb, var(--good) 40%, var(--line)); }
+  .chip.art { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+  .chip.task { color: var(--dim); }
+  .chip.hold { color: var(--hold); }
+  .chip.warn { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 40%, var(--line)); }
+
+  .arrow { color: var(--dim); font-family: var(--mono); font-size: 11px; padding: 2px 0 2px 14px; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 30px; color: var(--dim); font-size: 12px; }
+  code { font-family: var(--mono); font-size: 0.92em; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>CRUNCHER — how the web app works internally</h1>
+  <p>
+    A free chat web app over the books already on the user's computer. Every stage is a Rust crate, every artefact is
+    a file on disk, and every figure below was measured over the stress library unless marked otherwise.
+    Written 2026-12-15 against <code>docs/plan-2026-12-15.md</code> → §2.
+  </p>
+  <div class="controls">
+    <button type="button" data-action="open">Expand every branch</button>
+    <button type="button" data-action="close">Collapse every branch</button>
+    <button type="button" data-action="open-stages">Expand every stage</button>
+  </div>
+</header>
+
+<main>
+  <div class="root">
+    <h2>The document arrives, and the answer leaves</h2>
+    <p>
+      The hard case is <strong>PDFs of old ebooks</strong> — scanned, blurred, non-Latin, figure-heavy. Every other
+      format arrives already structured. Accuracy is the objective, not a feature, so a job may take days:
+      <em>"TIME IS NOT AN ISSUE here because the first priority is ACCURACY … If it will take days SO BE IT."</em>
+    </p>
+  </div>
+
+  <details open>
+    <summary>1 · Take it in <span class="note">nothing is processed twice — a checksum decides</span></summary>
+    <div class="branch">
+      <details class="stage">
+        <summary>Check the archive <span class="chip task">archive</span></summary>
+        <div class="body">
+          <p>SHA-256 of the input, and the entry it names. Identical files produce identical entries; a modified file
+          gets a different checksum and is re-processed.</p>
+          <span class="chip art">archive/&lt;name&gt;_&lt;16 hex&gt;/</span>
+        </div>
+      </details>
+      <details class="stage">
+        <summary>Extract <span class="chip task">00249</span></summary>
+        <div class="body">
+          <p><strong>Pdfium in process</strong>, bound at runtime by <code>DATA_CRUNCHER_PDFIUM</code>. The Python
+          service is <strong>not in the production pipeline</strong> — it was the initial development measure, before
+          Pdfium was measured as good as it, and it now lives in <code>legacy/scripts/</code> as the reference the
+          parity jobs diff against, reached only by naming
+          <code>DATA_CRUNCHER_EXTRACTION_ENGINE=python</code>. DOCX / EPUB / HTML / plain text are read by the text
+          readers, which need no native library.</p>
+          <span class="chip art">extraction.json, schema-versioned</span>
+          <span class="chip cost">0.013 s a clean page</span>
+          <span class="chip cost warn">8.97 s a 72 ppi blur</span>
+        </div>
+      </details>
+      <details class="stage">
+        <summary>Route — which reader takes this page <span class="chip task">00264</span></summary>
+        <div class="body">
+          <p>The rule is programmatic and per page class, with no user intervention. A page can be routed to two legs
+          at once — a hard Latin page goes to OCR and vision because those are the two that tie on it
+          (<strong>0.896 against 0.894</strong>), so it appears in two phases.</p>
+          <span class="chip">CleanText → text layer only</span>
+          <span class="chip">ImageOnly → [OCR, vision]</span>
+          <span class="chip">FigureHeavy → [structure, vision]</span>
+          <span class="chip hold">NonLatin → vision, and nothing else takes it</span>
+        </div>
+      </details>
+    </div>
+  </details>
+
+  <details>
+    <summary>2 · Plan the run <span class="note">the reader is told before it starts, not after</span></summary>
+    <div class="branch">
+      <details class="stage">
+        <summary>Estimate <span class="chip task">00261</span></summary>
+        <div class="body">
+          <p>File size is the wrong predictor and page geometry is the right one: volume costs nothing
+          (39 883 pages with a text layer in 105 s) while a blur costs ~9 s a page.</p>
+          <span class="chip cost">844 pages / 68 chapters → 5 h 40 m</span>
+          <span class="chip warn">The Deep Self: estimated 1 h 6 m, measured 25 m 16 s — the estimate prices two
+            vision passes the run never made</span>
+        </div>
+      </details>
+      <details class="stage">
+        <summary>Schedule — a job is a queue of phases <span class="chip task">00274</span></summary>
+        <div class="body">
+          <p><strong>One resident model per book.</strong> So a leg is loaded once and drains exactly the pages that
+          need it, and every phase is resumable on its own.</p>
+          <p><strong>The hardware floor is 16 GB RAM and 6 GB VRAM</strong> — the reader's minimum, 2026-12-15, and
+          the reason the app is built for the least hardware first: most users can carry the small models on those
+          specs. <code>qwen4-35b-a3b</code> is the <em>escalation</em>, not the baseline — it becomes a must only if
+          accuracy turns out to require it, and that is not measured yet.</p>
+          <span class="chip cost">24 tests · 388 passing across the workspace</span>
+          <span class="chip">every book loads OCR, vision and the text model once each</span>
+        </div>
+      </details>
+    </div>
+  </details>
+
+  <details>
+    <summary>3 · Read it <span class="note">structure comes from the document's own outline</span></summary>
+    <div class="branch">
+      <details class="stage">
+        <summary>TOC extraction <span class="chip task">00246 · 00276</span> <span class="chip warn">the open problem</span></summary>
+        <div class="body">
+          <p>The PDF's own outline gives chapters and page ranges, and headings give sub-sections. <strong>The open
+          problem is the clumsy ebook</strong> — the reader's remark, 2026-12-15: *"we need to find a way for
+          accurately extracting that from any kind of clumsy PDF ebook."* A missing outline, an outline whose page
+          numbers are wrong, or one nested three deep are all the same failure seen from different sides, and the
+          outline leg reads whichever is there rather than deciding which is trustworthy.</p>
+          <span class="chip art">map.yaml</span>
+          <span class="chip cost">68 outline entries on an 844-page book</span>
+        </div>
+      </details>
+      <details class="stage">
+        <summary>The fallback leg <span class="chip task">00276</span> <span class="chip warn">to be re-cut</span></summary>
+        <div class="body">
+          <p>With no outline, pages are grouped toward a <strong>~2000-character</strong> target
+          (<code>DATA_CRUNCHER_PDF_FALLBACK_CHARS</code>, floor 1000). The reader's preference, 2026-12-15: a
+          character count is a reasonable default but <strong>grouping on meaningful context is the better one</strong>,
+          with <strong>AI-generated titles</strong> to make a chunk easier to process — and the titles must say they
+          are an enhancement that was not in the original ebook.</p>
+          <span class="chip art">map.yaml, one entry per chunk</span>
+          <span class="chip hold">a whole outline entry is one chunk, however large — no ingest split, no overlap</span>
+        </div>
+      </details>
+      <details class="stage">
+        <summary>Chunk <span class="chip task">00253</span></summary>
+        <div class="body">
+          <p><strong>No chunk is split at ingest and no overlap is produced.</strong> The size bound lives at
+          retrieval, not here — a whole outline entry is one chunk, which archive validation requires.</p>
+          <span class="chip art">chunks/*.md, one file per map entry</span>
+          <span class="chip cost">66 chunks · 1 289 s over the library</span>
+        </div>
+      </details>
+      <details class="stage">
+        <summary>OCR <span class="chip task">00284</span></summary>
+        <div class="body">
+          <p>Tesseract today — a C++ binary, and <code>00284</code> exists to replace it with a Rust one. Measured
+          against hand transcriptions on four pages: <strong>0.936 / 0.896 / 0.848</strong>, and
+          <strong>byte-identical</strong> across runs.</p>
+          <span class="chip art">phases/ocr/&lt;page&gt;.txt</span>
+          <span class="chip cost">1.97 s a clean scan</span>
+          <span class="chip cost warn">8.97 s a 72 ppi blur — the scheduler prices every page at the first</span>
+        </div>
+      </details>
+      <details class="stage">
+        <summary>Place and caption <span class="chip task">00279 · 00286</span></summary>
+        <div class="body">
+          <p>The document-understanding leg puts a figure back with its caption. Not run yet —
+          <code>DATA_CRUNCHER_DOCLING_MODEL</code> is unset, so a figure-heavy page routes to vision instead.
+          <strong>granite-docling-v2-500m</strong> scores 94.0 pooled over ten benchmarks and 20 502 pages, at
+          18.5 pages/s, and its 678 MB ONNX build runs in Rust in process.</p>
+          <span class="chip art">phases/structure/&lt;page&gt;.json</span>
+          <span class="chip hold">727 MB GGUF · 678 MB ONNX · on disk, not run</span>
+        </div>
+      </details>
+      <details class="stage">
+        <summary>Read back — the vision leg <span class="chip task">00255 · 00290</span></summary>
+        <div class="body">
+          <p>On rubox, <code>qwen4-35b-a3b</code> with vision. Measured on the same four pages:
+          <strong>0.979 / 0.894 / 0.975</strong>, and <strong>639 Arabic characters</strong> against Tesseract's
+          zero. Run-to-run drift <strong>0.974</strong> — so every page's answer is <strong>cached</strong>.</p>
+          <span class="chip art">phases/vision/&lt;page&gt;.md</span>
+          <span class="chip cost">10 s a page</span>
+        </div>
+      </details>
+      <details class="stage">
+        <summary>Confidence <span class="chip task">00280</span></summary>
+        <div class="body">
+          <p>The number both handlings are chosen against — computed from the same page classes the routing rule
+          already makes, so the two cannot disagree about what a page is. Not built yet.</p>
+          <span class="chip art">phases/confidence.json</span>
+          <span class="chip hold">the same classification 00264 computes</span>
+        </div>
+      </details>
+    </div>
+  </details>
+
+  <details>
+    <summary>4 · Make the edition <span class="note">the artefact every stage exists to produce</span></summary>
+    <div class="branch">
+      <details class="stage">
+        <summary>Polish — pass 1 <span class="chip task">00293</span></summary>
+        <div class="body">
+          <p>The editorial pass copy-edits a chunk rather than summarising it, keeping provenance and the reader's
+          preserve-terms. <strong>It comes first, so the summariser is given clean data</strong> — the reader's own
+          ordering, and the one the code enforces: pass 2 errors with <em>"no polished chapters found in …; run
+          Pass 1 first"</em> (<code>crates/summarize/src/polished.rs</code>).</p>
+          <span class="chip art">polished_chapters/ · _Polished.md</span>
+        </div>
+      </details>
+      <details class="stage">
+        <summary>Summarise — pass 2 <span class="chip task">00215</span></summary>
+        <div class="body">
+          <p><strong>After the polish, not before it.</strong> One request per chapter, 300 s timeout, no retry, no
+          resume — so a restart redoes every section and the cost is days rather than minutes. A run whose sections
+          all fail publishes nothing through the pipeline.</p>
+          <p><strong>It is the second of two summarising legs, and the other one is not this.</strong>
+          <code>--summarize-entry</code> summarises the <em>raw chunks</em>
+          (<code>crates/cli/src/commands/summarise.rs</code> reads <code>chunks/</code>), publishing a standalone
+          partial pair; pass 2 summarises the <em>polished chapters</em>. Retrieval falls back to whichever
+          <code>summaries/summary.json</code> exists.</p>
+          <span class="chip art">_Summary.md · summaries/summary.json</span>
+          <span class="chip cost warn">300 s a chapter — the phase that takes days</span>
+        </div>
+      </details>
+      <details class="stage">
+        <summary>Verify <span class="chip task">00290</span></summary>
+        <div class="body">
+          <p>The vision leg reads back every page any leg touched — wider than the pages vision alone routed to,
+          because an OCR-derived page is complexly processed too and its answer has to be checked against the
+          picture. Priced at 10 s a page; <strong>56 m 20 s of a 1 h 6 m total</strong> on one book.</p>
+          <span class="chip art">phases/verified.json</span>
+        </div>
+      </details>
+      <details class="stage">
+        <summary>Review and repair <span class="chip task">00298</span></summary>
+        <div class="body">
+          <p>The reader points at the troubling areas and perfects them, or lets the vision leg write its
+          approximation and <strong>bears responsibility for the accuracy</strong>. Either way the gaps stay
+          registered in the app for that PDF, so a reader can come back later.</p>
+          <span class="chip art">phases/review/ · phases/repaired/</span>
+        </div>
+      </details>
+      <details class="stage">
+        <summary>Assemble <span class="chip task">00293</span></summary>
+        <div class="body">
+          <p>Cover, index, preface, chapters in order — the book as one artefact rather than a folder of chunks.</p>
+          <span class="chip art">book/</span>
+        </div>
+      </details>
+      <details class="stage">
+        <summary>Publish <span class="chip task">00295</span> <span class="chip warn">the only stage with no file owning it</span></summary>
+        <div class="body">
+          <p><strong>Two artefacts from the same markdown, in Rust:</strong> EPUB 3 with <code>zip</code> 9.9.0, which
+          is already in the workspace and writes as well as reads; and Typst — <code>typst</code> 0.15.1,
+          <code>typst-pdf</code> 0.15.1 — for the printed edition. <strong>Maths is <code>--mathml</code>:</strong>
+          6 MathML elements measured, against three <em>Could not convert TeX math … rendering as TeX</em> warnings
+          without it.</p>
+          <span class="chip art">book.epub · book.pdf</span>
+          <span class="chip cost">5 128-byte package, EPUB/media/file0.png inside</span>
+          <span class="chip hold">LaTeX held out: no engine, and it is the only format whose maths is not a conversion</span>
+        </div>
+      </details>
+    </div>
+  </details>
+
+  <details>
+    <summary>5 · Hand it over <span class="note">chatting is what the edition is for</span></summary>
+    <div class="branch">
+      <details class="stage">
+        <summary>Index <span class="chip task">search</span></summary>
+        <div class="body">
+          <p>BM25 per entry, built idempotently and cached on first query. Derived, not source: gitignored, and a
+          clone without it still verifies, because the integrity check tolerates an absent rebuildable file.</p>
+          <span class="chip art">search_index.json</span>
+        </div>
+      </details>
+      <details class="stage">
+        <summary>Chat <span class="chip task">00291 · 00292</span></summary>
+        <div class="body">
+          <p>Retrieval ranks the entry's chunks, then the evidence for a hit is <strong>the whole chapter</strong> when
+          it fits its fair share, else that chapter's <strong>generated summary</strong>, else the best-matching
+          paragraphs trimmed to 8 000 characters. Every answer cites a chapter and a page, and the reader can open the
+          original there.</p>
+          <span class="chip art">the answer, cited</span>
+          <span class="chip cost">120 000 characters · 8 000 trimmed</span>
+        </div>
+      </details>
+    </div>
+  </details>
+
+  <details>
+    <summary>6 · The rules that bind it <span class="note">cross-cutting, not stages</span></summary>
+    <div class="branch">
+      <details class="stage">
+        <summary>One resident model per book</summary>
+        <div class="body">
+          <p>A leg is loaded once and drains exactly the pages that need it, so no model is loaded twice for one book.
+          <code>Plan::load_order()</code> is the checkable form of that claim, and one test holds it.</p>
+        </div>
+      </details>
+      <details class="stage">
+        <summary>Accuracy above speed</summary>
+        <div class="body">
+          <p>A job may take days. The estimate is what makes that acceptable to the reader rather than something they
+          discover — and it is reported as a range, not a promise.</p>
+        </div>
+      </details>
+      <details class="stage">
+        <summary>The confidence number decides the handling</summary>
+        <div class="body">
+          <p>Either the reader reviews the complex pages, or the vision leg writes its approximation and the reader
+          bears responsibility for the accuracy. The review stays available at any later time.</p>
+        </div>
+      </details>
+      <details class="stage">
+        <summary>Rust end to end</summary>
+        <div class="body">
+          <p>An external engine is permitted only where no Rust equivalent exists, and the reason is written beside
+          it. Today: <strong>Pdfium</strong> bound at runtime with a named fallback, <strong>Tesseract</strong> as the
+          C++ binary <code>00284</code> replaces, and <strong>Pandoc</strong> — Haskell — with <em>no dependency in the
+          product</em>, the measuring stick the publisher's costs were taken with.</p>
+        </div>
+      </details>
+      <details class="stage">
+        <summary>Figures keep their place</summary>
+        <div class="body">
+          <p>A two-column page need not stay two columns, but <strong>where a diagram sits in the text must stay near
+          it</strong>, or the context is lost — and that rule decides whether a figure lands beside its passage in the
+          ebook as well, which is a measurement rather than an assumption.</p>
+        </div>
+      </details>
+    </div>
+  </details>
+
+  <div class="legend">
+    <span><span class="chip art">artefact</span> the file the stage leaves</span>
+    <span><span class="chip cost">measured</span> a figure taken over the stress library</span>
+    <span><span class="chip cost warn">measured, and a gap</span> the figure and what it hides</span>
+    <span><span class="chip hold">held out</span> decided against, with the trigger that reopens it</span>
+    <span><span class="chip task">task</span> the file that owns the work</span>
+  </div>
+</main>
+
+<script>
+  // One action per control, dispatched by the button's own data-action, so the wiring
+  // stays a lookup rather than a growing handler (AGENTS.md → Functional JavaScript).
+  const SELECTORS = {
+    open: "details",
+    close: "details",
+    "open-stages": "details.stage",
+  };
+
+  const setOpen = (open) => (nodes) => nodes.map((node) => { node.open = open; return node; });
+
+  const dispatch = (action) => (event) => {
+    const selector = SELECTORS[action];
+    if (!selector) return;
+    setOpen(action !== "close")(Array.from(document.querySelectorAll(selector)));
+  };
+
+  Array.from(document.querySelectorAll(".controls button")).map(
+    (button) => button.addEventListener("click", dispatch(button.dataset.action))
+  );
+</script>
+
+</body>
+</html>

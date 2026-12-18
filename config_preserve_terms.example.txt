@@ -1,0 +1,3 @@
+# One intentional non-English / odd term per line; loaded via DATA_CRUNCHER_PRESERVE_TERMS=/path/to/file
+schadenfreude
+umwelt

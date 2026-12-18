@@ -1,0 +1,59 @@
+{
+  "archive_entry": "David_Icke_-_Alice_In_Wonderland_And_The_Wtc_Disaster_7e80ef8e884c030a",
+  "artifacts": {
+    "cksum": "6e6935c3a30334a9730c9b14837511194db916e1267bdaab01f3e6e8d22ff0a1",
+    "extraction.json": "58e2c9d92a7fa127b2549f5901ad83661ef8ae1dd890534fc039a333fca0666e",
+    "hits.json": "f8549e464e9bb56496283226ffb0f17797658fc1389c3d64e2b687614c2c58f7",
+    "integrity.json": "74b408bbf09ef2006c46d5b7e2baa273a80a2f50b5ea9820cafc3688ec173c54",
+    "map.yaml": "781d372d1fb97042ecece08eead554678fe6df45226a80eeadef6741b3f9425d",
+    "search_index.json": "b2d3be2438fec53ac63f14206664d09302d491a7777fd551c943a26a3bfda7ca"
+  },
+  "captured_by": "scripts/processing/capture_oracle.py",
+  "chunk_count": 4,
+  "chunks": [
+    {
+      "file": "00000_Alice In Wonderland And The World Trade Center Disaster.md",
+      "sha256": "f31e53ac55f4f9e571aa4a05271fcda42059ff365ea9c13d41bfac14aa70ba6b"
+    },
+    {
+      "file": "00001_Come on_ what are we waiting for.md",
+      "sha256": "bd033350412930acdb31a832f43eb5777f8e4cb910eeccf577d92f308bb0453c"
+    },
+    {
+      "file": "00002_The Biggest Secret - an Interview with David Icke_ Articles by David Icke.md",
+      "sha256": "40e256105628a7a83780a481c06c7ff9277fc5644f3acb53b89c1aa5799eb47f"
+    },
+    {
+      "file": "00003_Bridge of Love USA.md",
+      "sha256": "1a05dbc343f42477d435c15909bd40ae7af06e945c89347da48a5e6b960cb240"
+    }
+  ],
+  "page_count": 26,
+  "questions": [
+    "What is the table of contents of this book?",
+    "How many chapters does this book have and what are their page ranges?",
+    "Who or what rules the world?",
+    "What are the bloodlines and how do they pass on?",
+    "What is the dream world we believe to be real?",
+    "What happens in the time loop?",
+    "What is the biggest secret?",
+    "Who are the reptilians?",
+    "What is the planetary dark box?",
+    "What did Alice in Wonderland have to do with the World Trade Center?",
+    "What is the secret ritual of the O.T.O.?",
+    "How does mind control work?",
+    "What is infinite love?",
+    "What is the protocol of the learned elders of Zion?",
+    "What is the robots' rebellion about?",
+    "What does this book say about the Moon?",
+    "What is the Second Coming?",
+    "What does the author conclude?",
+    "What does the first chapter or first article of this book cover?",
+    "Summarise this book in one paragraph."
+  ],
+  "section_count": 0,
+  "source": "/Users/r2/Desktop/Cruncher/input/David Icke - Alice In Wonderland And The Wtc Disaster.Pdf",
+  "source_sha256": "7e80ef8e884c030afb3d1ad6b337adb6ebc40e7dbae7939c85b729469eeb833a",
+  "summarize": false,
+  "top_n": 5
+}

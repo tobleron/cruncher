@@ -1,0 +1,135 @@
+/* ChatPane — composer.css
+ *
+ * The composer: the input, the pickers, the send/stop button.
+ *
+ * Split out of `styles.css` in task 00169 step 0, from the recurring 00001
+ * architecture audit: the file was 1200 lines across 11 concerns and every task
+ * cited it by absolute line number. Every rule below is verbatim from its original
+ * range — no selector moved and no declaration was edited — so the cascade is
+ * preserved by the import order in `main.js`.
+ */
+
+/* ---------- composer ---------- */
+
+.composer-wrap { padding: 0 24px 12px; }
+.composer-inner { max-width: 780px; margin: 0 auto; }
+
+/* Task 00160: the prompt pair sat *beside* the composer, not inside it. Task 00164 leaves the
+   row as the same shape — a 30 px control beside the card, bottom-aligned so a long prompt
+   grows the textarea upward without moving it (task 0143) — with the box replaced by the
+   processor button. `flex-wrap` still lets the control take a line of its own on a narrow
+   viewport instead of squeezing the prompt to nothing. */
+.composer-row {
+  display: flex; align-items: flex-end; gap: 8px; flex-wrap: wrap;
+}
+.composer-row > .composer { flex: 1 1 240px; min-width: 0; }
+/* Below this the control plus a usable prompt is more than the viewport carries, so the
+   button takes a line of its own above the prompt (task 00160 measured `wraps: false`
+   at 420 px with the old ~241 px box). */
+@media (max-width: 620px) {
+  .composer-row { flex-direction: column; align-items: stretch; }
+  /* the 240px basis is a *height* once the row is a column — measured 240 px tall at
+     420 px before this reset, with a 28 px textarea inside it (task 00160) */
+  .composer-row > .composer { flex: 0 0 auto; }
+  .composer-row > .mode-btn { align-self: flex-start; }
+}
+.stats {
+  display: flex; gap: 14px; justify-content: center;
+  font-family: var(--font-mono); font-size: 11px; color: var(--fg-muted);
+  padding: 0 8px 8px; min-height: 18px;
+}
+.composer {
+  display: flex; align-items: flex-end; gap: 8px;
+  background: var(--surface-glass);
+  backdrop-filter: blur(var(--blur)) saturate(1.5);
+  border: 1px solid var(--edge-rest);
+  border-radius: var(--radius-md); /* squarer per design direction 2026-12-11; was --radius-3xl (24px) */
+  box-shadow: var(--shadow-surface);
+  padding: 6px 8px; /* compact at rest (task 0121); grows while typing. The 14px left
+                       inset was for the unboxed selects — the pick box carries its own
+                       border and padding since task 00154. */
+}
+.composer:focus-within { border-color: var(--line-focus); }
+.composer textarea {
+  flex: 1; resize: none; border: none; outline: none; background: transparent;
+  color: var(--fg-default); font: inherit; font-size: 14.5px; line-height: 1.5;
+  max-height: 200px; padding: 3px 0;
+}
+/* Task 00171: the same hint language as the Study Notes field — a placeholder is one form
+   family, so both take the same token (`UI_Preferences.md` §2). */
+.composer textarea::placeholder { color: var(--fg-hint); }
+
+/* The composer's prompt pair (task 0131, reshaped by 0143, boxed by 0154, moved out of the
+   card by 0160, and by 00164 *out of the composer altogether*): the box is gone with the
+   fieldset that held it. The reader now opens the pair from a processor-icon button beside
+   the prompt, which sits in a centred dialog. The control is a bordered button on the
+   panel colour — the same visual weight the paper clip carries — and it names the pair it
+   would apply, so the next answer is legible before it is sent. */
+/* Task 00167 (reader, 2026-12-12): the processor button was bottom-aligned with the
+   composer, so it sat low against a card whose visual centre is higher than its bottom
+   edge. `align-self: center` on the button puts it on the composer's own mid-line. */
+.mode-btn {
+  flex: 0 0 auto; align-self: center;
+  width: 30px; height: 30px; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--fg-default);
+  background-color: var(--surface-raised);
+  border: 1px solid var(--line-field);
+  border-radius: var(--radius-md);
+}
+.mode-btn:hover { border-color: var(--line-focus); }
+.mode-btn:focus-visible { outline: 2px solid var(--line-focus); outline-offset: 1px; }
+/* the pair is on when it differs from the untouched default — a cue, not a label */
+.mode-btn.set { border-color: var(--line-focus); box-shadow: inset 0 -2px 0 var(--action-primary); }
+
+/* Task 00149: the paper clip between the pickers and the prompt. Same visual weight
+   as the selects — a bordered control on the panel colour — and the job status floats
+   above the row so a document in flight never changes the composer's height. */
+.uploader {
+  flex: 0 0 auto; align-self: flex-end; position: relative;
+  display: flex; align-items: center; padding-bottom: 3px;
+}
+.clip-btn {
+  width: 30px; height: 30px; flex: none;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--fg-default);
+  background-color: var(--surface-raised);
+  border: 1px solid var(--line-field);
+  border-radius: var(--radius-md);
+}
+.clip-btn:hover:not(:disabled) { border-color: var(--line-focus); }
+.clip-btn:focus-visible { outline: 2px solid var(--line-focus); outline-offset: 1px; }
+.clip-btn:disabled { opacity: 0.45; cursor: default; }
+/* present in the accessibility tree, out of the layout: the button drives it */
+.clip-input {
+  position: absolute; left: 0; bottom: 0;
+  width: 1px; height: 1px; opacity: 0; pointer-events: none;
+}
+.upload-status {
+  position: absolute; bottom: calc(100% + 8px); left: 0;
+  display: flex; align-items: center; gap: 6px;
+  /* shrink-to-fit would size the bubble to the 30px button it is anchored to, so the
+     width is taken from the text instead and only capped */
+  width: max-content; max-width: 320px; margin: 0; padding: 5px 6px 5px 10px;
+  font-size: 12px; color: var(--fg-muted);
+  background-color: var(--surface-raised);
+  border: 1px solid var(--line-field);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-surface);
+}
+.upload-status .upload-error { color: var(--fg-default); }
+.upload-clear {
+  flex: none; width: 18px; height: 18px; line-height: 1;
+  color: var(--fg-muted); background: transparent; border: none; border-radius: 4px;
+}
+.upload-clear:hover { color: var(--fg-default); background: var(--surface-muted); }
+.upload-clear:focus-visible { outline: 2px solid var(--line-focus); outline-offset: 1px; }
+.send-btn {
+  width: 32px; height: 32px; border-radius: var(--radius-md); /* rounded square, was 50% circle */
+  border: none; flex-shrink: 0;
+  background: var(--action-primary); color: var(--fg-on-action);
+  display: flex; align-items: center; justify-content: center; font-size: 14px;
+}
+.send-btn:hover { background: var(--action-primary-hover); }
+.send-btn:disabled { opacity: 0.45; cursor: default; }
+.send-btn.stop { background: var(--surface-muted); color: var(--fg-default); box-shadow: inset 0 0 0 1px var(--line-default); }

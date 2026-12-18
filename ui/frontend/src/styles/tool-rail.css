@@ -1,0 +1,25 @@
+/* ToolRail — tool-rail.css
+ *
+ * Task 00220: the tool row that sits **below the wordmark** in the Jobs bar.
+ *
+ * This file carries the **placement and nothing else**. The five buttons keep `.menu-icon` from
+ * `menubar.css`, so the hit target (30 × 28), the colours, the hover and the focus ring are the
+ * chrome's own — the placement changed, the behaviour did not, and a second copy of the icon rules
+ * would be two icons.
+ */
+.tool-rail {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  /* The row is **one row wherever the bar is wide enough for it**, and wraps only when it is not.
+     Five targets at 30 px with 4 px of gap are 166 px; the compact bar has 185 px of usable width, so
+     at 1280 × 900 it stays a single row and the icons keep the 30 × 28 hit target (measured). Below
+     760 px the pair is an off-canvas drawer split 5fr / 3fr, which leaves the jobs column about 145 px
+     — the row would then shrink the five buttons to 21.7 px each, measured, and 21.7 px is under the
+     24 px floor a pointer target wants. `flex: none` keeps the target and the row wraps instead: 4
+     targets on the first line, 1 on the second, all still 30 × 28. */
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+.tool-rail .menu-icon { flex: none; }

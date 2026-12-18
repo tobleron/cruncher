@@ -1,0 +1,161 @@
+
+__pycache__/
+.DS_Store
+.idea/
+.vscode/
+*.bak
+*.docx
+*.epub
+*.pdf
+*.pptx
+*.pyc
+*.pyo
+*.swo
+*.swp
+*.temp
+*.tmp
+*.xlsx
+# Archive checksums (optional — uncomment to version control)
+# archive/*/cksum
+# CRUNCHER — Git ignore file
+# IDE
+# Large files (>100MB)
+# OS files
+# Python cache
+# Temp files
+# Virtual environment
+# Superseded archive entries: local rollback store, pruned not versioned (task 0107)
+archive/_superseded/
+# Derived BM25 indexes: rebuildable byte-identically with --build-index (task 0108)
+archive/*/search_index.json
+# Pass 1's per-chapter checkpoint store (task 006), written beside the chunks by `--polished-entry` so a
+# re-run over unchanged content makes no request. Derived twice over: it is a cache of the entry's own
+# `chunks/`, which is tracked, and it is rebuildable by re-running the pass. Measured on *Science of Everyday
+# Things* at chapter 3 of 357 — one `.md` and one `.meta.json` per chapter, so 714 files at the close.
+archive/*/.polished-checkpoints/
+# The figures the chunks cite: derived from the archived original, and rebuildable only on the machine
+# that holds the book, because original.* is ignored by extension (task 00287). Measured over all thirteen
+# books: 1 104 traveling figures encode to 956 866 385 bytes, 0.89 GiB, against a .git of 261 MB — still
+# 3.4x the whole repository, so they do not ship. `verify_integrity` tolerates their absence — they are in
+# REBUILDABLE_ARCHIVE_FILES — so a clone without them still verifies.
+# The earlier figure in this comment, 2 304 861 104 for *Netter Atlas*, was raw RGBA and not PNG: it came
+# from a test that sums `catalog.bytes()`, and `catalog.png()` is a third of it. Corrected 2026-12-15.
+archive/*/figures/
+# **Everything the book generated** (task `00336`, leg 0). The reader, 2026-12-18: *"The chunks are actually
+# OMITTED not COMMITED (I read it wrong, these chunks are ebook generated and any such thing should not be uploaded
+# to git, we should trim it from the history as well if any)."* This **reverses** task `00251`, Fix 3's *"the archive
+# ships in the repository"* (`README.md` → *What the archive carries in git*), whose reason was that `original.*` is
+# ignored by extension and so the tracked text is the only copy a clone holds. The reader's answer is that a clone
+# holding no book text is **correct** — the book is the user's own, and the generated text is not source.
+# Measured before the change: **4 590** tracked files under `archive/`, **56 MB**, of which **4 529** are chunk
+# markdown, **8** summaries and **15** `map.yaml`; `.git` **268 MB**; and the largest blobs in the history are
+# generated text, not source — **1 445 497** and **736 702** bytes of chunk, `_Polished.md` at **1 391 550**, and
+# *Encyclopedia Britannica, Volume 1*'s `map.yaml` at **480 157**.
+# **`cksum` and `integrity.json` stay tracked** — they are the entry's own record, not its text — as do the two
+# `README.md` files and `page_legacy_2026-12-11.html` under `_templates/` and `_ui_legacy/`, which no book produced.
+# `verify_integrity` tolerates the absent members through `REBUILDABLE_ARCHIVE_FILES`, so a clone still verifies.
+archive/*/chunks/
+archive/*/llm/
+archive/*/summaries/
+archive/*/_Summary.md
+archive/*/_Polished.md
+archive/*/map.yaml
+archive/*/assessment.tsv
+archive/*/defects.tsv
+archive/*/analysis.json
+archive/*/routes.tsv
+archive/*/confidence.tsv
+archive/*/yolo26-list-measurement.json
+# Two more derived folders the same measurement found in the history and the list above did not name
+# (task `00336`, leg 0). `.summary-checkpoints` is the summarising leg's per-chapter checkpoint store — the
+# same category as `.polished-checkpoints` at `:35` — **261** paths ever tracked under it. `_chunk_samples`
+# held nine chunks of a superseded set for `00288`'s comparison; it is empty on disk and its chunks are now
+# generated like every other.
+archive/*/.summary-checkpoints/
+archive/_chunk_samples/
+# The stress library (task 00252): the books under test are data, not source.
+input/*.pdf
+input/*.PDF
+input/*.epub
+input/uploads/
+# **The subfolder, and the reason.** `input/_non_english/` holds the two Arabic books — *التفسير الميسر* and
+# *Quran_Muyasar* — which are the stress library in a subfolder, and the globs above are anchored to
+# `input/` so they do not reach it. Same category, same rule (task 00252).
+input/_non_english/
+# **A diagnostic the reader left beside the book.** `*.structure.json` is 185 bytes of the route's own
+# output — `source`, `physical_pages`, `embedded_outline_entries`, two empty candidate lists — written next
+# to the PDF it describes. It is derived, not source, and it is rebuildable by the run that produced it.
+input/*.structure.json
+output/*.log
+output/*.pid
+# Pipeline-derived per-document indexes: rewritten by every crunch run
+# (crunch.py output_dir), same rebuildable category as archive/*/search_index.json
+output/*_index.json
+output/jobs.json
+output/logs/
+output/sessions.json
+output/web_settings.json
+# Phase 0 oracle of the Rust migration (task 00244), under `tests/fixtures/` since task
+# 00251's Fix 2: 286 MB across 13 books, and every file's sha256 is in the tracked
+# manifest.json, so the bulk stays out of the repo and the hashes are the frozen
+# reference. Rebuild with capture_oracle.py. The BM25 indexes are the same rebuildable
+# category as archive/*/search_index.json (204 MB of the 286).
+tests/fixtures/oracle/*/chunks/
+tests/fixtures/oracle/*/extraction.json
+tests/fixtures/oracle/*/search_index.json
+portable_tools/venv_data_cruncher/
+# Model weights the download queue fetches (task 00275's predecessors, docs/download-list.txt):
+# 530 MB across seven files, machine-local, and a fresh clone rebuilds them by running the
+# queue — the same category as the venv above and as input/*.pdf.
+portable_tools/models/
+# **The project's own model folder** (task `00322`), at the repository root rather than inside a
+# sub-tool. The reader, 2026-12-16: *"Any models should be under models folder in our project directory
+# not in other places. Anything used by our project should be included in the project folder and if they
+# are files like models then they are noted in .gitignore so as not to take space on github."* It holds
+# the layout weights — `inference.onnx`, **136 832 715 bytes** (130.50 MiB), PP-DocLayoutV4 from
+# `PaddlePaddle/PP-DocLayoutV4_onnx`, sha256 `47e158c877ba082674a00463e01a52aa84917f3ba5a2c77731688c85eb4b6e75`,
+# fetched in 40.65 s — which the auto-download registry does **not** carry (`oar-ocr-core` 0.11.2 has no
+# `pp-doclayoutv4` entry among its 101 rows), so this folder is the only place they can live. A fresh clone
+# carries no copy; `crates/ocr::layout::weights()` names `DATA_CRUNCHER_LAYOUT_MODEL` when none is bound,
+# the same discipline as `DATA_CRUNCHER_PDFIUM` (task `00282`).
+models/
+# The triage's good-chunk folder (task `00326`, round 1): **copies, not moves**, so `integrity.json` still
+# names every chunk and `--verify-archive` still verifies after a run. A working set for one session's
+# judgement and not an artefact — the archive holds the chunks and `assessment.tsv` holds the assessment.
+tmp_good_chunks/
+tmp_bad_chunks/
+# The dictionary (task 00313): a reference asset, not source — one JSON file, **131 811 055 bytes**
+# (125.7 MiB), **78 071** entries. The same category as input/*.pdf and portable_tools/models/: a
+# fresh clone carries no copy and the app binds the file at run time, saying so when none is bound
+# (task 00282's rule for Pdfium). Committing it would put 125.7 MiB in every clone and every mirror
+# push, permanently — history is the rollback source and the mirror is a snapshot of it.
+dictionary/
+# Rust migration workspace (task 00244): build output at the root, `Cargo.lock` committed
+target/
+# New UI (Axum + Svelte): build output and deps, copied from Local_AI/llama-chat-rs
+ui/target/
+ui/frontend/node_modules/
+Thumbs.db
+# Runtime user data of the web UI: recreated empty on first save (ui/src/main.rs
+# load_store/load_notes default to empty stores); never publish (task 00221)
+ui/data/*.json
+# Derived pipeline reports: regenerable, same category as output/*_index.json
+output/*.json
+output/quality/
+# The knowledge graph (graphify, installed 2026-12-15 on the reader's request: *"set it up and decide
+# when to run"*). `graphify-out/` is 22 MB and is rebuilt by two commands — `graphify extract . --code-only
+# --cargo` then `graphify cluster-only . --no-label` — so it is the same rebuildable category as
+# `archive/*/search_index.json` and `output/*.json`. `.graphifyignore` beside it **is** tracked: it is
+# configuration, and its three lines each carry the measurement that put them there.
+graphify-out/
+# Claude Code local state: per-machine settings plus the agent worktree checkouts under
+# .claude/worktrees/ (measured 2026-12-13, recurring 00004: 9.8 MB, two trees; both removed at the
+# close of task 00236 — clean and fully merged, 9.7 MB freed — and the rule stays, because a
+# parallel run recreates them). Agents.md → Git Checkpoints prescribes `git add -A`, which
+# would stage both worktrees whole.
+.claude/
+
+# The Telegram bot token (task 00339). A secret, not a model, and it belongs beside the code that
+# reads it — `scripts/notify_telegram.py` and `scripts/watch_telegram.sh` both take it from
+# `DATA_CRUNCHER_TELEGRAM_TOKEN_FILE`, defaulting to this path. Read and never printed.
+.telegram_token

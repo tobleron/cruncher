@@ -1,0 +1,40 @@
+[workspace]
+# The migration planned eleven crates (task 00244), but a member with no target does
+# not load the manifest, so the workspace lists the crates that have source and each
+# phase adds its own back: archive (Phase 2), chunk (3), search + chat (4), summarize
+# + editorial (5), cli (6). Two never arrived and are gone: `crates/web` kept a
+# Cargo.toml with no source — Phase 7 landed as `ui/` running this binary, with
+# `crates/chat` supplying the ranking — and `crates/quality` stayed an empty directory,
+# the quality report living in `crates/cli/src/commands/quality.rs`. A stage that needs
+# its own crate again (the structure pass, task 00246) adds one back here.
+members = [
+    "crates/extract", "crates/archive", "crates/chunk", "crates/search", "crates/chat",
+    "crates/summarize", "crates/editorial", "crates/cli", "crates/llm",
+    # OCR is a sub-concern of extraction rather than a stage of its own (task 00251): it has a
+    # crate because it has one dependency, no PDF library and no image encoder, and the
+    # boundary is the bytes a page renders to.
+    "crates/ocr",
+    # The scheduler (task 00274): a job is a queue of passes, each holding one resident model, so
+    # no model is loaded twice for one book and every phase is resumable on its own. It has a
+    # crate because it is the one module every stage's ordering depends on and none of them owns,
+    # and it carries no PDF library, no image encoder and no async runtime — it is arithmetic
+    # over files already on disk.
+    "crates/phases",
+    # The publisher (task `00295`, stage 17 of the plan): the assembled book as
+    # artefacts a reader takes away — EPUB today; the printed PDF and the
+    # AsciiDoc edition are its recorded remainder.
+    "crates/publish",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0-alpha.1"
+edition = "2021"
+
+# One lint set for the whole migration, set here rather than per crate
+# (`rust-best-practices` ch. 2); each crate opts in with `[lints] workspace = true`.
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+# The redundant-clone class is the one this codebase would hit first (ch. 3).
+redundant_clone = "warn"
+clone_on_copy = "warn"

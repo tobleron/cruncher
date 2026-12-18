@@ -1,0 +1,14 @@
+{
+  "algorithm": "sha256",
+  "scope": "cksum, original source, map.yaml, chunks/*.md, and figures/*.png",
+  "files": {
+    "chunks/chunk_001_Alice In Wonderland And The World Trade Center Disaster.md": "f31e53ac55f4f9e571aa4a05271fcda42059ff365ea9c13d41bfac14aa70ba6b",
+    "chunks/chunk_002_Come on_ what are we waiting for.md": "bd033350412930acdb31a832f43eb5777f8e4cb910eeccf577d92f308bb0453c",
+    "chunks/chunk_003_The Biggest Secret - an Interview with David Icke_ Articles by David Icke.md": "40e256105628a7a83780a481c06c7ff9277fc5644f3acb53b89c1aa5799eb47f",
+    "chunks/chunk_004_Bridge of Love USA.md": "1a05dbc343f42477d435c15909bd40ae7af06e945c89347da48a5e6b960cb240",
+    "cksum": "6e6935c3a30334a9730c9b14837511194db916e1267bdaab01f3e6e8d22ff0a1",
+    "map.yaml": "781d372d1fb97042ecece08eead554678fe6df45226a80eeadef6741b3f9425d",
+    "original.Pdf": "7e80ef8e884c030afb3d1ad6b337adb6ebc40e7dbae7939c85b729469eeb833a",
+    "search_index.json": "8733f2be9e643e1e996cc85388d7b2902a0e151a562a68682b1741c7b83f5e26"
+  }
+}

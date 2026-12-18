@@ -1,0 +1,1002 @@
+[
+ {
+  "question": "What is the table of contents of this book?",
+  "results": [
+   {
+    "file": "chunk_002_Contents.md",
+    "chapter": "Contents",
+    "page_range": [
+     7,
+     8
+    ],
+    "score": 13.87125614185952,
+    "content_sha256": "11dca36768d7e4a8f0462b944ab9bfd5127d3977ef2c393b8deaf00e588b12ad"
+   },
+   {
+    "file": "chunk_017_Money out of nothing.md",
+    "chapter": "Money out of nothing",
+    "page_range": [
+     221,
+     230
+    ],
+    "score": 9.278569553860446,
+    "content_sha256": "e1a7ed03bac4035d7d1a8087d8269d7126e32109b31a643e11ce55aeda4ec49a"
+   },
+   {
+    "file": "chunk_018_Global Babylon.md",
+    "chapter": "Global Babylon",
+    "page_range": [
+     231,
+     251
+    ],
+    "score": 7.884021708634926,
+    "content_sha256": "0f5cb6cfa3ae857362fd6e40d8dba4517c10a107519f0030311aa53f26cf8528"
+   },
+   {
+    "file": "chunk_014_Same face_ different mas.md",
+    "chapter": "Same face, different mas",
+    "page_range": [
+     170,
+     191
+    ],
+    "score": 7.666189895584964,
+    "content_sha256": "7115dc86e2943f9db680938bddb934dc3e1fb41f3862bb28c517210ff2fd45da"
+   },
+   {
+    "file": "chunk_020_The network today.md",
+    "chapter": "The network today",
+    "page_range": [
+     273,
+     293
+    ],
+    "score": 7.207022917683409,
+    "content_sha256": "6844297bd5bfff1cd36c4457e5e1b8cb6eb1e4ce9936d0b1a4d2c42ca4390c9c"
+   }
+  ]
+ },
+ {
+  "question": "How many chapters does this book have and what are their page ranges?",
+  "results": [
+   {
+    "file": "chunk_006_The Martians have landed.md",
+    "chapter": "The Martians have landed?",
+    "page_range": [
+     15,
+     32
+    ],
+    "score": 39.21943318805438,
+    "content_sha256": "dc9c861d0739e0fa4d48db66f80ca5928a565b37d155cbd9c4777197e45c2c99"
+   },
+   {
+    "file": "chunk_007_Don_t mention the reptiles.md",
+    "chapter": "“Don’t mention the reptiles”",
+    "page_range": [
+     33,
+     58
+    ],
+    "score": 23.975723543002335,
+    "content_sha256": "00811279816d4ba2edab68e4eec9f680c268a036e021835b74a3574b49289443"
+   },
+   {
+    "file": "chunk_024_The secret language.md",
+    "chapter": "The secret language",
+    "page_range": [
+     365,
+     381
+    ],
+    "score": 22.439343507668113,
+    "content_sha256": "5bfa7c28caed1ee9d6695f295781a66ebd7e3bac53730c5deba212332039bbed"
+   },
+   {
+    "file": "chunk_013_Knights of the Sun.md",
+    "chapter": "Knights of the Sun",
+    "page_range": [
+     147,
+     169
+    ],
+    "score": 21.48651994614469,
+    "content_sha256": "2f0bbb36c5816138fa2072bdfd2ae098c20a34138a1bbbb65c8b6bc65ba98658"
+   }
+  ]
+ },
+ {
+  "question": "Who or what rules the world?",
+  "results": [
+   {
+    "file": "chunk_022_Satan_s children.md",
+    "chapter": "Satan’s children",
+    "page_range": [
+     302,
+     325
+    ],
+    "score": 15.180925959435392,
+    "content_sha256": "c0467f8d6522a148c9bab6497da0b239ed435bf50ab4bdc5bb2fb70861cb3fc7"
+   },
+   {
+    "file": "chunk_011_Conquered by the cross.md",
+    "chapter": "Conquered by the cross",
+    "page_range": [
+     117,
+     135
+    ],
+    "score": 10.237971752872703,
+    "content_sha256": "5535cc9656dd0f343f4844da38150da52a162d44d8d60b20cd9bf05ff6fae01b"
+   },
+   {
+    "file": "chunk_013_Knights of the Sun.md",
+    "chapter": "Knights of the Sun",
+    "page_range": [
+     147,
+     169
+    ],
+    "score": 9.69597714520924,
+    "content_sha256": "52b5d85b3e6e46d7e63f164b012c2b7103d58a53340dc5a1e4565c813cccd937"
+   },
+   {
+    "file": "chunk_025_All the Queen_s forces and all the Queen_s men.md",
+    "chapter": "All the Queen’s forces and all the Queen’s men",
+    "page_range": [
+     382,
+     417
+    ],
+    "score": 8.887262483752536,
+    "content_sha256": "197961323f0795997bf913f17458fbea495657f9cfa2c502845f619ff1d2db6d"
+   },
+   {
+    "file": "chunk_023_Where have all the children gone.md",
+    "chapter": "Where have all the children gone?",
+    "page_range": [
+     326,
+     364
+    ],
+    "score": 8.652596803456621,
+    "content_sha256": "aafff91b450ec0833fc500b8386b93bd3a92f152869687dc6b0f23085f025d0a"
+   }
+  ]
+ },
+ {
+  "question": "What are the bloodlines and how do they pass on?",
+  "results": [
+   {
+    "file": "chunk_004_Days of decision.md",
+    "chapter": "Days of decision",
+    "page_range": [
+     10,
+     13
+    ],
+    "score": 15.407269269530026,
+    "content_sha256": "0cb805d420c8ae85bd0bab3570453fd133270873f819b4abc8610681e6954d1a"
+   },
+   {
+    "file": "chunk_010_The Suns of God.md",
+    "chapter": "The Suns of God",
+    "page_range": [
+     92,
+     116
+    ],
+    "score": 14.991840228990597,
+    "content_sha256": "3a5f5acd0dfc49cc346099b455d6a971f09b4bae1442d2ec5485f745f34f2bfb"
+   },
+   {
+    "file": "chunk_009_The Babylonian Brotherhood.md",
+    "chapter": "The Babylonian Brotherhood",
+    "page_range": [
+     64,
+     91
+    ],
+    "score": 14.831760247282691,
+    "content_sha256": "65ee0be35d6298b6a7d468266bfb2920ed96f826939efac100899eaec1366865"
+   },
+   {
+    "file": "chunk_022_Satan_s children.md",
+    "chapter": "Satan’s children",
+    "page_range": [
+     302,
+     325
+    ],
+    "score": 13.252266001062727,
+    "content_sha256": "ebd44e03bb20f5c1d175700d08411536fdf29fe058a67d5e677155a51720093d"
+   },
+   {
+    "file": "chunk_014_Same face_ different mas.md",
+    "chapter": "Same face, different mas",
+    "page_range": [
+     170,
+     191
+    ],
+    "score": 13.08467204357715,
+    "content_sha256": "1ae0d5bbfd0617a6b85d9829423e2fe1a1e1d17c121d83341a1cc0b51da05191"
+   }
+  ]
+ },
+ {
+  "question": "What is the dream world we believe to be real?",
+  "results": [
+   {
+    "file": "chunk_014_Same face_ different mas.md",
+    "chapter": "Same face, different mas",
+    "page_range": [
+     170,
+     191
+    ],
+    "score": 20.810226279653435,
+    "content_sha256": "3707e0a3ad613701c7f6bbc4071f9a736a72e39e54f7ae4e381d722db3f0fcc9"
+   },
+   {
+    "file": "chunk_010_The Suns of God.md",
+    "chapter": "The Suns of God",
+    "page_range": [
+     92,
+     116
+    ],
+    "score": 19.759918251218373,
+    "content_sha256": "90f336f9c2377d5ea7a2524271fa6dc8d207f9bf88e0028a9d7d88f03060ec59"
+   },
+   {
+    "file": "chunk_026_The Goddess and the King.md",
+    "chapter": "The Goddess and the King",
+    "page_range": [
+     418,
+     477
+    ],
+    "score": 19.37937295166462,
+    "content_sha256": "98e0f15b80482253534612148d83f4a4b07bacbd91c0d3f83ae1045aceb31968"
+   },
+   {
+    "file": "chunk_015_Land of the _free.md",
+    "chapter": "Land of the ‘free’",
+    "page_range": [
+     192,
+     210
+    ],
+    "score": 13.418400346217116,
+    "content_sha256": "a46da61f7a0578e0b714cb2fd4b154d224cf1c5f9406986d05bab6d3453dc4af"
+   },
+   {
+    "file": "chunk_027_Casting the spell.md",
+    "chapter": "Casting the spell",
+    "page_range": [
+     478,
+     500
+    ],
+    "score": 13.370782322951218,
+    "content_sha256": "b967a7802ef2f6294608029cb36d0621003222c604d1b12fa7dece273081417b"
+   }
+  ]
+ },
+ {
+  "question": "What happens in the time loop?",
+  "results": [
+   {
+    "file": "chunk_031_Index of illustrations.md",
+    "chapter": "Index of illustrations",
+    "page_range": [
+     530,
+     535
+    ],
+    "score": 19.570713701389046,
+    "content_sha256": "e6aa84bfef1e335b2f8cbd2ad63944ee256e24dee0f903617f732e8e08f99328"
+   },
+   {
+    "file": "chunk_032_Revelations.md",
+    "chapter": "Revelations",
+    "page_range": [
+     536,
+     540
+    ],
+    "score": 15.654235433573445,
+    "content_sha256": "aa70cf6d054b7a5ff8b8519616329cfd6d4e8bf876d7a073250f01ce1710afc2"
+   },
+   {
+    "file": "chunk_010_The Suns of God.md",
+    "chapter": "The Suns of God",
+    "page_range": [
+     92,
+     116
+    ],
+    "score": 12.332007297269941,
+    "content_sha256": "3ed61c59df345b3b74eba797ccd38aeb4b24ca32f5e97b4314eb1e11af696978"
+   },
+   {
+    "file": "chunk_027_Casting the spell.md",
+    "chapter": "Casting the spell",
+    "page_range": [
+     478,
+     500
+    ],
+    "score": 11.260795978197113,
+    "content_sha256": "b691ae0611a7bedb300f8f4bd997cedc6db2427a80e285a5fb6359e89cddcad8"
+   },
+   {
+    "file": "chunk_028_Breaking the spell.md",
+    "chapter": "Breaking the spell",
+    "page_range": [
+     501,
+     511
+    ],
+    "score": 11.185026044228577,
+    "content_sha256": "e41aff1869c3d9ce65915e877a6a21b5f4dcb360032b39c04505b3334157a6bd"
+   }
+  ]
+ },
+ {
+  "question": "What is the biggest secret?",
+  "results": [
+   {
+    "file": "chunk_001_The Biggest Secret-The book that will change the world_pdf.md",
+    "chapter": "The Biggest Secret-The book that will change the world.pdf",
+    "page_range": [
+     1,
+     6
+    ],
+    "score": 10.489845617461757,
+    "content_sha256": "26204fed7c38ccac8f95881086659fbe76ebd88091a0f044e8576274de5b1ad6"
+   },
+   {
+    "file": "chunk_024_The secret language.md",
+    "chapter": "The secret language",
+    "page_range": [
+     365,
+     381
+    ],
+    "score": 10.22548776489284,
+    "content_sha256": "20138709a3181751bf4226ecf481f7df9583755703a625f435865427880f6a24"
+   },
+   {
+    "file": "chunk_031_Index of illustrations.md",
+    "chapter": "Index of illustrations",
+    "page_range": [
+     530,
+     535
+    ],
+    "score": 8.404372621527836,
+    "content_sha256": "c92516183af1ecb914824411360f9236c7727c5d92b12472145814860759588a"
+   },
+   {
+    "file": "chunk_025_All the Queen_s forces and all the Queen_s men.md",
+    "chapter": "All the Queen’s forces and all the Queen’s men",
+    "page_range": [
+     382,
+     417
+    ],
+    "score": 8.151904059963384,
+    "content_sha256": "8f6ad5b3880b2191610a5c498b8cfaa3edc0ef1ca72f38cb4a917d7f8fa706e5"
+   },
+   {
+    "file": "chunk_032_Revelations.md",
+    "chapter": "Revelations",
+    "page_range": [
+     536,
+     540
+    ],
+    "score": 7.9547860686333145,
+    "content_sha256": "aa70cf6d054b7a5ff8b8519616329cfd6d4e8bf876d7a073250f01ce1710afc2"
+   }
+  ]
+ },
+ {
+  "question": "Who are the reptilians?",
+  "results": [
+   {
+    "file": "chunk_007_Don_t mention the reptiles.md",
+    "chapter": "“Don’t mention the reptiles”",
+    "page_range": [
+     33,
+     58
+    ],
+    "score": 5.998328667658796,
+    "content_sha256": "7bcdefd692ad5476d29e8ba049a10138f16708ce99a472f5f6b3b512bc9b2a7d"
+   },
+   {
+    "file": "chunk_022_Satan_s children.md",
+    "chapter": "Satan’s children",
+    "page_range": [
+     302,
+     325
+    ],
+    "score": 5.771960359237762,
+    "content_sha256": "e07c85d526008d2e29602e5609fd6ca8bb045ea319fe56fe435bd9e2fe2bb59d"
+   },
+   {
+    "file": "chunk_008_Chapter 69 of the Book of Enoch we find that among the Watchers who revealed the.md",
+    "chapter": "Chapter 69",
+    "page_range": [
+     59,
+     63
+    ],
+    "score": 5.762404313523919,
+    "content_sha256": "25a1aedfda1a804ee7bd7235e15eda936d32455d7bb20e4ac089a2b6b2f97324"
+   },
+   {
+    "file": "chunk_027_Casting the spell.md",
+    "chapter": "Casting the spell",
+    "page_range": [
+     478,
+     500
+    ],
+    "score": 5.630169583691923,
+    "content_sha256": "02cebb54326fd305a645dfdaf18b9369edaae08aa49ad4b988b415bec2aceee3"
+   },
+   {
+    "file": "chunk_009_The Babylonian Brotherhood.md",
+    "chapter": "The Babylonian Brotherhood",
+    "page_range": [
+     64,
+     91
+    ],
+    "score": 5.538494185052667,
+    "content_sha256": "046624538b4c1e9f476f18dbb6bfee8c9a503fc2a40a7462cbe4782d7f669c0f"
+   }
+  ]
+ },
+ {
+  "question": "What is the planetary dark box?",
+  "results": [
+   {
+    "file": "chunk_006_The Martians have landed.md",
+    "chapter": "The Martians have landed?",
+    "page_range": [
+     15,
+     32
+    ],
+    "score": 12.155314694000413,
+    "content_sha256": "61267afbf9dccb7ef4b9a5ec8c11801ae793368efe359dbe3f14fd1d04959f32"
+   },
+   {
+    "file": "chunk_009_The Babylonian Brotherhood.md",
+    "chapter": "The Babylonian Brotherhood",
+    "page_range": [
+     64,
+     91
+    ],
+    "score": 10.726906662938692,
+    "content_sha256": "07e9ef50a18f22001fc5b6d5363a53111de7bfff0512e3176fa6ffe6aa0ca5d0"
+   },
+   {
+    "file": "chunk_022_Satan_s children.md",
+    "chapter": "Satan’s children",
+    "page_range": [
+     302,
+     325
+    ],
+    "score": 9.680087430294275,
+    "content_sha256": "6437a47b44f9f7c5ba001c845c4611272f0b17d027c009814d70350361ac0415"
+   },
+   {
+    "file": "chunk_007_Don_t mention the reptiles.md",
+    "chapter": "“Don’t mention the reptiles”",
+    "page_range": [
+     33,
+     58
+    ],
+    "score": 9.191616404827847,
+    "content_sha256": "52046b056bce828343c33de9bdc5eb1af71cd9a4324c34f1d6292d3cac1b3122"
+   },
+   {
+    "file": "chunk_010_The Suns of God.md",
+    "chapter": "The Suns of God",
+    "page_range": [
+     92,
+     116
+    ],
+    "score": 8.181190150504918,
+    "content_sha256": "98f35fb9a4600c1db90fab3760ecc954996d61e0996fb6c0a2c3c615270e1649"
+   }
+  ]
+ },
+ {
+  "question": "What did Alice in Wonderland have to do with the World Trade Center?",
+  "results": [
+   {
+    "file": "chunk_029_Bibliography.md",
+    "chapter": "Bibliography",
+    "page_range": [
+     512,
+     515
+    ],
+    "score": 21.979224565071338,
+    "content_sha256": "3e0c35e204998b1d68afbf3f66a7be5337e52e94b946259b754307c916173454"
+   },
+   {
+    "file": "chunk_001_The Biggest Secret-The book that will change the world_pdf.md",
+    "chapter": "The Biggest Secret-The book that will change the world.pdf",
+    "page_range": [
+     1,
+     6
+    ],
+    "score": 19.75076143843774,
+    "content_sha256": "cdbb73dfe5992c7aa2f79abaeb9e4b5897f3c656ae43384fea216c5971f1a011"
+   },
+   {
+    "file": "chunk_019_The Black Sun.md",
+    "chapter": "The Black Sun",
+    "page_range": [
+     252,
+     272
+    ],
+    "score": 16.247898753038903,
+    "content_sha256": "061246e9019bebc8db45e62cc97e98cf08d3a9662ea63de471538639709a9ffc"
+   },
+   {
+    "file": "chunk_023_Where have all the children gone.md",
+    "chapter": "Where have all the children gone?",
+    "page_range": [
+     326,
+     364
+    ],
+    "score": 15.127844595573183,
+    "content_sha256": "33258df035ee550dd2c7c1995e0f1ac96a7a059d6249bcba4baeb532e7fd14d5"
+   },
+   {
+    "file": "chunk_025_All the Queen_s forces and all the Queen_s men.md",
+    "chapter": "All the Queen’s forces and all the Queen’s men",
+    "page_range": [
+     382,
+     417
+    ],
+    "score": 14.081956970412019,
+    "content_sha256": "197961323f0795997bf913f17458fbea495657f9cfa2c502845f619ff1d2db6d"
+   }
+  ]
+ },
+ {
+  "question": "What is the secret ritual of the O.T.O.?",
+  "results": [
+   {
+    "file": "chunk_022_Satan_s children.md",
+    "chapter": "Satan’s children",
+    "page_range": [
+     302,
+     325
+    ],
+    "score": 10.398300792054506,
+    "content_sha256": "fa12dc24dad15a4d7ca048195089e4160b92c8838e96d834b0255b8bdf1933f5"
+   },
+   {
+    "file": "chunk_026_The Goddess and the King.md",
+    "chapter": "The Goddess and the King",
+    "page_range": [
+     418,
+     477
+    ],
+    "score": 10.153351951625691,
+    "content_sha256": "66f949dc21081090ffc0f5a30d2b12b007c9fa70629613756e1df0c160910d3c"
+   },
+   {
+    "file": "chunk_008_Chapter 69 of the Book of Enoch we find that among the Watchers who revealed the.md",
+    "chapter": "Chapter 69",
+    "page_range": [
+     59,
+     63
+    ],
+    "score": 9.685599302423402,
+    "content_sha256": "d8759fe7aaacd9ad89788cbaa544de38188d892bca840307708dbcf1e7ee5a9a"
+   },
+   {
+    "file": "chunk_019_The Black Sun.md",
+    "chapter": "The Black Sun",
+    "page_range": [
+     252,
+     272
+    ],
+    "score": 9.627990654353567,
+    "content_sha256": "7553a64aac3733bc597883f4d80dcdd04504f292c4e9ef0a213c400d2bacf672"
+   },
+   {
+    "file": "chunk_010_The Suns of God.md",
+    "chapter": "The Suns of God",
+    "page_range": [
+     92,
+     116
+    ],
+    "score": 9.407584886314465,
+    "content_sha256": "5bcf32d7eb4ee5f754f7cf38385e1d2da41b55637fe873af1c60ede038e840ff"
+   }
+  ]
+ },
+ {
+  "question": "How does mind control work?",
+  "results": [
+   {
+    "file": "chunk_028_Breaking the spell.md",
+    "chapter": "Breaking the spell",
+    "page_range": [
+     501,
+     511
+    ],
+    "score": 15.125280145888063,
+    "content_sha256": "d7d789a67a9830d20b30850911baca0297b30a99d932d03f4a95ff334b7b5b65"
+   },
+   {
+    "file": "chunk_004_Days of decision.md",
+    "chapter": "Days of decision",
+    "page_range": [
+     10,
+     13
+    ],
+    "score": 14.811655091503397,
+    "content_sha256": "b6a2a156342061d2578a7a85b57eb48f7c7068151268306a08ae0ddde269a28e"
+   },
+   {
+    "file": "chunk_023_Where have all the children gone.md",
+    "chapter": "Where have all the children gone?",
+    "page_range": [
+     326,
+     364
+    ],
+    "score": 14.570391929956829,
+    "content_sha256": "21a70c742eb8c29e88fc7f3fcb9ec6b0bf1f73a13d1f3ca2de2a125d44c9aa33"
+   },
+   {
+    "file": "chunk_026_The Goddess and the King.md",
+    "chapter": "The Goddess and the King",
+    "page_range": [
+     418,
+     477
+    ],
+    "score": 13.769654357208621,
+    "content_sha256": "ef25e3d56c9e8fbc22d590c29c74e05e1dad7cb471b08a10fb5fce2397276ef3"
+   },
+   {
+    "file": "chunk_007_Don_t mention the reptiles.md",
+    "chapter": "“Don’t mention the reptiles”",
+    "page_range": [
+     33,
+     58
+    ],
+    "score": 13.678512819451393,
+    "content_sha256": "d2d603d57dd2f9ec91e46081ab9296964681968faad64109d7c317082e28a2ec"
+   }
+  ]
+ },
+ {
+  "question": "What is infinite love?",
+  "results": [
+   {
+    "file": "chunk_027_Casting the spell.md",
+    "chapter": "Casting the spell",
+    "page_range": [
+     478,
+     500
+    ],
+    "score": 19.63863762931817,
+    "content_sha256": "43ec42fadd54b8ec5e77871d57e2a9777f15f9e1200f71e0d3697429afd9e244"
+   },
+   {
+    "file": "chunk_028_Breaking the spell.md",
+    "chapter": "Breaking the spell",
+    "page_range": [
+     501,
+     511
+    ],
+    "score": 17.309895691189787,
+    "content_sha256": "a0c1154a1ed4443fa80395e6074cc3d5b995fafda7aba16f9783f0c612c0175c"
+   },
+   {
+    "file": "chunk_031_Index of illustrations.md",
+    "chapter": "Index of illustrations",
+    "page_range": [
+     530,
+     535
+    ],
+    "score": 16.370051273075696,
+    "content_sha256": "800d74dd5fb37d7baf37d7ca8ecc44eed1813e6503927f800b1dc44f7fdfdcc5"
+   }
+  ]
+ },
+ {
+  "question": "What is the protocol of the learned elders of Zion?",
+  "results": [
+   {
+    "file": "chunk_017_Money out of nothing.md",
+    "chapter": "Money out of nothing",
+    "page_range": [
+     221,
+     230
+    ],
+    "score": 27.36018197194599,
+    "content_sha256": "e1a7ed03bac4035d7d1a8087d8269d7126e32109b31a643e11ce55aeda4ec49a"
+   },
+   {
+    "file": "chunk_030_Index.md",
+    "chapter": "Index",
+    "page_range": [
+     516,
+     529
+    ],
+    "score": 20.839617970854828,
+    "content_sha256": "e2cfcba42bfbdbb415c865e394cfc65825a69218cbdb72ab09fce5573f0a66c1"
+   },
+   {
+    "file": "chunk_019_The Black Sun.md",
+    "chapter": "The Black Sun",
+    "page_range": [
+     252,
+     272
+    ],
+    "score": 18.719867813102415,
+    "content_sha256": "dcd6ae9baf0d93a64f2195d583279dd397391acc7b8db0cfdafd16de47d78a4b"
+   },
+   {
+    "file": "chunk_025_All the Queen_s forces and all the Queen_s men.md",
+    "chapter": "All the Queen’s forces and all the Queen’s men",
+    "page_range": [
+     382,
+     417
+    ],
+    "score": 14.469799068855671,
+    "content_sha256": "fc4ec45745013d9e0ffd47e63df7c9ee3d660a99799ebd675efb8f0bf220de23"
+   }
+  ]
+ },
+ {
+  "question": "What is the robots' rebellion about?",
+  "results": [
+   {
+    "file": "chunk_015_Land of the _free.md",
+    "chapter": "Land of the ‘free’",
+    "page_range": [
+     192,
+     210
+    ],
+    "score": 7.877845314895773,
+    "content_sha256": "591eed67a9084ed418a551033d358521804310da11f09745347e23d57fc79418"
+   },
+   {
+    "file": "chunk_001_The Biggest Secret-The book that will change the world_pdf.md",
+    "chapter": "The Biggest Secret-The book that will change the world.pdf",
+    "page_range": [
+     1,
+     6
+    ],
+    "score": 7.491676749134299,
+    "content_sha256": "d23f37c5640f2d73d5087cbbdde578fbda62553e76fd41a9ca6224b84553fb9b"
+   },
+   {
+    "file": "chunk_031_Index of illustrations.md",
+    "chapter": "Index of illustrations",
+    "page_range": [
+     530,
+     535
+    ],
+    "score": 7.085996152518127,
+    "content_sha256": "0ba6c4da631660c03714c377acf8a1473014fb0a947229efefe8a32b44e5cca4"
+   },
+   {
+    "file": "chunk_017_Money out of nothing.md",
+    "chapter": "Money out of nothing",
+    "page_range": [
+     221,
+     230
+    ],
+    "score": 6.982123589279985,
+    "content_sha256": "243107b796d3e2862543b0fe51fbce2b4b717bffd8be7e2afb3be24c060cddd7"
+   },
+   {
+    "file": "chunk_004_Days of decision.md",
+    "chapter": "Days of decision",
+    "page_range": [
+     10,
+     13
+    ],
+    "score": 6.487576209185747,
+    "content_sha256": "85d06dfa59b85bb3277f624b78161db396d58c9d4864e3de9d88d8c8b202cb88"
+   }
+  ]
+ },
+ {
+  "question": "What does this book say about the Moon?",
+  "results": [
+   {
+    "file": "chunk_027_Casting the spell.md",
+    "chapter": "Casting the spell",
+    "page_range": [
+     478,
+     500
+    ],
+    "score": 11.795363337152935,
+    "content_sha256": "b691ae0611a7bedb300f8f4bd997cedc6db2427a80e285a5fb6359e89cddcad8"
+   },
+   {
+    "file": "chunk_006_The Martians have landed.md",
+    "chapter": "The Martians have landed?",
+    "page_range": [
+     15,
+     32
+    ],
+    "score": 11.46833486884216,
+    "content_sha256": "8ce61645f0f06b48170718e61d180c8aa5cdb223b11e6cde5381e9054d9dc29a"
+   },
+   {
+    "file": "chunk_026_The Goddess and the King.md",
+    "chapter": "The Goddess and the King",
+    "page_range": [
+     418,
+     477
+    ],
+    "score": 10.009480005963898,
+    "content_sha256": "61a1394a78c374f4ea4ba4c421570a850ff91c4f53351f78af44359e93253df4"
+   },
+   {
+    "file": "chunk_009_The Babylonian Brotherhood.md",
+    "chapter": "The Babylonian Brotherhood",
+    "page_range": [
+     64,
+     91
+    ],
+    "score": 9.957185912651473,
+    "content_sha256": "dd88b30a6e35ea2d180defd34acdfbdb9716507e144b2b69203fdf6609a56976"
+   },
+   {
+    "file": "chunk_024_The secret language.md",
+    "chapter": "The secret language",
+    "page_range": [
+     365,
+     381
+    ],
+    "score": 9.701828178818985,
+    "content_sha256": "894bf0a7ff275e81d0157ab6ff94d0956a89abe74982cb33fa70bc07dd90ea03"
+   }
+  ]
+ },
+ {
+  "question": "What is the Second Coming?",
+  "results": [
+   {
+    "file": "chunk_015_Land of the _free.md",
+    "chapter": "Land of the ‘free’",
+    "page_range": [
+     192,
+     210
+    ],
+    "score": 9.34254685272599,
+    "content_sha256": "d1bfbdd42a01e3420cf0e87a02d94ff94d938c61811fdf43e31ce8a1c1014fae"
+   },
+   {
+    "file": "chunk_019_The Black Sun.md",
+    "chapter": "The Black Sun",
+    "page_range": [
+     252,
+     272
+    ],
+    "score": 8.867024279952783,
+    "content_sha256": "de7324edccd2404b5c4b389efd02bda0d9c281f561c5e97b88a8d5bf156c0815"
+   },
+   {
+    "file": "chunk_027_Casting the spell.md",
+    "chapter": "Casting the spell",
+    "page_range": [
+     478,
+     500
+    ],
+    "score": 8.71683099525382,
+    "content_sha256": "b691ae0611a7bedb300f8f4bd997cedc6db2427a80e285a5fb6359e89cddcad8"
+   },
+   {
+    "file": "chunk_020_The network today.md",
+    "chapter": "The network today",
+    "page_range": [
+     273,
+     293
+    ],
+    "score": 8.607997142675703,
+    "content_sha256": "ecaace37ece76d149017f99d526885e489d34f50c50d969a5de600eb34ac2333"
+   },
+   {
+    "file": "chunk_017_Money out of nothing.md",
+    "chapter": "Money out of nothing",
+    "page_range": [
+     221,
+     230
+    ],
+    "score": 8.604087527308826,
+    "content_sha256": "d90c77864114a1b44ad3bbb0818489f1a0323641a8c72293cbf2d73906baa231"
+   }
+  ]
+ },
+ {
+  "question": "What does the author conclude?",
+  "results": [
+   {
+    "file": "chunk_007_Don_t mention the reptiles.md",
+    "chapter": "“Don’t mention the reptiles”",
+    "page_range": [
+     33,
+     58
+    ],
+    "score": 15.759431675782395,
+    "content_sha256": "27a1e6f6f02aea7301b9cf5fbcbd2b356041d62bec818def21f969f1564236fa"
+   }
+  ]
+ },
+ {
+  "question": "What does the first chapter or first article of this book cover?",
+  "results": [
+   {
+    "file": "chunk_006_The Martians have landed.md",
+    "chapter": "The Martians have landed?",
+    "page_range": [
+     15,
+     32
+    ],
+    "score": 24.83706075586182,
+    "content_sha256": "37ae304a9bdd7d2646dc44cc2fd5edc149d66d05c4111d415bf77811f810be57"
+   },
+   {
+    "file": "chunk_015_Land of the _free.md",
+    "chapter": "Land of the ‘free’",
+    "page_range": [
+     192,
+     210
+    ],
+    "score": 20.110458508885202,
+    "content_sha256": "c8fbea8998347d6a29b90d11ed960c3e8911475a89352eaac373a667d07903a3"
+   },
+   {
+    "file": "chunk_025_All the Queen_s forces and all the Queen_s men.md",
+    "chapter": "All the Queen’s forces and all the Queen’s men",
+    "page_range": [
+     382,
+     417
+    ],
+    "score": 12.989977760275163,
+    "content_sha256": "5751f0aa5b2f713c61cc57e62f6b80e3a8cdf38b246d216d74c78af852944059"
+   },
+   {
+    "file": "chunk_020_The network today.md",
+    "chapter": "The network today",
+    "page_range": [
+     273,
+     293
+    ],
+    "score": 12.547183225309155,
+    "content_sha256": "c0476bc17caf08a6d697292f04cbd682dd5dec88d44cfaaaa72998e694d76527"
+   }
+  ]
+ },
+ {
+  "question": "Summarise this book in one paragraph.",
+  "results": [
+   {
+    "file": "chunk_011_Conquered by the cross.md",
+    "chapter": "Conquered by the cross",
+    "page_range": [
+     117,
+     135
+    ],
+    "score": 20.961708325665995,
+    "content_sha256": "c28a4a1eee25579375c506b6678dffabf62ce1c72ab002e5323df6ec8c86583c"
+   },
+   {
+    "file": "chunk_017_Money out of nothing.md",
+    "chapter": "Money out of nothing",
+    "page_range": [
+     221,
+     230
+    ],
+    "score": 15.98479606556306,
+    "content_sha256": "8cee45cccbe539756e542b176e98f92beecaf69b324fc4c54d204862b1559ef5"
+   },
+   {
+    "file": "chunk_020_The network today.md",
+    "chapter": "The network today",
+    "page_range": [
+     273,
+     293
+    ],
+    "score": 13.262169819524484,
+    "content_sha256": "92aac071074f4115eafa5e95890e6a01ea7a3eabf7d51e00fba0f50d84513f4c"
+   },
+   {
+    "file": "chunk_013_Knights of the Sun.md",
+    "chapter": "Knights of the Sun",
+    "page_range": [
+     147,
+     169
+    ],
+    "score": 12.777742202105879,
+    "content_sha256": "3f027768834288f5d081c39e6beb3cd793d9c87a52ef0de9b8dc4d540673877c"
+   }
+  ]
+ }
+]

@@ -1,0 +1,262 @@
+/* StudyNotes — study-notes.css
+ *
+ * The Study Notes bar and the model/stats footer it shares the column with.
+ *
+ * Split out of `styles.css` in task 00169 step 0, from the recurring 00001
+ * architecture audit: the file was 1200 lines across 11 concerns and every task
+ * cited it by absolute line number. Every rule below is verbatim from its original
+ * range — no selector moved and no declaration was edited — so the cascade is
+ * preserved by the import order in `main.js`.
+ */
+
+/* ---------- Study Notes (task 00166) ---------- */
+/* Task 00167 (reader, 2026-12-12): the form sits at the **bottom** of the bar, shaped
+   like the chat composer — one input row with a `+` button beside it — instead of a
+   textarea with an "Add note" button at the top. The notes list takes the remaining
+   height; the form is pinned to the bottom of the flex column. */
+/* Task 00224: **the bar owns the one number the attachment mark bleeds by** — read twice, by the
+   scroller (`.note-list-wrap`, which takes the same amount out of its own right edge as air) and by the
+   mark itself (`.note-clip`, which offsets `right` by it). On the bar and not on the scroller because a
+   custom property inherits *down*: on the scroller, a card rendered outside it would lose the offset
+   entirely, since `calc()` on an unset variable is invalid at computed-value time. */
+.study-col { gap: 8px; --note-clip-bleed: 12px; }
+/* Task 00196: the scope line under the title says whose notes the bar is showing, so a
+   switch of conversation reads on screen instead of silently changing the contents. It is
+   a **label beside a control**, not a placeholder, so it takes `--fg-muted` — §8 grades a
+   *hint* down to `--fg-hint`, and a static hint line keeps `--fg-muted`; the same treatment
+   `.panel-hint` and `.panel-empty` already carry in `menubar.css`. */
+.note-scope { margin: 0; font-size: 11.5px; color: var(--fg-muted); text-wrap: pretty; }
+/* Task 00196: the notes that belong to no conversation, listed in their own labelled
+   group rather than mixed into a conversation's list or dropped. One hairline separates the
+   two — `--edge-rest`, the token every surface edge in the app uses (§3) — so the group
+   reads as a section of the bar and not as a second panel. */
+.note-group {
+  margin-top: 4px; padding-top: 8px;
+  border-top: 1px solid var(--edge-rest);
+  display: flex; flex-direction: column; gap: 4px;
+}
+.note-group-title { margin: 0; font-size: 12px; font-weight: 650; color: var(--fg-default); }
+/* Task 00224: the scroller **holds the air the attachment mark bleeds into**. A mark hanging over
+   the card's right edge is a descendant that leaves the card, and `.note-list-wrap` is the box that
+   paints them — `overflow-y: auto` computes its other axis to `auto` as well, so with the air taken
+   back the mark does not disappear, it becomes horizontal scroll: measured at 1280 × 900 with the same
+   `right: -12px` and `padding-right: 0`, `scrollWidth` **330** against `clientWidth` **319** and
+   **11 px** of the glyph outside the scroller's box (`/tmp/dc-agent-00224/after.json`,
+   `at1280x900_noAir`). With the padding it measures `scrollWidth == clientWidth` at both viewports and
+   1 px to spare. The band the mark bleeds into is also the band an overlay slider floats over while
+   the list scrolls; a lane of its own would cost `--scroll-w` (24 px) more of the text column, which
+   puts an anchored card at 243 px — under task 00189's 263 px floor — so the band is shared. */
+.note-list-wrap {
+  flex: 1; min-height: 0; overflow-y: auto;
+  padding-right: var(--note-clip-bleed);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.note-form {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface-glass);
+  backdrop-filter: blur(var(--blur)) saturate(1.5);
+  border: 1px solid var(--line-field);
+  border-radius: var(--radius-md);
+  padding: 6px 8px;
+  flex: none;
+}
+/* The field's own border carries focus, the way the composer's does (`composer.css`,
+   `.composer:focus-within`) — the textarea keeps `outline: none` because the border is the
+   focus ring. Recurring 00006: the note field had neither, so keyboard focus was invisible. */
+.note-form:focus-within { border-color: var(--line-focus); }
+.note-input {
+  flex: 1; min-width: 0;
+  border: none; background: transparent;
+  color: var(--fg-default);
+  font: inherit; font-size: 13px;
+  resize: none;
+  padding: 3px 0;
+  outline: none;
+}
+/* Task 00171 (reader, 2026-12-12): the field's hint sits **below** the content it hints at.
+   `--fg-hint` is `--fg-muted` taken down in weight, not a second hand-picked colour, so it
+   follows every palette's own muted text and cannot land on its own background. */
+.note-input::placeholder { color: var(--fg-hint); }
+/* The `+` is the composer's send button with the arrow swapped for a plus (task 00167).
+   Same shape, same colour, same hit target — a different glyph, the same signature. */
+.note-add-btn {
+  flex: 0 0 auto;
+  width: 30px; height: 30px; padding: 0;
+  border: none; border-radius: var(--radius-md);
+  background: var(--action-primary); color: var(--fg-on-action);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; line-height: 1; cursor: pointer;
+}
+.note-add-btn:hover:not(:disabled) { background: var(--action-primary-hover); }
+.note-add-btn:disabled { opacity: 0.45; cursor: default; }
+.note-add-btn:focus-visible { outline: 2px solid var(--line-focus); outline-offset: 1px; }
+.note-anchor { margin: 0; font-size: 11.5px; color: var(--fg-muted); display: flex; gap: 6px; align-items: center; }
+.note-anchor-clear {
+  border: none; background: transparent; color: var(--fg-muted);
+  font: inherit; font-size: 11.5px; text-decoration: underline; cursor: pointer; padding: 0;
+}
+.note-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+/* A note bubble arrives on `appear` at the enter token — the family table in
+   `UI_Preferences.md` §2 puts anything arriving there, and a note is not part of the
+   conversation stream, so it does not slide. */
+.note-bubble {
+  position: relative;
+  background: var(--surface-muted);
+  border: 1px solid var(--edge-rest);
+  border-radius: var(--radius-lg);
+  padding: 8px 28px 8px 10px;
+  animation: appear var(--motion-enter) var(--motion-ease);
+}
+/* Leaving is the shorter exit duration, because the reader has asked for it to go. */
+.note-bubble.leaving { animation: depart var(--motion-exit) var(--motion-ease) forwards; }
+/* The attachment mark. Task 00189 put a 14 px clip inside the card's right gutter; **task 00224 made
+   it bigger and let it hang over the edge** — reader: *"The paperclip looks so small on the study note
+   attached, can it be bigger and bleed beyond (outward) from the container? It would look nicer like a
+   real paperclip does."*
+
+   **Size 24 px**, and `CLIP_PX` in `components/NoteBubble.svelte` is the only place it is written: the
+   span carries no width or height, so it shrink-wraps the glyph (§6 — still Iconoven's own clip). The
+   14 / 18 / 20 / 24 sweep at both viewports (`/tmp/dc-agent-00224/sweep.json`) clears the × by the same
+   2 px at every size and clips nothing, so the tie-break is how much of the glyph leaves the card at a
+   12 px bleed: **78.6 % / 61.1 % / 55 % / 45.8 %**. 24 is the only one that leaves more of the clip on
+   the paper than off it.
+
+   **Bleed 12 px of offset — 11 px of the glyph past the card's edge**, `right: calc(-1 *
+   var(--note-clip-bleed))`, the token on `.study-col`. The air is the scroller's padding of the same
+   token, so the mark lands inside the scroll box instead of becoming scroll: `scrollWidth ==
+   clientWidth` at both viewports with 1 px to spare (see `.note-list-wrap` above).
+
+   **Height `top: 26px`, below the ×**, because the × owns the top right at `top: 4px; right: 4px`,
+   20 × 20 (task 00189) and that corner is untouched here — a mark sharing its row and crossing the
+   edge would sit on the glyph. Measured **2 px** of clear air, no overlap on any card, and the mark's
+   bottom **6.5 px** inside the shortest card (57.5 px) at 1280 × 900, 26 px inside the shortest at
+   420 × 800.
+
+   **The card's right gutter is the ×'s, and nothing else.** 00189 widened an anchored card to
+   `padding-right: 45px` for a mark that sat *inside* it; that rule and the `.anchored` hook that
+   carried it are gone, so an anchored card keeps the 28 px every card has. The text column follows:
+   **262.3 → 267.3 px** at 1280 × 900 and **164.8 → 169.8 px** at 420 × 800 on the cards that carry the
+   mark, clear of task 00189's 263 / 166 floor, while a plain card gives up the scroller's air instead
+   (279.3 → 267.3, 181.8 → 169.8) — both kinds now measure the same column
+   (`/tmp/dc-agent-00224/text_column.json`).
+
+   **A state, not a control**: no opacity ramp, no hover background, `transition-duration: 0s`. The × is
+   dimmed to 0.5 and brightens on hover because it is an affordance; the clip is a fact about the note,
+   legible at rest, and `--fg-muted` is the token the source line beside it uses (§2). Contrast over all
+   **24** palettes (§7): **3.44 – 7.06** on the card's `--surface-muted` — the same figure that token
+   has always had there, and the × measures **1.90 – 2.96** at its resting 0.5 — and **4.48 – 8.78** on
+   the bar's `--surface-glass` past the edge, dimmest `espresso`, nothing under the 3:1 floor
+   (`/tmp/dc-agent-00224/clip_contrast.json`). */
+.note-clip {
+  position: absolute; top: 26px; right: calc(-1 * var(--note-clip-bleed));
+  display: flex;
+  color: var(--fg-muted);
+}
+.note-text { margin: 0; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+/* Task 00197 (reader: *"the attached part to the note has grey background, instead it should just look
+   like a link"*): the grey was the **button's own chrome**, not a surface anyone chose. Measured before the
+   change (`/tmp/source_before.json`): the element is a `<button>` with no reset, so it carries the UA's
+   `background: rgb(239, 239, 239)`, a **`2px outset`** border, `padding: 1px 6px` and `text-align: center` —
+   a raised panel with centred text, which is exactly what the reader photographed. Task 00183 made it a
+   control; the control's chrome came with it.
+
+   So the fix resets the chrome and gives the line a colour the palette owns: `--fg-link` (`base.css`, a
+   derivation of the palette's own accent, **4.65 – 16.78** over all 24 palettes with nothing under AA). The
+   underline is what makes it read as a link, and on the two palettes whose accent is neutral it is the only
+   thing that does (§8).
+
+   **The states are the palette's own**: hover steps to `--action-primary-hover`, the palette's own lighter
+   accent, and focus takes `--line-focus`, the accent's own line — no new colour, and no hover-only affordance,
+   because 00183's `aria-label` already names what the line does. */
+.note-source {
+  display: inline-block;
+  margin: 4px 0 0;
+  padding: 0;
+  border: none;
+  background: none;
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: 11px;
+  text-align: left;
+  color: var(--fg-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+  cursor: pointer;
+}
+.note-source:hover { color: var(--action-primary-hover); }
+.note-source:focus-visible { outline: 2px solid var(--line-focus); outline-offset: 2px; }
+.note-x {
+  position: absolute; top: 4px; right: 4px;
+  width: 20px; height: 20px; padding: 0;
+  border: none; border-radius: var(--radius-md);
+  background: transparent; color: var(--fg-muted);
+  font-size: 14px; line-height: 1; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0.5;
+  transition: opacity var(--motion-enter) var(--motion-ease);
+}
+.note-bubble:hover .note-x, .note-x:focus-visible { opacity: 1; color: var(--fg-default); background: var(--surface-selected); }
+
+.sidebar {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-glass);
+  backdrop-filter: blur(var(--blur)) saturate(1.5);
+  border: 1px solid var(--edge-rest);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-surface);
+  overflow: hidden;
+}
+/* Seven selectors used to be here and have no markup any more (recurring 00006, step 4 —
+   "a token declared and never used"): `.sidebar-head`, `.brand`, `.new-chat`, `.conv-list`,
+   `.conv-row`, `.conv-title`, `.conv-del`. Measured over `ui/frontend/src` with every
+   extension scanned: each name occurs in this file and nowhere else. The sidebar is
+   `components/Sidebar.svelte` (`.sidebar`, `.sidebar-foot` and the footer's own classes), the
+   wordmark is `components/BrandMark.svelte` in `styles/brand.css` (`.brand-mark`), and the
+   conversation list is `components/TabBar.svelte` / the sidebar's own rows. Nothing was
+   repointed — the rules were dead, so they are removed rather than moved. */
+/* model + generation stats, bottom of the sidebar (task 0126) */
+.sidebar-foot {
+  padding: 8px 14px;
+  border-top: 1px solid var(--edge-ambient);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--fg-muted);
+  /* task 00195: the readout wraps onto further rows, so the footer takes the height it
+     asks for instead of clipping the second row against the bar's own scroll container. */
+  flex: none;
+  overflow: visible;
+}
+.foot-row { display: flex; align-items: center; gap: 6px; }
+.foot-idle { font-family: var(--font-mono); font-size: 10.5px; }
+.status-dot { width: 8px; height: 8px; border-radius: 50%; background: #c0392b; flex-shrink: 0; }
+.status-dot.ok { background: #3f9e63; }
+.model-badge {
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-family: var(--font-mono); font-size: 11px;
+}
+
+.live-stat { font-family: var(--font-mono); font-size: 11px; color: var(--fg-default); font-variant-numeric: tabular-nums; }
+.live-stat.done { color: var(--fg-muted); }
+.live-stat:not(.done)::before { content: '▍ '; }
+/* Task 00195: the readout now carries two figures (generation and prompt reading), and it
+   has to read at the **compact** bar width — 205 px in `split`/`notesNarrow`, 273 px in
+   `even`/`notesWide`, against 28 px of the footer's own padding. The line wraps to a second
+   row rather than being cropped or ellipsised: a rate the reader cannot read is not a
+   figure, and the bar's own scroll container is what clipped the second row before. The
+   sub-figure sits on the muted text one step down, so it is graded rather than competing. */
+/* `.foot-row` is `display: flex` with no `min-width: 0`, so a wrapped line inside it would
+   be measured against the row's own box rather than the bar's — the wrap has to be allowed
+   here, on the span, or the second figure is pushed out of the bar at 122 px of footer. */
+.foot-row { min-width: 0; flex-wrap: wrap; }
+.live-stat.done { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; min-width: 0; }
+.foot-stat-sub { font-family: var(--font-mono); font-size: 10.5px; color: var(--fg-hint); font-variant-numeric: tabular-nums; }
+/* `.theme-toggle` went with the same measurement (recurring 00006): the palette control is a
+   menu-bar icon opening a centred card (`UI_Preferences.md` §1), not a toggle in the sidebar,
+   and no markup carries the name. The palette swatches are `.theme-swatches` / `.theme-name`
+   in `styles/brand.css` and the theme card in `components/ToolRail.svelte`. */

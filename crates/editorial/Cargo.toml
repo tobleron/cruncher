@@ -1,0 +1,25 @@
+[package]
+name = "editorial"
+version.workspace = true
+edition.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+# `summarize` carries the splitter and CPython's repr, and the Python side imports both the
+# same way (`editorial.py` reuses `DocumentSummarizer._split_preserving_text`).
+hex = "0.4"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = { version = "0.10", features = ["asm"] }
+chunk = { path = "../chunk" }
+summarize = { path = "../summarize" }
+# The endpoint the copy-edit goes to, and the run's own error type (task 0217's retry rule
+# lives in `crates/llm`, not here).
+llm = { path = "../llm" }
+thiserror = "2.0"
+
+
+[dev-dependencies]
+archive = { path = "../archive" }

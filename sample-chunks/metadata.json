@@ -1,0 +1,34 @@
+{
+  "document": "Science of Everyday Things - Volume 2 - Real-Life Physics.pdf",
+  "sample": true,
+  "note": "Nine of 365 pages are chunked here, as the sample the reader asked to inspect. The whole book runs the same route.",
+  "titles": {
+    "generated_by_the_pipeline": 0,
+    "taken_from_the_book": 1,
+    "disclosure": "Every chunk title in this book is the book's own wording. Where a stretch carries no title of its own the pipeline names it and marks it generated — that note appears here, once, and not inside any chunk."
+  },
+  "chunking": {
+    "route": "the book's own titles",
+    "depth_ceiling_pages": 2.4,
+    "depth_ceiling_derivation": "DATA_CRUNCHER_CHUNK_TRIM_CHARS (8000) / the book's own 3353 chars per page",
+    "depth_decided_by": "the pipeline sets the ceiling; the model chooses a split index inside it",
+    "page_numbers": {
+      "pdf": "counting from the cover",
+      "printed": "the folio the page prints in its footer — the table-of-contents numbering"
+    }
+  },
+  "chunks": [
+    {
+      "file": "00001_Conservation_Laws_of_Mass.md",
+      "title": "Conservation Laws of Mass",
+      "part": "General Concepts",
+      "entry": "Conservation Laws",
+      "pdf_pages": [36, 37],
+      "printed_pages": [30, 31],
+      "generated": false,
+      "headings": ["Conservation of Mass", "Electric Charge", "Firing a Rifle", "Rocketing Through Space"],
+      "paragraphs": 13,
+      "chars": 9140
+    }
+  ]
+}

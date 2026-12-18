@@ -1,0 +1,231 @@
+/* TabBar — tabs.css
+ *
+ * The tab strip: the browser-shaped tabs, the archive button and its menu, `+` for a new chat.
+ *
+ * Split out of `styles.css` in task 00169 step 0, from the recurring 00001
+ * architecture audit: the file was 1200 lines across 11 concerns and every task
+ * cited it by absolute line number. Every rule below is verbatim from its original
+ * range — no selector moved and no declaration was edited — so the cascade is
+ * preserved by the import order in `main.js`.
+ */
+
+/* ---------- tab strip (task 0123) ---------- */
+/* The strip sits inside a wrapper so the archive dropdown can escape the scroll
+   box (task 0140): an overflow container clips absolutely positioned children. */
+/* Task 00151: the strip belongs to the chat window, not to the chrome. It takes the
+   page colour and no border of its own, so it and the conversation read as one
+   surface; the separation the reader asked for comes from the menu bar above, which
+   keeps its raised band and its hairline. */
+/* Task 00169 (reader): the tabs were "disconnected from the body of the chat window".
+   00151 gave the strip the page colour and 00155 gave the tabs rounded-on-top feet,
+   and 00167 took the window's frame off — so a near-square foot was a promise that the
+   tab merges into a surface, with no surface under it. The join is now explicit:
+   **the strip is the desk the tabs sit on**, it carries a hairline across the width of
+   the column, its inset matches the content column's 24 px, and the selected tab lands
+   on that line with **square feet** and no border of its own crossing it. */
+/* Task 00179: the strip is the left half of the chrome panel (`styles/layout.css`,
+   `.chrome`). It is a **flex child** now, so it takes the space the bar leaves. It is no
+   longer a surface: the panel behind it carries the glass, so `--surface-page` and its own
+   `border-bottom` went away and the panel's bottom border is the one desk line (§3)
+   *(task 00229: that border came off too — `styles/layout.css`, `border-bottom: none` — so the desk
+   line is the bar's own open bottom edge, and the strip sits on it)*.
+
+   No inset of its own before the divider: the strip's **24 px** right padding *is* the air the
+   line sits in, and the icon group takes the same 24 px on its side (`styles/menubar.css`), so
+   the divider is centred in equal air on both sides. A second, smaller number here would have
+   made the two sides of the line different distances for no reason. */
+/* Task 00201's break lived here — a 1 px `--surface-page` band painted over the panel's
+   border row for exactly the selected tab's span, from custom properties TabBar.svelte
+   measured. **Task 00229 took the line away** (`styles/layout.css`: `border-bottom: none` on
+   `.chrome`, the only horizontal under the bar), so there is nothing to break: the same band
+   would have painted the page colour over the panel's **shadow** on the row below it, a lighter
+   1 px stripe under the tab. The rule and the measurement went together; the wrapper stays,
+   because it is the box the archive dropdown escapes into (task 00140). */
+.tabbar-wrap { position: relative; flex: 1 1 0; min-width: 0; }
+.tabbar {
+  /* Task 00188: the gap is the **curl's** width, 8 px. The selected tab's feet flare 8 px into the
+     strip, so the gap is what keeps that flare from painting the neighbouring tab's outline — the
+     curl sets the spacing rather than the spacing bounding the curl. It was 4 px, the size of the
+     idle feet; see §3. */
+  display: flex; align-items: flex-end; gap: 8px;
+  /* 24px, not 16px: the content column insets its text by 24px (`styles/chat.css`,
+     `.chat-column`), so the desk starts where the conversation starts. The bottom
+     padding is 0 so every control lands on the bar's bottom edge instead of hovering
+     above it (task 00229: the hairline it used to land on is gone). */
+  padding: 6px 24px 0;
+  overflow-x: auto;
+}
+/* square archive button at the end of the strip (task 0140) */
+.tab-archive {
+  width: 26px; height: 26px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--edge-rest);
+  /* gentler than the tabs, same language (task 00155): rounded on top, near square
+     below, so the two icon controls belong to the row without reading as conversations */
+  border-radius: 8px 8px 3px 3px;
+  background: var(--surface-muted); color: var(--fg-muted);
+}
+.tab-archive:hover { color: var(--fg-default); background: var(--surface-selected); }
+.tab-archive[aria-expanded='true'] { color: var(--fg-default); border-color: var(--line-focus); }
+.archive-menu {
+  position: absolute; top: 100%; right: 16px; z-index: 30;
+  min-width: 260px; max-width: 360px; max-height: 50vh; overflow-y: auto;
+  background: var(--surface-raised);
+  border: 1px solid var(--edge-rest);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-surface);
+  padding: 8px;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.archive-title { margin: 2px 6px 6px; font-size: 11px; color: var(--fg-muted); }
+.archive-row {
+  display: flex; align-items: center; gap: 8px;
+  width: 100%; text-align: left;
+  border: none; background: transparent; color: var(--fg-default);
+  border-radius: var(--radius-md); padding: 7px 10px; font-size: 12.5px;
+}
+.archive-row:hover { background: var(--surface-selected); }
+/* Browser-shaped (task 00155, after 00151 put the strip on the page colour): the top
+   corners are rounded to about half the tab's ~30px height and the bottom stays square,
+   the way a browser tab reads as a card lifted off its strip.
+
+   **Task 00229 (reader): the idle tab loses its outline** — *"the un-highlighted tabs still
+   have white borders"*. The border was `--edge-rest`, the palette's own edge token, which reads
+   as a grey hairline on the light palettes and as a light one on the dark ones; that is the
+   "white border" the reader saw, and §7's one-token-per-kind rule says the fix is to stop drawing
+   it on the idle tab, not to recolour it. So the idle tab is **text on the bar**, and the
+   affordance is hover alone (`.tab:hover` paints `--surface-selected`).
+
+   **The border box stays, transparent.** `border: 1px solid transparent` keeps the idle tab and the
+   selected tab the same height and puts both pairs of feet on the same row: measured, both
+   `.tab.active` and `.tab:not(.active)` are **29 px** tall with their boxes ending at the same y.
+   A removed border would have made the selected tab 2 px taller than its neighbours and lifted it
+   off the baseline the reader asked for. Nothing is painted — measured on all 24 palettes, no
+   `--edge-rest` row anywhere in the strip.
+
+   **The feet square up on the bar's baseline.** The idle feet were **4 px** (task 00188: *"they are
+   outlines on the desk"*); the outline is gone, so that reason is gone with it, and the reader's
+   *"the rounded tabs are not properly fitting at the 0 level of the menu bar"* is the other half.
+   Both states now round the **top pair only** — `border-radius: 14px 14px 0 0` — so the tab meets
+   the bar's bottom edge across its whole width instead of lifting off it at the corners. The
+   selected tab's declaration of the same value is dropped; one rule carries it for both. */
+.tab {
+  display: flex; align-items: center; gap: 6px;
+  max-width: 220px;
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  border-radius: 14px 14px 0 0;
+  background: transparent;
+  color: var(--fg-muted);
+  font-size: 12.5px; font-weight: 550;
+  white-space: nowrap;
+}
+.tab:hover { color: var(--fg-default); background: var(--surface-selected); }
+/* The selected tab is the only one that reaches the desk: square feet, no bottom border
+   of its own, so the hairline runs past it rather than through it.
+
+   Task 00180 (reader: *"remove yellow borders fro the tabs, looks bad. The tab itself should
+   blend into its highlighted window"*): **no coloured line anywhere in the strip.** The accent
+   stripe went — `--action-primary` is the palette's own accent, so on the warm palettes it is
+   amber (gruvbox `#fabd2f`, ayu `#ffb454`, monokai `#ffd866`), which is the yellow that was
+   reported — and so did `--line-focus` on the sides, the second border the reader saw.
+
+   What carries the selection is then the reader's own word: the tab **blends into the window**.
+   It takes `--surface-page`, the surface of the conversation below it, so the tab and the window
+   are one surface and the selection is where they meet; the square feet and the transparent bottom
+   border keep that seam unbroken. The shadow went with it — a shadow says *raised*, and a raised
+   chip does not merge into anything.
+
+   The surface step was measured before choosing, because 00151 warned that a step alone will not
+   carry a selection: `--surface-raised` against the panel is only **1.01 – 1.10** across the
+   17 palettes measured then (task 00182 took the catalogue to 24, and the step
+   range across all of them is 1.01 – 2.25), which is why a raised chip needed the
+   stripe in the first place. `--surface-page`
+   against the panel is **1.05 – 1.21** — a larger step, and the one that means something. The
+   text token carries the rest: `--fg-default` at 600 measures **8.37 – 18.32** where `--fg-muted`
+   at 550 measures **4.91 – 7.85**, and neither is below AA on any of the 17 palettes
+   measured then. Task 00182 re-swept all 24: idle **4.62 – 9.46**, selected
+   **6.93 – 18.32**, `belowAA: []`. */
+/* Task 00188 (reader: *"the rounded tabs should have an inverted round at the bottom (as if
+   it's coming out of the window from where it blends)"*): the selected tab's feet **curl outward**
+   into the strip, the way a browser tab leaves the desk.
+
+   **The carrier is the tab, and the material is the window's own surface.** A curl drawn *on* the
+   tab as a border radius would round the tab's corners **inward**, painting the desk's glass into
+   the corner — the tab pinched at the feet, sitting *on* the desk. A curl drawn by the **strip**
+   would need a pseudo-element under every tab and a second geometry for the one that is selected.
+   What the reader described is the tab **coming out of the window**, so the flaring material is
+   `--surface-page`, the same surface the tab already takes and the one the conversation below the
+   desk carries: the tab widens at the bottom and joins the window, and the desk reads as curving up
+   around it. One carrier, one colour, both surfaces already on the record.
+
+   **`border-radius` cannot draw it, so the arc is a gradient.** An outward curl needs an arc whose
+   centre is **outside** the material: `border-radius` puts the centre at the corner's own interior
+   point, which bulges the wrong way (a fatter tab in the middle, not a fillet at the feet). A
+   `radial-gradient` centred on the far corner of a small box puts the centre where the fillet needs
+   it — 8 px above the desk line and 8 px out from the tab — tangent to both: horizontal at the desk
+   line, vertical on the tab's side.
+
+   **The radius is 8 px, and the strip's gap moved to match it.** A curl has to reach exactly as far
+   as the neighbouring tab's edge and never paint over it, so the spacing is set **by** the curl
+   rather than bounding it: `.tabbar` went from `gap: 4px` to `gap: 8px`. 8 px is the largest step that
+   still stays under the tab's own 14 px top corner — a curl wider than the rounding above it would
+   read as a foot, not a fillet — and it is measured against the arc's length, not chosen by eye: the
+   page-against-glass step across the catalogue is only **1.05 – 1.21** (§3, task 00180), so the shape
+   is all the curl has to carry it, and a 4 px arc is roughly a quarter of the boundary a 14 px corner
+   draws. The idle feet stay at **4 px** (`border-radius: 14px 14px 4px 4px`) — they are outlines on
+   the desk, not curls out of the window, and they keep the rounding §3 gave them.
+
+   **The bottom border stays transparent** (§3, task 00180): the curl is drawn at the tab's own
+   padding box, one token-width above the panel's hairline, so the desk line still runs *past* the tab
+   rather than through it. *(Task 00229: there is no panel hairline left under the tab, so that clause
+   now reads as "the transparent bottom border keeps the tab's own box off the bar's bottom row" —
+   the curl rests on the edge instead of covering it.) */
+/* Task 00229: the selected tab keeps its own edge — `--edge-rest` on the top and the sides, the
+   transparent bottom above — while its neighbours paint nothing (§3, and the reader's report was
+   about the *un*-highlighted ones). The rounding is `.tab`'s now, one declaration for both states. */
+.tab.active {
+  position: relative;
+  background: var(--surface-page); color: var(--fg-default); font-weight: 600;
+  border-color: var(--edge-rest);
+  border-bottom-color: transparent;
+}
+/* The two feet. `bottom: 0` is the padding box — 1 px above the bar's bottom edge, because the
+   transparent bottom border still occupies that pixel — so each curl rests **on** the edge instead
+   of covering it (task 00229: that edge is the panel's open bottom row, the hairline it used to
+   rest on is gone). `pointer-events: none` keeps them out of hit-testing: the tab is a button, and a
+   pseudo-element over its own corner must not become a target of its own. */
+.tab.active::before,
+.tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 8px; height: 8px;
+  pointer-events: none;
+}
+/* Left foot: the arc's centre is the box's **top-left** corner — 8 px above the desk line and 8 px
+   out from the tab — and the page colour fills everything **outside** it, so the desk keeps the
+   quarter disc near that centre and reads as the corner curving up around the tab. The 1 px between
+   the two stops is the antialiasing band, not a second radius. */
+.tab.active::before {
+  left: -8px;
+  background: radial-gradient(circle 8px at 0 0, transparent 7px, var(--surface-page) 8px);
+}
+/* Right foot: the same, mirrored — the centre is the box's top-right corner. */
+.tab.active::after {
+  right: -8px;
+  background: radial-gradient(circle 8px at 100% 0, transparent 7px, var(--surface-page) 8px);
+}
+.tab-title { overflow: hidden; text-overflow: ellipsis; }
+.tab-close {
+  border: none; background: transparent; color: inherit;
+  padding: 0 2px; font-size: 12px; line-height: 1; border-radius: 4px;
+}
+.tab-close:hover { background: var(--surface-selected); color: var(--fg-default); }
+.tab-new {
+  border: 1px solid var(--edge-rest); background: transparent; color: var(--fg-muted);
+  border-radius: 8px 8px 3px 3px; /* same language as the tabs, half the rounding (task 00155) */
+  width: 26px; height: 26px; font-size: 14px;
+  flex-shrink: 0;
+}
+.tab-new:hover { color: var(--fg-default); background: var(--surface-selected); }

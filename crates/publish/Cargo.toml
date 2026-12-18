@@ -1,0 +1,23 @@
+[package]
+name = "publish"
+version.workspace = true
+edition.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+# The markdown reader (task `00295` step 1: `comrak` 1.4.0 or `pulldown-cmark` 0.13.6).
+# Measured 2026-12-17 on the format study's chapter: both leave TeX raw in spans —
+# pulldown-cmark as `math-inline`, comrak as `data-math-style` — so the choice is made
+# on the MathML leg below, and pulldown-cmark's pull events make the span rewrite a
+# string substitution on its HTML either way.
+pulldown-cmark = "0.13"
+# TeX → MathML Core (step 2). Measured on the study's four equations: real MathML with
+# the `application/x-tex` annotation, parser errors detectable before rendering.
+# MIT, pure Rust — against the LGPL `tex2math` the same search surfaced.
+pulldown-latex = "0.8"
+# An EPUB is a zip of XHTML: `zip` 9.9.0 is already the workspace's zip (carried by
+# `crates/extract` for the DOCX/EPUB readers) and writes as well as reads.
+zip = { version = "9.9.0", default-features = false, features = ["deflate"] }
+thiserror = "2"

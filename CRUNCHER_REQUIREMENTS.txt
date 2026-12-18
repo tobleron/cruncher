@@ -1,0 +1,106 @@
+CRUNCHER REQUIREMENTS — instructions for agentic operation
+========================================================
+
+Plain instructions, not prose. AGENTS.md describes the project; this file is what an
+agent working in it has to obey.
+
+**Why the name is CRUNCHER_**: the bare one is taken. `requirements.txt` is the pip
+pin list (task 00112) and this filesystem is case-insensitive, so a file named
+`REQUIREMENTS.txt` resolves to that one and overwrites it. The reader chose
+`CRUNCHER_REQUIREMENTS.txt`, 2026-12-18.
+
+
+1. THE MODEL THE APP RUNS ON
+----------------------------
+
+Minimum: 64k tokens of context.
+Preferable: 128k tokens or more.
+
+The arithmetic uses the FLOOR, never the preferred figure. A run sized for 128k is a
+run that overflows a machine offering 64k. Where a budget is computed, compute it on
+64k.
+
+Reader, 2026-12-18: "write in AGENTS.md that the cruncher app asks for minimum
+requirement of 64k ctx model and 128k ctx or more preferable. The math will be made
+on the floor number for inner context."
+
+
+2. TWO RETRIEVAL BOUNDS, AND THEY ARE NOT MODEL LIMITS
+------------------------------------------------------
+
+DATA_CRUNCHER_LLM_MAX_CHAT_CHARS   120 000   the whole-chapter allowance
+DATA_CRUNCHER_CHUNK_TRIM_CHARS       8 000   the retrieval trim bound (task 00218)
+
+Both are retrieval bounds. The model's own context is a separate and larger number,
+so a paragraph over the trim bound is cut at the sentence ends the page prints and
+not at a character count (crates/chunk/src/sentences.rs, task 00339 round 4).
+
+Measured on this book: the longest paragraph 16 712 -> 2 992 characters, paragraphs
+over 3 000: 50 -> 0. 16 712 characters is about 4 000 tokens, inside a 64k window —
+the bound that bites is retrieval, not context.
+
+
+3. RUNNING THE PIPELINE
+-----------------------
+
+Build before running: cargo build --release, then target/release/crunch. Any change
+under crates/ needs a rebuild before --chunk or --assess-entry.
+
+Export BOTH variables in the SAME shell call:
+
+    DATA_CRUNCHER_PDFIUM=/private/tmp/cruncher-00249-pdfium/lib/libpdfium.dylib
+    DATA_CRUNCHER_LAYOUT_MODEL=models/inference.onnx
+
+A machine with no Pdfium bound is told which variable would have prevented it and
+STOPS (task 00282). Nothing falls into the Python reference by itself; it is reached
+only by DATA_CRUNCHER_EXTRACTION_ENGINE=python.
+
+Flag order: `crunch --chunk FILE --output DIR`. The flags precede the positional
+file — `crunch FILE --chunk --output DIR` errors with "File not found: --output".
+
+Bare entry name, not a path: --build-index, --verify-archive, --verify-checksum,
+--assess-entry, --summarize-entry.
+
+Tests: cargo test --workspace --no-fail-fast. Lint: cargo clippy --locked
+--workspace --all-targets -- -D warnings, at BOTH roots — the workspace and ui/.
+
+
+4. THE TWO EDITIONS, AND WHICH IS WHICH
+---------------------------------------
+
+chunks/*.adoc   one file per chapter, for the READER. Never handed to a model.
+llm/*.md        one file per topic, for the LLM. This is what retrieval reads.
+
+They are the same blocks rendered twice (crates/chunk/src/llm.rs), neither a parse of
+the other, so they cannot disagree about what the book says. Measure both at the
+close: DATA_CRUNCHER_CHUNK_EDITION=adoc for the canonical copy and the default for
+the derived one.
+
+Length is not a defect. A chapter stays whole whatever its length; the paragraphs
+inside it are broken at their own sentences (reader, 2026-12-18: "fix all defects in
+asciidoc and/or markdown regardless of the length").
+
+
+5. WHAT AN AGENT MUST NOT DO
+----------------------------
+
+Stage explicit paths. Never `git add -A` — a second session shares this working tree
+and .claude/worktrees/ would be staged whole.
+
+One agent per task on a local model; sub-agents run one at a time, in sequence. The
+cap is hook-enforced.
+
+Download nothing without the reader's yes. A model or a large asset waits for it.
+
+One model resident at a time. The endpoint is a single slot.
+
+Models live under models/ inside the project directory, and are gitignored.
+
+Commit before and after a task. Subject: `<type>: <what changed> (<task-id>)`. The
+body says why. Write the message to a file and commit with `git commit -F`.
+
+Cite a task by filename, not by bare number, whenever the number is shared.
+
+Report every finished unit to the terminal in a few lines: what changed, what was
+measured, what is next. A failure is reported with its output. A number is reported
+as measured and not rounded into a claim.

@@ -1,0 +1,179 @@
+/* App — layout.css
+ *
+ * The four columns: `.main-col`, `.app`, `.main` (the `container-type: size` parent the square chat window sizes against) and `.right-pair` with the panel chrome both right bars share. UI_Preferences.md §4.
+ *
+ * Split out of `styles.css` in task 00169 step 0, from the recurring 00001
+ * architecture audit: the file was 1200 lines across 11 concerns and every task
+ * cited it by absolute line number. Every rule below is verbatim from its original
+ * range — no selector moved and no declaration was edited — so the cascade is
+ * preserved by the import order in `main.js`.
+ */
+
+/* ---------- layout ---------- */
+
+/* ---------- top chrome: menu bar (task 0122) ---------- */
+/* Left column: menu bar above the chat area. It sits inside the flex row so it
+   never crosses the right sidebar. */
+/* Task 00170: the top gap is `--edge-inset`, the same 10 px `.right-pair` keeps around
+   the two right bars, so the menu bar's top edge and the panels' top edges land on the
+   same line instead of the bar being flush with the viewport. */
+.main-col { flex: 1; display: flex; flex-direction: column; min-width: 0; padding-top: var(--edge-inset); }
+
+/* ---------- the chrome is one panel (task 00179) ----------
+   The reader moved the tabs into the bar: *"the tabs should now bleed into the menu bar given
+   there will be a separator between the right icons and the tabs."* A separator between the
+   icons and the tabs only exists if the two sit side by side, so the strip stopped being a
+   strip under the bar and became the left half of one panel.
+
+   Three consequences, each measured in the task:
+
+   * **The panel keeps §3's five declarations** — `--surface-glass` + blur + `--edge-rest` +
+     `--radius-lg` + `--shadow-surface`, the family `.right-pair > *` already carries — and its
+     **left inset stays `--edge-inset`**, so `gapAboveBar` is unchanged at 10 px.
+   * **All four corners were rounded** *(task 00229 squares the two lower ones — below)*. §3 rounded
+     the top only *because* the bottom edge met the strip; the strip is inside the panel now, so the
+     bottom edge faces the chat window and was taken as an ordinary outer edge.
+   * **The panel's bottom border was the desk** *(task 00229 takes it off — below)*. §3 gave the strip
+     its own hairline; that line and the bar's bottom outline were two horizontals 35 px apart
+     bounding one strip. There was one boundary left — this border — so `.tabbar` lost its own
+     `border-bottom` and its background.
+
+   The padding is **0** on the box and lives on each half, because the two halves keep the insets
+   they already had: the strip's 24 px is the conversation column's (`styles/chat.css`, §3: the desk
+   starts where the conversation starts) and the icon group's 16 px is the bar's own. A single
+   padding here would have moved one of the two measured lines.
+
+   **The glass is a layer, not a property of the panel.** `backdrop-filter` makes its element the
+   containing block for **fixed-position descendants** — and the six cards are fixed (`inset: 0`
+   backdrop). Carried on the panel itself, the backdrop measured **692 × 40**, the size of the
+   panel, and the card landed at `centredX: -283, centredY: -419`. So the blur moved to a
+   `::before` that covers the same box: `.chrome` keeps no filter, the frame's backdrop is sized
+   against the viewport again, and `z-index: -1` inside the panel's own stacking context puts the
+   glass under the strip and the icons rather than over them. */
+
+/* ---------- the bottom edge is open (task 00229, reader) ----------
+   *"The menu bar at the top that holds the tabs should: 1. have no rounded corner at the
+   bottom right and left. 2. should not have grey border at the bottom."*
+
+   **Two corners square, two stay round.** `--radius-lg` on the top pair only: the bar's bottom
+   edge now faces the chat window as a cut, not as a rounded panel corner, and the tab strip sits
+   on that cut — a rounded corner there leaves the tabs floating above it at the two ends. The
+   radius is still one token on the two corners that keep it, so the bar and the two right bars
+   share their top edges (§3, §7).
+
+   **`border-bottom: none`, not a three-side outline.** Three sides of one outline would have to
+   be written as three declarations and would still leave `border-bottom-width: 0` for the cascade
+   to resolve; one `border` for the family plus one override reads as *the family, minus the bottom
+   edge*. The corner radius is unaffected by it: the lower pair is 0 anyway, so no arc has a border
+   to run along.
+
+   **The glass follows, because it inherits.** `.chrome::before` carries
+   `border-radius: inherit`, so the fill squares with the outline in the same declaration — there is
+   no second number to keep in step, which is the failure mode 00179's own note warns about (a
+   rounded edge over a square fill shows the fill's corner).
+
+   **What is left below the bar: nothing.** §3 and task `00170` both put a hairline here — 00170 to
+   bound the strip, 00179 to keep one line instead of two — and 00179 had already retired the strip's
+   own `border-bottom`, so this border was the only horizontal under the bar. Taking it off leaves
+   the bar with **an open bottom edge**: the desk line the reader sees under the tabs is gone with it
+   (`styles/tabs.css`, `.tabbar-wrap::after` removed with it, and task 00201's measured break has
+   nothing left to break). The panel is 36 px tall at 1280 × 900, one pixel under the 37 px it was. */
+.chrome {
+  position: relative;
+  z-index: 1;
+  display: flex; align-items: flex-end;
+  padding: 0;
+  margin-left: var(--edge-inset);
+  border: 1px solid var(--edge-rest);
+  border-bottom: none;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  box-shadow: var(--shadow-surface);
+  flex-shrink: 0;
+}
+.chrome::before {
+  content: '';
+  position: absolute; inset: 0; z-index: -1;
+  border-radius: inherit;
+  background: var(--surface-glass);
+  backdrop-filter: blur(var(--blur)) saturate(1.5);
+}
+
+.app { display: flex; height: 100vh; overflow: hidden; }
+/* min-height: 0 keeps .main a definite-height flex child so the chat scroll,
+   not the page, scrolls — otherwise the composer is pushed past the fold. */
+/* `container-type: size` so the chat window can size itself against the height it
+   actually has (`100cqh`) rather than against the viewport — task 00166. */
+/* `justify-content: center` centres the chat shell, so the space the 1/phi square
+   leaves over is split above and below it instead of pooling under the composer. */
+.main {
+  container-type: size;
+  flex: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0;
+  position: relative; justify-content: center;
+}
+
+/* ---------- right column (task 0135) ---------- */
+/* Two panels stacked with a gap: the job board stands alone above the sidebar,
+   so neither reads as a section of the other. Both share the column width. */
+/* ---------- the right pair (task 00166, geometry chosen 2026-12-12) ---------- */
+/* **Fibonacci 8 : 5 : 3** across `[chat | Study Notes | Sidebar]`: the right region
+   takes 45% of the window and splits `5 : 3` inside itself, so 5/3 = 1.67 — φ's
+   integer cousin — governs the division between the two bars. The pair fraction is
+   the lever; the ratio inside it is close to inert (φ, 5:3 and √2 land within a few
+   pixels of each other at the same fraction), which is why the fraction is the number
+   worth tuning and it is catalogued in task 00166.
+   It is a **grid**, not a flex row: as flex it handed out 188 / 166 to two children
+   that were both `flex: 1 1 0` with `min-width: 0`, because the box chrome differed —
+   one bar had 10px of padding and a border, the other had none. `fr` tracks divide
+   exactly and cannot be swayed by content, and the shared chrome below is what stops
+   the two bars reading differently. */
+.right-pair {
+  /* Task 00172: the two numbers below are the **default mode** (`split`), taken as tokens so
+     the other three modes override one value each instead of restating the rule. */
+  --pair-frac: 45%;
+  --pair-tracks: 5fr 3fr;
+  flex: 0 0 var(--pair-frac);
+  display: grid;
+  grid-template-columns: var(--pair-tracks);
+  gap: var(--edge-inset);
+  padding: var(--edge-inset);
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Task 00172 (reader): four right-hand layouts, chosen in the UI options dialog. The mode
+   sits on the layout root as `data-ui-mode`, so the geometry is one attribute and the CSS
+   below is the whole of the difference — no component renders a different shape.
+
+   **The pair fraction is the lever**, which 00166 measured: at the same 45% the ratio inside
+   it is nearly inert (φ, 5:3 and √2 land within a few pixels of each other). So modes 3 and 4
+   change the *fraction* — the bar keeps the width it had in the split modes and the chat takes
+   what the Study Notes bar held — and the `calc()` carries the pair's fixed 10 px padding, so
+   the bar keeps that width at every viewport rather than only at 1280. Measured in the task:
+   `split` 341 / 205, `even` 273 / 273, `notesNarrow` one bar at 205, `notesWide` one at 273. */
+.app[data-ui-mode='even'] .right-pair { --pair-tracks: 1fr 1fr; }
+.app[data-ui-mode='notesNarrow'] .right-pair {
+  --pair-frac: calc(16.875% + 8.75px);
+  --pair-tracks: 1fr;
+}
+.app[data-ui-mode='notesWide'] .right-pair {
+  --pair-frac: calc(22.5% + 5px);
+  --pair-tracks: 1fr;
+}
+
+/* The same panel on both bars, so neither reads as a section of the other. The
+   sidebar is now one half of the pair instead of a fixed 25vw column, which is what
+   "more compact with a shorter width" asks for; its panels still have to read at the
+   narrower width — measured in the task, not assumed. */
+.right-pair > * {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--edge-inset);
+  padding: var(--edge-inset);
+  background: var(--surface-glass);
+  backdrop-filter: blur(var(--blur)) saturate(1.5);
+  border: 1px solid var(--edge-rest);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-surface);
+}

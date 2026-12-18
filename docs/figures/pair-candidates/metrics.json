@@ -1,0 +1,1065 @@
+{
+ "palettes": {
+  "light": {
+   "page": "#f6f6f7",
+   "fg": "#0a0a0b",
+   "muted": "#6f6f76"
+  },
+  "dark": {
+   "page": "#f6f6f7",
+   "fg": "#0a0a0b",
+   "muted": "#6f6f76"
+  }
+ },
+ "missing": [],
+ "glyphs": [
+  {
+   "set": "iconoven",
+   "name": "owl",
+   "meaning": "neutral — watchful, measured, answers what is asked",
+   "installed": true,
+   "grid": 24,
+   "stroke": [
+    "1.5",
+    "2"
+   ],
+   "caps": [
+    "round"
+   ],
+   "joins": [
+    "round"
+   ],
+   "fills": [
+    "none"
+   ],
+   "relative": 0.0625
+  },
+  {
+   "set": "coolicons",
+   "name": "owl",
+   "meaning": "neutral — watchful, measured, answers what is asked",
+   "installed": false,
+   "grid": 24,
+   "stroke": [
+    "2"
+   ],
+   "caps": [
+    "round"
+   ],
+   "joins": [
+    "round"
+   ],
+   "fills": [
+    "none"
+   ],
+   "relative": 0.0833
+  },
+  {
+   "set": "coolicons",
+   "name": "owl-head",
+   "meaning": "neutral — watchful, measured, answers what is asked",
+   "installed": false,
+   "grid": 24,
+   "stroke": [
+    "2"
+   ],
+   "caps": [
+    "round"
+   ],
+   "joins": [
+    "round"
+   ],
+   "fills": [
+    "none"
+   ],
+   "relative": 0.0833
+  },
+  {
+   "set": "iconaut",
+   "name": "owl",
+   "meaning": "neutral — watchful, measured, answers what is asked",
+   "installed": false,
+   "grid": 24,
+   "stroke": [
+    "1.75"
+   ],
+   "caps": [
+    "round"
+   ],
+   "joins": [
+    "round"
+   ],
+   "fills": [
+    "none"
+   ],
+   "relative": 0.0729
+  },
+  {
+   "set": "icon-park-outline",
+   "name": "owl",
+   "meaning": "neutral — watchful, measured, answers what is asked",
+   "installed": false,
+   "grid": 48,
+   "stroke": [
+    "4"
+   ],
+   "caps": [
+    "round"
+   ],
+   "joins": [
+    "round"
+   ],
+   "fills": [
+    "none"
+   ],
+   "relative": 0.0833
+  },
+  {
+   "set": "iconoven",
+   "name": "eagle",
+   "meaning": "decisive — commits to one line and takes it",
+   "installed": true,
+   "grid": 24,
+   "stroke": [
+    "1.5",
+    "2"
+   ],
+   "caps": [
+    "round"
+   ],
+   "joins": [
+    "round"
+   ],
+   "fills": [
+    "none"
+   ],
+   "relative": 0.0625
+  },
+  {
+   "set": "iconoven",
+   "name": "falcon-perch",
+   "meaning": "decisive — commits to one line and takes it",
+   "installed": false,
+   "grid": 24,
+   "stroke": [
+    "1.5",
+    "2"
+   ],
+   "caps": [
+    "round"
+   ],
+   "joins": [
+    "round"
+   ],
+   "fills": [
+    "none"
+   ],
+   "relative": 0.0625
+  },
+  {
+   "set": "coolicons",
+   "name": "eagle",
+   "meaning": "decisive — commits to one line and takes it",
+   "installed": false,
+   "grid": 24,
+   "stroke": [
+    "2"
+   ],
+   "caps": [
+    "round"
+   ],
+   "joins": [
+    "round"
+   ],
+   "fills": [
+    "none"
+   ],
+   "relative": 0.0833
+  },
+  {
+   "set": "coolicons",
+   "name": "eagle-round",
+   "meaning": "decisive — commits to one line and takes it",
+   "installed": false,
+   "grid": 24,
+   "stroke": [
+    "2"
+   ],
+   "caps": [
+    "round"
+   ],
+   "joins": [
+    "round"
+   ],
+   "fills": [
+    "none"
+   ],
+   "relative": 0.0833
+  },
+  {
+   "set": "icon-park-outline",
+   "name": "eagle",
+   "meaning": "decisive — commits to one line and takes it",
+   "installed": false,
+   "grid": 48,
+   "stroke": [
+    "4"
+   ],
+   "caps": [
+    "round"
+   ],
+   "joins": [
+    "round"
+   ],
+   "fills": [
+    "none",
+    "currentColor"
+   ],
+   "relative": 0.0833
+  },
+  {
+   "set": "iconoven",
+   "name": "crow",
+   "meaning": "argumentative — takes a position and answers the counter",
+   "installed": true,
+   "grid": 24,
+   "stroke": [
+    "1.5",
+    "2"
+   ],
+   "caps": [
+    "round"
+   ],
+   "joins": [
+    "round"
+   ],
+   "fills": [
+    "none"
+   ],
+   "relative": 0.0625
+  },
+  {
+   "set": "coolicons",
+   "name": "crane",
+   "meaning": "argumentative — takes a position and answers the counter",
+   "installed": false,
+   "grid": 24,
+   "stroke": [
+    "2"
+   ],
+   "caps": [
+    "round"
+   ],
+   "joins": [
+    "round"
+   ],
+   "fills": [
+    "none"
+   ],
+   "relative": 0.0833
+  },
+  {
+   "set": "coolicons",
+   "name": "parrot",
+   "meaning": "argumentative — takes a position and answers the counter",
+   "installed": false,
+   "grid": 24,
+   "stroke": [
+    "2"
+   ],
+   "caps": [
+    "round"
+   ],
+   "joins": [
+    "round"
+   ],
+   "fills": [
+    "none"
+   ],
+   "relative": 0.0833
+  },
+  {
+   "set": "coolicons",
+   "name": "bird",
+   "meaning": "argumentative — takes a position and answers the counter",
+   "installed": false,
+   "grid": 24,
+   "stroke": [
+    "2"
+   ],
+   "caps": [
+    "round"
+   ],
+   "joins": [
+    "round"
+   ],
+   "fills": [
+    "none"
+   ],
+   "relative": 0.0833
+  },
+  {
+   "set": "iconoven",
+   "name": "dog",
+   "meaning": "paranoid — nose to the ground, every claim trailed to its source",
+   "installed": true,
+   "grid": 24,
+   "stroke": [
+    "1.5",
+    "2"
+   ],
+   "caps": [
+    "round"
+   ],
+   "joins": [
+    "round"
+   ],
+   "fills": [
+    "none"
+   ],
+   "relative": 0.0625
+  },
+  {
+   "set": "coolicons",
+   "name": "dog",
+   "meaning": "paranoid — nose to the ground, every claim trailed to its source",
+   "installed": false,
+   "grid": 24,
+   "stroke": [
+    "2"
+   ],
+   "caps": [
+    "round"
+   ],
+   "joins": [
+    "round"
+   ],
+   "fills": [
+    "none"
+   ],
+   "relative": 0.0833
+  },
+  {
+   "set": "coolicons",
+   "name": "dog-round",
+   "meaning": "paranoid — nose to the ground, every claim trailed to its source",
+   "installed": false,
+   "grid": 24,
+   "stroke": [
+    "2"
+   ],
+   "caps": [
+    "round"
+   ],
+   "joins": [
+    "round"
+   ],
+   "fills": [
+    "none"
+   ],
+   "relative": 0.0833
+  },
+  {
+   "set": "iconaut",
+   "name": "dog",
+   "meaning": "paranoid — nose to the ground, every claim trailed to its source",
+   "installed": false,
+   "grid": 24,
+   "stroke": [
+    "1.75"
+   ],
+   "caps": [
+    "round"
+   ],
+   "joins": [
+    "round"
+   ],
+   "fills": [
+    "none"
+   ],
+   "relative": 0.0729
+  },
+  {
+   "set": "tabler",
+   "name": "dog",
+   "meaning": "paranoid — nose to the ground, every claim trailed to its source",
+   "installed": false,
+   "grid": 24,
+   "stroke": [
+    "2"
+   ],
+   "caps": [
+    "round"
+   ],
+   "joins": [
+    "round"
+   ],
+   "fills": [
+    "none"
+   ],
+   "relative": 0.0833
+  },
+  {
+   "set": "lucide",
+   "name": "dog",
+   "meaning": "paranoid — nose to the ground, every claim trailed to its source",
+   "installed": false,
+   "grid": 24,
+   "stroke": [
+    "2"
+   ],
+   "caps": [
+    "round"
+   ],
+   "joins": [
+    "round"
+   ],
+   "fills": [
+    "none"
+   ],
+   "relative": 0.0833
+  }
+ ],
+ "inked": [
+  {
+   "name": "iconoven:owl",
+   "bbox": {
+    "x": 4.75,
+    "y": 3.75,
+    "w": 14.5,
+    "h": 17.5
+   },
+   "inkedFraction": 0.441,
+   "margins": {
+    "left": 4.75,
+    "top": 3.75,
+    "right": 4.75,
+    "bottom": 2.75
+   }
+  },
+  {
+   "name": "coolicons:owl",
+   "bbox": {
+    "x": 3,
+    "y": 3,
+    "w": 18,
+    "h": 18
+   },
+   "inkedFraction": 0.563,
+   "margins": {
+    "left": 3,
+    "top": 3,
+    "right": 3,
+    "bottom": 3
+   }
+  },
+  {
+   "name": "coolicons:owl-head",
+   "bbox": {
+    "x": 3,
+    "y": 3,
+    "w": 18,
+    "h": 18
+   },
+   "inkedFraction": 0.563,
+   "margins": {
+    "left": 3,
+    "top": 3,
+    "right": 3,
+    "bottom": 3
+   }
+  },
+  {
+   "name": "iconaut:owl",
+   "bbox": {
+    "x": 4.55,
+    "y": 3.63,
+    "w": 14.9,
+    "h": 17.14
+   },
+   "inkedFraction": 0.443,
+   "margins": {
+    "left": 4.55,
+    "top": 3.63,
+    "right": 4.55,
+    "bottom": 3.23
+   }
+  },
+  {
+   "name": "icon-park-outline:owl",
+   "bbox": {
+    "x": 4,
+    "y": 7,
+    "w": 40,
+    "h": 34
+   },
+   "inkedFraction": 0.59,
+   "margins": {
+    "left": 4,
+    "top": 7,
+    "right": 4,
+    "bottom": 7
+   }
+  },
+  {
+   "name": "iconoven:owl",
+   "bbox": {
+    "x": 4.75,
+    "y": 3.75,
+    "w": 14.5,
+    "h": 17.5
+   },
+   "inkedFraction": 0.441,
+   "margins": {
+    "left": 4.75,
+    "top": 3.75,
+    "right": 4.75,
+    "bottom": 2.75
+   }
+  },
+  {
+   "name": "coolicons:owl",
+   "bbox": {
+    "x": 3,
+    "y": 3,
+    "w": 18,
+    "h": 18
+   },
+   "inkedFraction": 0.563,
+   "margins": {
+    "left": 3,
+    "top": 3,
+    "right": 3,
+    "bottom": 3
+   }
+  },
+  {
+   "name": "coolicons:owl-head",
+   "bbox": {
+    "x": 3,
+    "y": 3,
+    "w": 18,
+    "h": 18
+   },
+   "inkedFraction": 0.563,
+   "margins": {
+    "left": 3,
+    "top": 3,
+    "right": 3,
+    "bottom": 3
+   }
+  },
+  {
+   "name": "iconaut:owl",
+   "bbox": {
+    "x": 4.55,
+    "y": 3.63,
+    "w": 14.9,
+    "h": 17.14
+   },
+   "inkedFraction": 0.443,
+   "margins": {
+    "left": 4.55,
+    "top": 3.63,
+    "right": 4.55,
+    "bottom": 3.23
+   }
+  },
+  {
+   "name": "icon-park-outline:owl",
+   "bbox": {
+    "x": 4,
+    "y": 7,
+    "w": 40,
+    "h": 34
+   },
+   "inkedFraction": 0.59,
+   "margins": {
+    "left": 4,
+    "top": 7,
+    "right": 4,
+    "bottom": 7
+   }
+  },
+  {
+   "name": "iconoven:eagle",
+   "bbox": {
+    "x": 2.75,
+    "y": 3.25,
+    "w": 18.5,
+    "h": 18
+   },
+   "inkedFraction": 0.578,
+   "margins": {
+    "left": 2.75,
+    "top": 3.25,
+    "right": 2.75,
+    "bottom": 2.75
+   }
+  },
+  {
+   "name": "iconoven:falcon-perch",
+   "bbox": {
+    "x": 6.97,
+    "y": 3,
+    "w": 13.28,
+    "h": 18.18
+   },
+   "inkedFraction": 0.419,
+   "margins": {
+    "left": 6.97,
+    "top": 3,
+    "right": 3.75,
+    "bottom": 2.82
+   }
+  },
+  {
+   "name": "coolicons:eagle",
+   "bbox": {
+    "x": 3,
+    "y": 3,
+    "w": 18,
+    "h": 18
+   },
+   "inkedFraction": 0.563,
+   "margins": {
+    "left": 3,
+    "top": 3,
+    "right": 3,
+    "bottom": 3
+   }
+  },
+  {
+   "name": "coolicons:eagle-round",
+   "bbox": {
+    "x": 3,
+    "y": 3,
+    "w": 18,
+    "h": 18
+   },
+   "inkedFraction": 0.563,
+   "margins": {
+    "left": 3,
+    "top": 3,
+    "right": 3,
+    "bottom": 3
+   }
+  },
+  {
+   "name": "icon-park-outline:eagle",
+   "bbox": {
+    "x": 4.86,
+    "y": 5.49,
+    "w": 39.14,
+    "h": 36.51
+   },
+   "inkedFraction": 0.62,
+   "margins": {
+    "left": 4.86,
+    "top": 5.49,
+    "right": 4,
+    "bottom": 6
+   }
+  },
+  {
+   "name": "iconoven:eagle",
+   "bbox": {
+    "x": 2.75,
+    "y": 3.25,
+    "w": 18.5,
+    "h": 18
+   },
+   "inkedFraction": 0.578,
+   "margins": {
+    "left": 2.75,
+    "top": 3.25,
+    "right": 2.75,
+    "bottom": 2.75
+   }
+  },
+  {
+   "name": "iconoven:falcon-perch",
+   "bbox": {
+    "x": 6.97,
+    "y": 3,
+    "w": 13.28,
+    "h": 18.18
+   },
+   "inkedFraction": 0.419,
+   "margins": {
+    "left": 6.97,
+    "top": 3,
+    "right": 3.75,
+    "bottom": 2.82
+   }
+  },
+  {
+   "name": "coolicons:eagle",
+   "bbox": {
+    "x": 3,
+    "y": 3,
+    "w": 18,
+    "h": 18
+   },
+   "inkedFraction": 0.563,
+   "margins": {
+    "left": 3,
+    "top": 3,
+    "right": 3,
+    "bottom": 3
+   }
+  },
+  {
+   "name": "coolicons:eagle-round",
+   "bbox": {
+    "x": 3,
+    "y": 3,
+    "w": 18,
+    "h": 18
+   },
+   "inkedFraction": 0.563,
+   "margins": {
+    "left": 3,
+    "top": 3,
+    "right": 3,
+    "bottom": 3
+   }
+  },
+  {
+   "name": "icon-park-outline:eagle",
+   "bbox": {
+    "x": 4.86,
+    "y": 5.49,
+    "w": 39.14,
+    "h": 36.51
+   },
+   "inkedFraction": 0.62,
+   "margins": {
+    "left": 4.86,
+    "top": 5.49,
+    "right": 4,
+    "bottom": 6
+   }
+  },
+  {
+   "name": "iconoven:crow",
+   "bbox": {
+    "x": 2.91,
+    "y": 4.5,
+    "w": 18.19,
+    "h": 16.75
+   },
+   "inkedFraction": 0.529,
+   "margins": {
+    "left": 2.91,
+    "top": 4.5,
+    "right": 2.9,
+    "bottom": 2.75
+   }
+  },
+  {
+   "name": "coolicons:crane",
+   "bbox": {
+    "x": 3,
+    "y": 3,
+    "w": 18,
+    "h": 18
+   },
+   "inkedFraction": 0.563,
+   "margins": {
+    "left": 3,
+    "top": 3,
+    "right": 3,
+    "bottom": 3
+   }
+  },
+  {
+   "name": "coolicons:parrot",
+   "bbox": {
+    "x": 3,
+    "y": 3,
+    "w": 18,
+    "h": 18
+   },
+   "inkedFraction": 0.563,
+   "margins": {
+    "left": 3,
+    "top": 3,
+    "right": 3,
+    "bottom": 3
+   }
+  },
+  {
+   "name": "coolicons:bird",
+   "bbox": {
+    "x": 3,
+    "y": 4,
+    "w": 18,
+    "h": 17
+   },
+   "inkedFraction": 0.531,
+   "margins": {
+    "left": 3,
+    "top": 4,
+    "right": 3,
+    "bottom": 3
+   }
+  },
+  {
+   "name": "iconoven:crow",
+   "bbox": {
+    "x": 2.91,
+    "y": 4.5,
+    "w": 18.19,
+    "h": 16.75
+   },
+   "inkedFraction": 0.529,
+   "margins": {
+    "left": 2.91,
+    "top": 4.5,
+    "right": 2.9,
+    "bottom": 2.75
+   }
+  },
+  {
+   "name": "coolicons:crane",
+   "bbox": {
+    "x": 3,
+    "y": 3,
+    "w": 18,
+    "h": 18
+   },
+   "inkedFraction": 0.563,
+   "margins": {
+    "left": 3,
+    "top": 3,
+    "right": 3,
+    "bottom": 3
+   }
+  },
+  {
+   "name": "coolicons:parrot",
+   "bbox": {
+    "x": 3,
+    "y": 3,
+    "w": 18,
+    "h": 18
+   },
+   "inkedFraction": 0.563,
+   "margins": {
+    "left": 3,
+    "top": 3,
+    "right": 3,
+    "bottom": 3
+   }
+  },
+  {
+   "name": "coolicons:bird",
+   "bbox": {
+    "x": 3,
+    "y": 4,
+    "w": 18,
+    "h": 17
+   },
+   "inkedFraction": 0.531,
+   "margins": {
+    "left": 3,
+    "top": 4,
+    "right": 3,
+    "bottom": 3
+   }
+  },
+  {
+   "name": "iconoven:dog",
+   "bbox": {
+    "x": 2.75,
+    "y": 5,
+    "w": 18.5,
+    "h": 15.75
+   },
+   "inkedFraction": 0.506,
+   "margins": {
+    "left": 2.75,
+    "top": 5,
+    "right": 2.75,
+    "bottom": 3.25
+   }
+  },
+  {
+   "name": "coolicons:dog",
+   "bbox": {
+    "x": 3,
+    "y": 4,
+    "w": 18,
+    "h": 17
+   },
+   "inkedFraction": 0.531,
+   "margins": {
+    "left": 3,
+    "top": 4,
+    "right": 3,
+    "bottom": 3
+   }
+  },
+  {
+   "name": "coolicons:dog-round",
+   "bbox": {
+    "x": 3,
+    "y": 4,
+    "w": 18,
+    "h": 17
+   },
+   "inkedFraction": 0.531,
+   "margins": {
+    "left": 3,
+    "top": 4,
+    "right": 3,
+    "bottom": 3
+   }
+  },
+  {
+   "name": "iconaut:dog",
+   "bbox": {
+    "x": 2.85,
+    "y": 4.44,
+    "w": 18.31,
+    "h": 16.2
+   },
+   "inkedFraction": 0.515,
+   "margins": {
+    "left": 2.85,
+    "top": 4.44,
+    "right": 2.84,
+    "bottom": 3.36
+   }
+  },
+  {
+   "name": "tabler:dog",
+   "bbox": {
+    "x": 3,
+    "y": 4,
+    "w": 18,
+    "h": 16
+   },
+   "inkedFraction": 0.5,
+   "margins": {
+    "left": 3,
+    "top": 4,
+    "right": 3,
+    "bottom": 4
+   }
+  },
+  {
+   "name": "lucide:dog",
+   "bbox": {
+    "x": 2.49,
+    "y": 2.95,
+    "w": 19.28,
+    "h": 18.05
+   },
+   "inkedFraction": 0.604,
+   "margins": {
+    "left": 2.49,
+    "top": 2.95,
+    "right": 2.23,
+    "bottom": 3
+   }
+  },
+  {
+   "name": "iconoven:dog",
+   "bbox": {
+    "x": 2.75,
+    "y": 5,
+    "w": 18.5,
+    "h": 15.75
+   },
+   "inkedFraction": 0.506,
+   "margins": {
+    "left": 2.75,
+    "top": 5,
+    "right": 2.75,
+    "bottom": 3.25
+   }
+  },
+  {
+   "name": "coolicons:dog",
+   "bbox": {
+    "x": 3,
+    "y": 4,
+    "w": 18,
+    "h": 17
+   },
+   "inkedFraction": 0.531,
+   "margins": {
+    "left": 3,
+    "top": 4,
+    "right": 3,
+    "bottom": 3
+   }
+  },
+  {
+   "name": "coolicons:dog-round",
+   "bbox": {
+    "x": 3,
+    "y": 4,
+    "w": 18,
+    "h": 17
+   },
+   "inkedFraction": 0.531,
+   "margins": {
+    "left": 3,
+    "top": 4,
+    "right": 3,
+    "bottom": 3
+   }
+  },
+  {
+   "name": "iconaut:dog",
+   "bbox": {
+    "x": 2.85,
+    "y": 4.44,
+    "w": 18.31,
+    "h": 16.2
+   },
+   "inkedFraction": 0.515,
+   "margins": {
+    "left": 2.85,
+    "top": 4.44,
+    "right": 2.84,
+    "bottom": 3.36
+   }
+  },
+  {
+   "name": "tabler:dog",
+   "bbox": {
+    "x": 3,
+    "y": 4,
+    "w": 18,
+    "h": 16
+   },
+   "inkedFraction": 0.5,
+   "margins": {
+    "left": 3,
+    "top": 4,
+    "right": 3,
+    "bottom": 4
+   }
+  },
+  {
+   "name": "lucide:dog",
+   "bbox": {
+    "x": 2.49,
+    "y": 2.95,
+    "w": 19.28,
+    "h": 18.05
+   },
+   "inkedFraction": 0.604,
+   "margins": {
+    "left": 2.49,
+    "top": 2.95,
+    "right": 2.23,
+    "bottom": 3
+   }
+  }
+ ]
+}

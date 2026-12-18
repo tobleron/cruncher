@@ -1,0 +1,139 @@
+{
+  "archive_entry": "David_Icke_-_Who_Really_Rules_The_World_6d840a3f283335f6",
+  "artifacts": {
+    "cksum": "61b3978a1a7ec9f91cab8f7c14de961d5b72cbc239948ca724431ff9cd03a5b3",
+    "extraction.json": "1e60ae6647be14a8f12a0c8a083c67b2efd9632310b3f7e5e6c498fce40706e9",
+    "hits.json": "4f9a40f5e976d785aeb4285507c1bd6305fd8aea7347b8e33626186960ab4d97",
+    "integrity.json": "ac02de2b83d43380a0c87147d4636b7efa0ff6312d4ee75878aae7a2be0da8d1",
+    "map.yaml": "b36bfa9eea1fc4b50f07c7f976cd55dd0ec8b4a4a635352a37bd2853bf503e75",
+    "search_index.json": "0e4188176e9ab3b9ba5cddc7e061872365b77293cb0602a30168f9ceddf87a8a"
+  },
+  "captured_by": "scripts/processing/capture_oracle.py",
+  "chunk_count": 24,
+  "chunks": [
+    {
+      "file": "00000_Who Really Rules The World_pdf.md",
+      "sha256": "8032f87dc0466749c092373c17a21b931b19bf82b1df52ccbf3426924c10a60b"
+    },
+    {
+      "file": "00001_Additional recommended free reading.md",
+      "sha256": "c76a6ad06e5150296e94cf34a3cd271bf24790ccdab0fb529dd1bad03630066b"
+    },
+    {
+      "file": "00002_David Icke - Children of the Matrix - The Biggest Secret - Reptilian Agenda - Freedom Road.md",
+      "sha256": "6c2799efb5a882e5c182432ac95ed1aee3cae725eaf2cbe083fc94a3b460fb64"
+    },
+    {
+      "file": "00003_David Icke - Children of the Matrix - The Biggest Secret - Reptilian Agenda - Freedom Road.md",
+      "sha256": "4a7664a245a00dd3ea8018c5a1af36b57d88d18125d841640b3a150e20979039"
+    },
+    {
+      "file": "00004_- David Icke -.md",
+      "sha256": "f015181e9309ec7b1d260ba59f652c0248e12e50559e7d385b78c99ec03d8bb3"
+    },
+    {
+      "file": "00005_Welcome to David Icke_s WebSite _ www_davidicke_com.md",
+      "sha256": "d5f4f7099ded2edf25eeffb731d013a1f88aae148aa0eb8eebb97e7ac85b18e6"
+    },
+    {
+      "file": "00006_David Icke in Stoke on Trent_ England.md",
+      "sha256": "36ac7b6d3964b3fb593237131887e3d5ea73f3d3905680acb11416a9613d1f84"
+    },
+    {
+      "file": "00007_Welcome to the David Icke Site.md",
+      "sha256": "8f4600a5524b5fb7a3f5b107572a8e8df8ad9838b14c19b79699363f81ac6eec"
+    },
+    {
+      "file": "00008_CAN YOU HELP BRING DAVID.md",
+      "sha256": "272443b4a5630793239382f8c871ca2528b2a1114586d53d5f87f01682cc3659"
+    },
+    {
+      "file": "00009_ENEMY OF FREEDOM.md",
+      "sha256": "16879d6a988dc65644177e521ed7e70ad3c490680f752d30dc5ee177e6bc534f"
+    },
+    {
+      "file": "00010_REPTILIANS_ WHY THEY ARE OBSESSED WITH BLOODLINE AND RITUAL _ Articles by David Icke.md",
+      "sha256": "f6df558d52683441206147759b4d5cd7a5be3aa2861b632077a99188e301d397"
+    },
+    {
+      "file": "00011_David Icke Temple of Congress Symbolism Slide Show.md",
+      "sha256": "490a79c082a7ab804837edde3728773e103dd4f82fb15d5bf7bfcd3e5e4d9cbd"
+    },
+    {
+      "file": "00012_Welcome to the David Icke Site.md",
+      "sha256": "6ddcb36960d49ce3772ad361fcacd10af66566c58b3dea87fbc346cda4a02353"
+    },
+    {
+      "file": "00013_Hidden Mysteries Books.md",
+      "sha256": "4fb95c2db79d0dec99873cc66e724b2a8c94a744adea6c116a5deb1264ab3422"
+    },
+    {
+      "file": "00014_Bibliography of.md",
+      "sha256": "34b8c004034cccc9b250f1c184fbece4a73ce13038f0acaa9d6757ddba4c9f1c"
+    },
+    {
+      "file": "00015_Shopping Cart.md",
+      "sha256": "de477cc57863013592b42e69574cbec92bf03c45ed38f689496a3abfa05c71f7"
+    },
+    {
+      "file": "00016_Hidden Mysteries Author Menu.md",
+      "sha256": "0041a892d8d89543dfe4d4cb1ce1b35024ff2860f05f8e6c12d55b3b9412a686"
+    },
+    {
+      "file": "00017_EVERYTHING IS UNDER CONTROL - Hidden Mysteries Books.md",
+      "sha256": "9805f01800b611a84c48a55caa7ec69d218ba2a9e06a792a183dce59c82b7c38"
+    },
+    {
+      "file": "00018_Hidden Mysteries - TGS.md",
+      "sha256": "3c96f0b16de29bd7df8564e1b9c75e211ff5750efda1391737a702443414ee7a"
+    },
+    {
+      "file": "00019_Reaching for Reality - Hidden Mysteries Books.md",
+      "sha256": "c83b962479f18053e38b532b5c756d7b544c3139d256c48411588fba2cf6ebbb"
+    },
+    {
+      "file": "00020_P_O_ Box 950 - 201 West Grande.md",
+      "sha256": "f6529968fcec44fe881c7853dcac15b578c398724b2d61b78223276a5ab63547"
+    },
+    {
+      "file": "00021_The Illuminati Formula - Hidden Mysteries.md",
+      "sha256": "39a0007c8bfd5170f606e4c6f8db5855e0d59685e7dbdc17a44c79e96527a9ae"
+    },
+    {
+      "file": "00022_Witchcraft _ the Illuminati - Hidden Mysteries.md",
+      "sha256": "b25a4494224920013faef2f531162be420297dea89423f59e49489c3730cc8ac"
+    },
+    {
+      "file": "00023_Witchcraft _ the Illuminati.md",
+      "sha256": "92abead81c7bb009f712b0aa2c7272a4c61ad2ca163a8057fc6fdc0738867ad4"
+    }
+  ],
+  "page_count": 107,
+  "questions": [
+    "What is the table of contents of this book?",
+    "How many chapters does this book have and what are their page ranges?",
+    "Who or what rules the world?",
+    "What are the bloodlines and how do they pass on?",
+    "What is the dream world we believe to be real?",
+    "What happens in the time loop?",
+    "What is the biggest secret?",
+    "Who are the reptilians?",
+    "What is the planetary dark box?",
+    "What did Alice in Wonderland have to do with the World Trade Center?",
+    "What is the secret ritual of the O.T.O.?",
+    "How does mind control work?",
+    "What is infinite love?",
+    "What is the protocol of the learned elders of Zion?",
+    "What is the robots' rebellion about?",
+    "What does this book say about the Moon?",
+    "What is the Second Coming?",
+    "What does the author conclude?",
+    "What does the first chapter or first article of this book cover?",
+    "Summarise this book in one paragraph."
+  ],
+  "section_count": 0,
+  "source": "/Users/r2/Desktop/Cruncher/input/David Icke - Who Really Rules The World.pdf",
+  "source_sha256": "6d840a3f283335f6207d3b486fe6abea64ff8487a870b6318bd51c9246f2614d",
+  "summarize": false,
+  "top_n": 5
+}

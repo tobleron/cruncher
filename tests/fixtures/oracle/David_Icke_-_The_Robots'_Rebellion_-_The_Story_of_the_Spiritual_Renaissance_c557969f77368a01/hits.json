@@ -1,0 +1,701 @@
+[
+ {
+  "question": "What is the table of contents of this book?",
+  "results": [
+   {
+    "file": "chunk_003_Contents.md",
+    "chapter": "Contents",
+    "page_range": [
+     6,
+     6
+    ],
+    "score": 20.689574168382272,
+    "content_sha256": "84acbc8a59ac6d93ab4035eeb4babd90872380c0b1b7e5d47c4f1eb1e4fd6068"
+   },
+   {
+    "file": "chunk_018_The World at War.md",
+    "chapter": "The World at War",
+    "page_range": [
+     170,
+     195
+    ],
+    "score": 10.665735080196475,
+    "content_sha256": "a12fff629413ae8244a2d076f5940163fd5d77cf502afe4854992a36ddd18fc6"
+   },
+   {
+    "file": "chunk_027_Bricks in the Wall.md",
+    "chapter": "Bricks in the Wall",
+    "page_range": [
+     329,
+     336
+    ],
+    "score": 10.44123814384962,
+    "content_sha256": "d386270012d2e0d10c4dd8bc3b4164867d4261338abdbbdeec8c3b27272c0d5c"
+   }
+  ]
+ },
+ {
+  "question": "How many chapters does this book have and what are their page ranges?",
+  "results": [
+   {
+    "file": "chunk_013_Hell on Earth.md",
+    "chapter": "Hell on Earth",
+    "page_range": [
+     91,
+     105
+    ],
+    "score": 29.286157652014193,
+    "content_sha256": "ea3c4df54d6f3b0ce2da88f964ef28ddb3d0fd48d1f78f2dec799c955fc9cec4"
+   },
+   {
+    "file": "chunk_009_The Takeover Bid.md",
+    "chapter": "The Takeover Bid",
+    "page_range": [
+     19,
+     37
+    ],
+    "score": 27.815384531088576,
+    "content_sha256": "8cf0c5ce93aca570198aa34fe1fdac7b494e4bfd1669b26bf32fd69beb713d33"
+   },
+   {
+    "file": "chunk_016_Eagle Tails.md",
+    "chapter": "Eagle Tails",
+    "page_range": [
+     138,
+     154
+    ],
+    "score": 14.975027709048986,
+    "content_sha256": "c9849a8e13f6472108aea07ac134311417fe28edbfc0b6a38986b4e0f4a37900"
+   },
+   {
+    "file": "chunk_011_A Brotherhood of Clans.md",
+    "chapter": "A Brotherhood of Clans",
+    "page_range": [
+     52,
+     67
+    ],
+    "score": 14.924715248156847,
+    "content_sha256": "397cb90e9c07507a3a3eec223a644f80c58ab21004c197a6ffa1faa4e9ac3b90"
+   },
+   {
+    "file": "chunk_010_Collective Amnesia.md",
+    "chapter": "Collective Amnesia",
+    "page_range": [
+     38,
+     51
+    ],
+    "score": 14.918503789213185,
+    "content_sha256": "dbaad25ae79e45ed5bbff679f99d6a80ebb757350e636e39388938ff22215809"
+   }
+  ]
+ },
+ {
+  "question": "Who or what rules the world?",
+  "results": [
+   {
+    "file": "chunk_019_Big is Beautiful.md",
+    "chapter": "Big is Beautiful?",
+    "page_range": [
+     196,
+     210
+    ],
+    "score": 13.230217123880328,
+    "content_sha256": "0ccddb9128bd8fba5a11137d5b7aac80b89310874c7d43a2f5a4fd06d6027da4"
+   },
+   {
+    "file": "chunk_028_Exploitation of the Spirit.md",
+    "chapter": "Exploitation of the Spirit",
+    "page_range": [
+     337,
+     352
+    ],
+    "score": 9.9940304347086,
+    "content_sha256": "2a5feb85702d0d903ea46da16a35c6bec69e1d852d14b3d4e3ef3766c817ee6f"
+   },
+   {
+    "file": "chunk_024_The Economics of Enough.md",
+    "chapter": "The Economics of Enough",
+    "page_range": [
+     270,
+     287
+    ],
+    "score": 9.844095350933783,
+    "content_sha256": "d5998e39c912311147428bf31f1649487e78085b45d604854549b3983c7d96ac"
+   },
+   {
+    "file": "chunk_025_The Politics of People.md",
+    "chapter": "The Politics of People",
+    "page_range": [
+     288,
+     307
+    ],
+    "score": 9.737610127026917,
+    "content_sha256": "68be1e24daa4e584524361ee44557ee027004759b7ed7ee395b2994d48214524"
+   },
+   {
+    "file": "chunk_026_The Science of Sanity.md",
+    "chapter": "The Science of Sanity",
+    "page_range": [
+     308,
+     328
+    ],
+    "score": 9.174608916166893,
+    "content_sha256": "fed561575affb719d99d12de20435f4228cb898d03607097aad6b089c3167135"
+   }
+  ]
+ },
+ {
+  "question": "What are the bloodlines and how do they pass on?",
+  "results": [
+   {
+    "file": "chunk_001_Front cover.md",
+    "chapter": "Front cover",
+    "page_range": [
+     1,
+     3
+    ],
+    "score": 33.326051322263716,
+    "content_sha256": "0acf7a1854d3bfd10ab1386d97d9a9a45e2314d9333bee131e85dbc65fb33dac"
+   }
+  ]
+ },
+ {
+  "question": "What is the dream world we believe to be real?",
+  "results": [
+   {
+    "file": "chunk_025_The Politics of People.md",
+    "chapter": "The Politics of People",
+    "page_range": [
+     288,
+     307
+    ],
+    "score": 22.30101231685665,
+    "content_sha256": "afa8a2dda7a143f89007fd626eee2d3aaa0da4ee6ee70098ace2e2a3ed11df9a"
+   },
+   {
+    "file": "chunk_028_Exploitation of the Spirit.md",
+    "chapter": "Exploitation of the Spirit",
+    "page_range": [
+     337,
+     352
+    ],
+    "score": 21.983386975856888,
+    "content_sha256": "fabb7fa3812a76527f9a62371c80133bf4889aabdcca615c854190d6fa6bde68"
+   },
+   {
+    "file": "chunk_026_The Science of Sanity.md",
+    "chapter": "The Science of Sanity",
+    "page_range": [
+     308,
+     328
+    ],
+    "score": 21.093640363065767,
+    "content_sha256": "c569b53ea29490bd133a6e737a670ae9f68b0af59a0ac4b887186732d2654de5"
+   },
+   {
+    "file": "chunk_019_Big is Beautiful.md",
+    "chapter": "Big is Beautiful?",
+    "page_range": [
+     196,
+     210
+    ],
+    "score": 18.007025590131374,
+    "content_sha256": "fea0aa07444e2f02788c67630ce45e2f7b8a8177f1c2a85f45b15a9b05480d97"
+   },
+   {
+    "file": "chunk_020_The New World Order.md",
+    "chapter": "The New World Order",
+    "page_range": [
+     211,
+     251
+    ],
+    "score": 15.580854726182721,
+    "content_sha256": "4a09d70a6ea3bd7eb2e6f249d33397fe2c0d361950e19d3e705c0d507105a5ee"
+   }
+  ]
+ },
+ {
+  "question": "What happens in the time loop?",
+  "results": [
+   {
+    "file": "chunk_009_The Takeover Bid.md",
+    "chapter": "The Takeover Bid",
+    "page_range": [
+     19,
+     37
+    ],
+    "score": 34.714848788880914,
+    "content_sha256": "931c7d11f0729464f5bcbe8ebf9892a671cb6d770e10934f5415b2a7c7e09fd4"
+   }
+  ]
+ },
+ {
+  "question": "What is the biggest secret?",
+  "results": [
+   {
+    "file": "chunk_001_Front cover.md",
+    "chapter": "Front cover",
+    "page_range": [
+     1,
+     3
+    ],
+    "score": 15.55704763361414,
+    "content_sha256": "67bd97da8fa02a03896ea544f81dbed789f0392b6f15e0a859c0e39031deb41e"
+   },
+   {
+    "file": "chunk_018_The World at War.md",
+    "chapter": "The World at War",
+    "page_range": [
+     170,
+     195
+    ],
+    "score": 10.615026873446004,
+    "content_sha256": "d5b0ccd91750e3159f2496b2d40f9dff42ca91d0bc3008166e82c16883c0e99a"
+   },
+   {
+    "file": "chunk_025_The Politics of People.md",
+    "chapter": "The Politics of People",
+    "page_range": [
+     288,
+     307
+    ],
+    "score": 9.943750998328893,
+    "content_sha256": "06b464651381f3e13cd3aa6d9a0e5101248b7e8bf102bbf9dcd0acf97a92d042"
+   },
+   {
+    "file": "chunk_009_The Takeover Bid.md",
+    "chapter": "The Takeover Bid",
+    "page_range": [
+     19,
+     37
+    ],
+    "score": 8.951080140469145,
+    "content_sha256": "5a9898cce40362c51ec1c9306fec9103a7f38e094a160c052667b432f511edb6"
+   }
+  ]
+ },
+ {
+  "question": "Who are the reptilians?",
+  "results": []
+ },
+ {
+  "question": "What is the planetary dark box?",
+  "results": [
+   {
+    "file": "chunk_030_Bibliography.md",
+    "chapter": "Bibliography",
+    "page_range": [
+     358,
+     358
+    ],
+    "score": 26.55354980752921,
+    "content_sha256": "d86be7577f4e4e502dfb05e8832f3cecc52579741f5c590183840c08e1a2fb9d"
+   }
+  ]
+ },
+ {
+  "question": "What did Alice in Wonderland have to do with the World Trade Center?",
+  "results": [
+   {
+    "file": "chunk_031_INDEX.md",
+    "chapter": "INDEX",
+    "page_range": [
+     359,
+     366
+    ],
+    "score": 26.271678720028483,
+    "content_sha256": "3f38b3d01bb2edf9eba336c2b5486858b92ea206780d51c32cca1265b7a2ee65"
+   }
+  ]
+ },
+ {
+  "question": "What is the secret ritual of the O.T.O.?",
+  "results": [
+   {
+    "file": "chunk_012_Bible Stories.md",
+    "chapter": "Bible Stories",
+    "page_range": [
+     68,
+     90
+    ],
+    "score": 16.322266491041802,
+    "content_sha256": "40f25a32b3a3c9d949307094259d14aebb6d6e8411ba5596fa299d891e2e94f8"
+   }
+  ]
+ },
+ {
+  "question": "How does mind control work?",
+  "results": [
+   {
+    "file": "chunk_011_A Brotherhood of Clans.md",
+    "chapter": "A Brotherhood of Clans",
+    "page_range": [
+     52,
+     67
+    ],
+    "score": 14.977474980837632,
+    "content_sha256": "f2c52041dcfdb2b8d50df6b12ff055e54d6cb388e16e703eef32072fce5582a6"
+   },
+   {
+    "file": "chunk_020_The New World Order.md",
+    "chapter": "The New World Order",
+    "page_range": [
+     211,
+     251
+    ],
+    "score": 14.915570714660925,
+    "content_sha256": "614ae826dfe38953f1b8de498132cb216ba4f4d6c7fa16b33fc2008ef8a33ee6"
+   },
+   {
+    "file": "chunk_014_Arabian Knights.md",
+    "chapter": "Arabian Knights",
+    "page_range": [
+     106,
+     118
+    ],
+    "score": 14.621365129951975,
+    "content_sha256": "7fb2760bbe8b7119ebcf48d9c2f3b70170fb30eae1d1773ee2f5b345cc4eb5d3"
+   },
+   {
+    "file": "chunk_010_Collective Amnesia.md",
+    "chapter": "Collective Amnesia",
+    "page_range": [
+     38,
+     51
+    ],
+    "score": 14.35560349828172,
+    "content_sha256": "0479c1cd193e1324cda3b87a2a54145efde52a58031a97aada0c49a086210161"
+   },
+   {
+    "file": "chunk_007_Remember Who You Are.md",
+    "chapter": "Remember Who You Are",
+    "page_range": [
+     12,
+     17
+    ],
+    "score": 13.973395751235879,
+    "content_sha256": "4daecad2cf92201a5e3c8baed7db9f7d41dadcae62c153b22668e86c281e0e19"
+   }
+  ]
+ },
+ {
+  "question": "What is infinite love?",
+  "results": [
+   {
+    "file": "chunk_007_Remember Who You Are.md",
+    "chapter": "Remember Who You Are",
+    "page_range": [
+     12,
+     17
+    ],
+    "score": 17.0844489121375,
+    "content_sha256": "98195f7ac763d0aca436fbe09c28a2cdfdc0b36acbdf5b8b09e8e20d9c558db3"
+   },
+   {
+    "file": "chunk_024_The Economics of Enough.md",
+    "chapter": "The Economics of Enough",
+    "page_range": [
+     270,
+     287
+    ],
+    "score": 15.156534439796479,
+    "content_sha256": "d96a73b006b0db8b28cf634836c304d21a31354ad4d8d7e8d27cde48c22aca42"
+   },
+   {
+    "file": "chunk_013_Hell on Earth.md",
+    "chapter": "Hell on Earth",
+    "page_range": [
+     91,
+     105
+    ],
+    "score": 12.40762032576184,
+    "content_sha256": "2edb180f134df4eb13aeb0742b696583ce8019ea69eaeb65128fc9fc68816bb8"
+   }
+  ]
+ },
+ {
+  "question": "What is the protocol of the learned elders of Zion?",
+  "results": [
+   {
+    "file": "chunk_017_The Rule of Science.md",
+    "chapter": "The Rule of Science",
+    "page_range": [
+     155,
+     169
+    ],
+    "score": 42.81583554240236,
+    "content_sha256": "db51944fb884f09add7eb60903454f109bad801a8d5576514b8a3366902973e8"
+   }
+  ]
+ },
+ {
+  "question": "What is the robots' rebellion about?",
+  "results": [
+   {
+    "file": "chunk_002_The Robots_ Rebellion.md",
+    "chapter": "The Robots’ Rebellion",
+    "page_range": [
+     4,
+     5
+    ],
+    "score": 9.814938641743264,
+    "content_sha256": "ed205d246eb9f25ec1b25df9638c91b37e09c2222cfa8809f11f11af574d3860"
+   },
+   {
+    "file": "chunk_001_Front cover.md",
+    "chapter": "Front cover",
+    "page_range": [
+     1,
+     3
+    ],
+    "score": 8.465565555955035,
+    "content_sha256": "eac04eecbcc8abba5f55fb859ff5ec8e895af407535ca7f198bf6caa702ca120"
+   },
+   {
+    "file": "chunk_032_Back cover.md",
+    "chapter": "Back cover",
+    "page_range": [
+     367,
+     367
+    ],
+    "score": 7.393799028930365,
+    "content_sha256": "dcaee5be28a4f7d20d244ca28bc427b728f346b646571e2b7abea953031bbaa2"
+   },
+   {
+    "file": "chunk_029_The Earth Needs Rebels.md",
+    "chapter": "The Earth Needs Rebels",
+    "page_range": [
+     353,
+     357
+    ],
+    "score": 7.335291323782428,
+    "content_sha256": "65db8efe9215fbeeff32f53e930b41af0fef9c289ad044f265252b18dda69979"
+   },
+   {
+    "file": "chunk_005_Introduction.md",
+    "chapter": "Introduction",
+    "page_range": [
+     8,
+     10
+    ],
+    "score": 7.20117283813079,
+    "content_sha256": "9cc9ecd1709a6aad3013e04c266596599fdfc6ed590b706881509debd78f8fa4"
+   }
+  ]
+ },
+ {
+  "question": "What does this book say about the Moon?",
+  "results": [
+   {
+    "file": "chunk_020_The New World Order.md",
+    "chapter": "The New World Order",
+    "page_range": [
+     211,
+     251
+    ],
+    "score": 14.043374042275067,
+    "content_sha256": "f28eaadc4ed7e71e3f460c65d9bd4d154b42fa3ff0f61763a5b1c74b8f411b2c"
+   },
+   {
+    "file": "chunk_007_Remember Who You Are.md",
+    "chapter": "Remember Who You Are",
+    "page_range": [
+     12,
+     17
+    ],
+    "score": 13.977257303839695,
+    "content_sha256": "b918fc71c56b3b0d58828b9376abfa9b84f6192f40c94223d1d294117e3caf06"
+   },
+   {
+    "file": "chunk_026_The Science of Sanity.md",
+    "chapter": "The Science of Sanity",
+    "page_range": [
+     308,
+     328
+    ],
+    "score": 13.28782889606811,
+    "content_sha256": "fed40d62fb3d6199a07814c04303a31c3ffcb0cb9def3203bc6665230cf61da6"
+   },
+   {
+    "file": "chunk_021_When Will We Ever Learn.md",
+    "chapter": "When Will We Ever Learn?",
+    "page_range": [
+     252,
+     259
+    ],
+    "score": 12.083558136557174,
+    "content_sha256": "4822372b0c1a556e6174bacb67e2b23eef4b752e93de27ce77aa3fea9d6f8d36"
+   },
+   {
+    "file": "chunk_031_INDEX.md",
+    "chapter": "INDEX",
+    "page_range": [
+     359,
+     366
+    ],
+    "score": 9.438468944918533,
+    "content_sha256": "ed81ae80412c6f60d9cec755f7953b5597133f1ad151a480d5b2140715c12662"
+   }
+  ]
+ },
+ {
+  "question": "What is the Second Coming?",
+  "results": [
+   {
+    "file": "chunk_028_Exploitation of the Spirit.md",
+    "chapter": "Exploitation of the Spirit",
+    "page_range": [
+     337,
+     352
+    ],
+    "score": 9.527111827104886,
+    "content_sha256": "917b029b5b17dc992655c2e55505005bbde677919980bf5b8eeb30f67371ac0c"
+   },
+   {
+    "file": "chunk_020_The New World Order.md",
+    "chapter": "The New World Order",
+    "page_range": [
+     211,
+     251
+    ],
+    "score": 8.438323185694582,
+    "content_sha256": "3f6e05911e40c69dbc9d6d7ec3030a27311124595a287a2f0472bb4134576e61"
+   },
+   {
+    "file": "chunk_015_The Cracks Appear.md",
+    "chapter": "The Cracks Appear",
+    "page_range": [
+     119,
+     137
+    ],
+    "score": 7.865244546021305,
+    "content_sha256": "24b6a8ebe1dbc9cdee2f31ef38c54ffb2f4956e541fb59a2cfeb2a48cbff0062"
+   },
+   {
+    "file": "chunk_016_Eagle Tails.md",
+    "chapter": "Eagle Tails",
+    "page_range": [
+     138,
+     154
+    ],
+    "score": 7.592151761194788,
+    "content_sha256": "e1e6c4bd3ab52a124f4eef3d87055a3ad239fddff72337038466c6f4df6a6334"
+   },
+   {
+    "file": "chunk_010_Collective Amnesia.md",
+    "chapter": "Collective Amnesia",
+    "page_range": [
+     38,
+     51
+    ],
+    "score": 7.531156321762608,
+    "content_sha256": "856e544453cd6ba6cb47a35505cffe2640fa5b1d116322ef53ea3587285e09bb"
+   }
+  ]
+ },
+ {
+  "question": "What does the author conclude?",
+  "results": [
+   {
+    "file": "chunk_032_Back cover.md",
+    "chapter": "Back cover",
+    "page_range": [
+     367,
+     367
+    ],
+    "score": 15.067929939202106,
+    "content_sha256": "a9d48c17e17040e2e47f1a08d3785c0c1c7e90992ad0ac53beb87660df7d47c7"
+   }
+  ]
+ },
+ {
+  "question": "What does the first chapter or first article of this book cover?",
+  "results": [
+   {
+    "file": "chunk_025_The Politics of People.md",
+    "chapter": "The Politics of People",
+    "page_range": [
+     288,
+     307
+    ],
+    "score": 19.312444015143974,
+    "content_sha256": "c21bb252e268a2b314edc8a0227e70fd0790ceb63cdf44db6cd78f0b04acdbdb"
+   },
+   {
+    "file": "chunk_020_The New World Order.md",
+    "chapter": "The New World Order",
+    "page_range": [
+     211,
+     251
+    ],
+    "score": 19.05865927956083,
+    "content_sha256": "ce0c60eb980d6984e5022f3a96f4ad1bd6137530b62675954c94972a7d0d6397"
+   },
+   {
+    "file": "chunk_002_The Robots_ Rebellion.md",
+    "chapter": "The Robots’ Rebellion",
+    "page_range": [
+     4,
+     5
+    ],
+    "score": 10.470439074947638,
+    "content_sha256": "adf3e3024b71fad46e55e009357d2e2fa4d345968c48a291a3cad429811e5ece"
+   }
+  ]
+ },
+ {
+  "question": "Summarise this book in one paragraph.",
+  "results": [
+   {
+    "file": "chunk_008_PART ONE - THE DARKNESS.md",
+    "chapter": "PART ONE - THE DARKNESS",
+    "page_range": [
+     18,
+     18
+    ],
+    "score": 6.585303354845947,
+    "content_sha256": "d80c7496c9de032258fab221ccd56741a30e8aefd43ed99f5525ff8bfb04107c"
+   },
+   {
+    "file": "chunk_013_Hell on Earth.md",
+    "chapter": "Hell on Earth",
+    "page_range": [
+     91,
+     105
+    ],
+    "score": 5.050749578766214,
+    "content_sha256": "266aa73d16cca4ad1e82d7eec0e0f479e32ce91b1e246ae64f324dc16ee3407e"
+   },
+   {
+    "file": "chunk_026_The Science of Sanity.md",
+    "chapter": "The Science of Sanity",
+    "page_range": [
+     308,
+     328
+    ],
+    "score": 5.041234436202783,
+    "content_sha256": "485355bdfc0f8c0bff7d5f9c529a5fbc815e52ef92e4e0438ce6f45e9c863c0c"
+   },
+   {
+    "file": "chunk_010_Collective Amnesia.md",
+    "chapter": "Collective Amnesia",
+    "page_range": [
+     38,
+     51
+    ],
+    "score": 5.005638280665601,
+    "content_sha256": "196f9824fdb75d5a6272a04f37af335dc2a92e46bcadf33bb01939cc4ded57d4"
+   },
+   {
+    "file": "chunk_020_The New World Order.md",
+    "chapter": "The New World Order",
+    "page_range": [
+     211,
+     251
+    ],
+    "score": 4.986602318032426,
+    "content_sha256": "a57f60682a099175520f43b47ab27c7a6119a287c0ea6a524dfad7aaf4fd0469"
+   }
+  ]
+ }
+]

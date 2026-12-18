@@ -1,0 +1,139 @@
+{
+  "archive_entry": "David_Icke_-_Protocol_Of_The_Of_The_Learned_Elders_Of_Zion_4b198da8c9f45a2b",
+  "artifacts": {
+    "cksum": "60463cb66582b228b4a0a02d7aefe756a9dc865b213114579359b970db1d93ec",
+    "extraction.json": "d1f4c5474b1f5963341590668b624e15740e299a5c3098e4a24ad566f6fc9b2a",
+    "hits.json": "b149026f75a7117cc08caacff9ed7c912482c532824016d05c07439e05e0cde9",
+    "integrity.json": "dfc9bc8755b84d01beaf388442da349f2548eef9950e856fbb81ade5edc5fbe8",
+    "map.yaml": "30e752bd80a8624a579a18bc81228572769019c02e5c42fa718dfe392903b19f",
+    "search_index.json": "ffd56aeec8580d017b0ef1abb6132db5abcad7f63305ff30a2c202d7cb0ed671"
+  },
+  "captured_by": "scripts/processing/capture_oracle.py",
+  "chunk_count": 24,
+  "chunks": [
+    {
+      "file": "00000_Front matter.md",
+      "sha256": "a56575d1ea13d193eab87da7156512a54d84f731d1e415e3b772a9357ba8badd"
+    },
+    {
+      "file": "00001_PROTOCOL NO_ 1 Right lies in Might_ Freedom -- an idea only_ Liberalism.md",
+      "sha256": "dd4771b6e8d130fe68431112ca06754821153c8a905d01cabfc44fad6f8a585d"
+    },
+    {
+      "file": "00002_PROTOCOL NO_ 2 Economic Wars--the foundation of the Jewish predominance.md",
+      "sha256": "74faeb2a43f4c66feded356b516de40a677e043540a2991099ecf33897d80bc8"
+    },
+    {
+      "file": "00003_PROTOCOL NO_ 3 The Symbolic Snake and its significance_ The instability of.md",
+      "sha256": "09cc41f4ceb26fb8b801fd9f2acf12dd5f779f409f73c3ae354b5df31262121b"
+    },
+    {
+      "file": "00004_PROTOCOL NO_ 4 Stages of a Republic_ Gentile Masonry_ Freedom and Faith.md",
+      "sha256": "f00c83e9354f5bdc60bbdbc5cec2868f58fc1af3b111029c0047bf657c29433a"
+    },
+    {
+      "file": "00005_PROTOCOL NO_ 5 Creation of an intensified centralization of government.md",
+      "sha256": "0b1020b47ee38df1f8d1a0a97e0d43fd2205c87e7fab6903fa27303d6eb29f60"
+    },
+    {
+      "file": "00006_PROTOCOL NO_ 6 Monopolies_ upon them depend the fortunes of the goyim.md",
+      "sha256": "0e8b134fec3555e98664fc765d102e9c39899fb46d02af8fc5a4e0247ed97eeb"
+    },
+    {
+      "file": "00007_PROTOCOL NO_ 7 Object of the intensification of armaments_ Ferments.md",
+      "sha256": "bc040cc0a9dbc019bdb3bfc838f3989c5c25e3a7301cac0787924ee2867fc583"
+    },
+    {
+      "file": "00008_PROTOCOL NO_ 8 Ambiguous employment of juridical rights_ Assistants of the.md",
+      "sha256": "5681a52783826a5ceca7522e75fe818c6946cef71fb01dd70a393b7b4360ea9b"
+    },
+    {
+      "file": "00009_PROTOCOL NO_ 10 The outside appearances in the political_ The _genius_ of.md",
+      "sha256": "f7c50b7d86ee1c9fffaa5b1e26e322c98007966f2a9c4828da684ad3b8c51cf0"
+    },
+    {
+      "file": "00010_PROTOCOL NO_ 11 Programme of the new constitution_ Certain details of the.md",
+      "sha256": "9a45d00141b054e6d086e299d5bfcca2ca8f4a57e722c3aac436f338c2dcfb49"
+    },
+    {
+      "file": "00011_PROTOCOL NO_ 12 Masonic interpretation of the word _freedom__ Future of the.md",
+      "sha256": "73f115ba2c6d6878045ee61264ae3c9acbc6f8dbb98b5819a2dce0dfc3ec5370"
+    },
+    {
+      "file": "00012_PROTOCOL NO_ 13 The need for daily bread_ Questions of the Political.md",
+      "sha256": "902f904bcc7fabad1deee05e7c3d25e6423c32f80e3ac292ca8aae64f1ebb148"
+    },
+    {
+      "file": "00013_PROTOCOL NO_ 14 The religion of the future_ Future conditions of serfdom.md",
+      "sha256": "35dc61e978109ab2d6cebc490ea4a0d527721bc337eb37ebfaf77837e735f69f"
+    },
+    {
+      "file": "00014_PROTOCOL NO_ 15 One-day coup d_etat _revolution_ over all the world.md",
+      "sha256": "585d95e33dfbbb18453410e76778dce1dac26b4641c7711061aaa82226505583"
+    },
+    {
+      "file": "00015_PROTOCOL NO_ 16 Emasculation of the universities_ Substitute for classicism.md",
+      "sha256": "7d6c95730a8ea733c1f29c60e9f5d3181c9ed893ed5017860545cb087df3d866"
+    },
+    {
+      "file": "00016_PROTOCOL NO_ 17 Advocacy_ Influence of the priesthood of the goyim_ Freedom.md",
+      "sha256": "499225d00d54b327d586f4135b6eb161e4862afc15fd693947c2faf87256ec0d"
+    },
+    {
+      "file": "00017_PROTOCOL NO_ 18.md",
+      "sha256": "75cceca448a4b1083ee8681f6b4477af85c4fe52f73764fa2fb8c66db803f585"
+    },
+    {
+      "file": "00018_PROTOCOL NO_ 19 The right of presenting petitions and projects_ Sedition.md",
+      "sha256": "664bf141509e2d596ab8fd97a7d77af5eb5a09d347897bb92d406a6773281616"
+    },
+    {
+      "file": "00019_PROTOCOL NO_ 20 FINANCIAL PROGRAMME_ Progressive tax_ Stamp progressive.md",
+      "sha256": "054ee1c0953205052c732486709f3b3424be27d01bb853e57d9400ec25bb308e"
+    },
+    {
+      "file": "00020_PROTOCOL NO_ 21 Internal loans_ Debit and taxes_ Conversions_ Bankruptcy.md",
+      "sha256": "f2dc9326aa03ae818bf38de401469b615697ee99b6f303aa88320d177b5d0871"
+    },
+    {
+      "file": "00021_PROTOCOL NO_ 22 The secret of what is coming_ The evil of many centuries as.md",
+      "sha256": "882ad74bf9ba877d9eaf17bd3d15afed9114e5eaafc2bd88ed47356b363b0d1c"
+    },
+    {
+      "file": "00022_PROTOCOL NO_ 23 Reduction of the manufacture of articles of luxury_ Small.md",
+      "sha256": "8aecf3a25d2a4dbda00fdbb144fa3e1d909c11ba72e9fd51542ac085ef6678f4"
+    },
+    {
+      "file": "00023_PROTOCOL NO_ 24 Confirming the roots of King David ____ Training of the.md",
+      "sha256": "3e0cf4343100d604506050077068d08ec0b4cded2d2a6e369990a651c035b77b"
+    }
+  ],
+  "page_count": 78,
+  "questions": [
+    "What is the table of contents of this book?",
+    "How many chapters does this book have and what are their page ranges?",
+    "Who or what rules the world?",
+    "What are the bloodlines and how do they pass on?",
+    "What is the dream world we believe to be real?",
+    "What happens in the time loop?",
+    "What is the biggest secret?",
+    "Who are the reptilians?",
+    "What is the planetary dark box?",
+    "What did Alice in Wonderland have to do with the World Trade Center?",
+    "What is the secret ritual of the O.T.O.?",
+    "How does mind control work?",
+    "What is infinite love?",
+    "What is the protocol of the learned elders of Zion?",
+    "What is the robots' rebellion about?",
+    "What does this book say about the Moon?",
+    "What is the Second Coming?",
+    "What does the author conclude?",
+    "What does the first chapter or first article of this book cover?",
+    "Summarise this book in one paragraph."
+  ],
+  "section_count": 0,
+  "source": "/Users/r2/Desktop/Cruncher/input/David Icke - Protocol Of The Of The Learned Elders Of Zion.pdf",
+  "source_sha256": "4b198da8c9f45a2b312dad5ed939ab3b3a366f93ed5405009969eb752526d67b",
+  "summarize": false,
+  "top_n": 5
+}

@@ -1,0 +1,82 @@
+[package]
+name = "extract"
+version.workspace = true
+edition.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"
+
+# The `map` block's `processed_at`, which the reference writes as
+# `datetime.now().isoformat()` — local wall clock, microseconds, no zone. `crates/summarize`
+# already depends on it for the same string (`summarize/src/run.rs`), so this is the workspace's
+# one clock rather than a second, and 0.4.45 is in `Cargo.lock`.
+chrono = "0.4"
+
+# The document's `source.sha256` is the archive's checksum, and the workspace already
+# has one implementation of it (`crates/archive/src/lib.rs::sha256_of`, whose `asm`
+# feature is measured in `tests/cost_of_verification.rs`). A second copy here would be
+# the drift; `archive` depends on nothing, so the direction stays acyclic.
+archive = { path = "../archive" }
+
+# The Rust PDF engine (task 00249). MIT/Apache — the licence the move is for.
+# `default-features = false` drops `image_latest`, which pulls the `image` crate for
+# the image-rendering API; this engine reads text, outlines and object types only.
+# `thread_safe` is kept because the CLI may hold the engine on several threads.
+# The native library is **not** built here — the crate's own README says it will not
+# — so it is bound at runtime and `DATA_CRUNCHER_PDFIUM` names it (`engine/native.rs`).
+pdfium-render = { version = "0.9.7", default-features = false, features = ["pdfium_latest", "thread_safe"] }
+
+# The picture half of the same leg (task `00287`). `00286` measured 1 105 image objects that travel out of
+# 9 688, and an archived figure has to be a file a viewer opens, so the pixels get encoded here — next to
+# the pixels, and not in `crates/archive`, which stores artefacts as opaque bytes. `default-features = false`
+# keeps only the PNG codec: the same shape `crates/ocr` carries, and `image` 0.25.10 is already resolved in
+# the workspace for it, so nothing new is fetched.
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+# The recognition half of the same leg (task 00251). The page is rendered here and handed over as
+# bytes, so `ocr` holds no PDF library and can be tested without one.
+ocr = { path = "../ocr" }
+
+# No reqwest / tokio / url: the extraction service is a CLI run once per document
+# (`legacy/scripts/extract_service.py`), so the client is a blocking subprocess call.
+# `rust-async-patterns` binds the Axum relay and the tokio job runner, not this.
+
+# The non-PDF source readers (task 00249, the other half of the same contract): DOCX and
+# EPUB are zip archives, so a zip reader is the one thing they need and nothing else can
+# be smaller than it. `default-features = false` drops the encryption, bzip2, LZMA and zstd
+# backends — the reference (`zipfile.ZipFile`) needs deflate, which is what `deflate`
+# keeps, and its `flate2` already resolves to `miniz_oxide`, which this workspace carries.
+zip = { version = "9.9.0", default-features = false, features = ["deflate"] }
+
+# The XML leg: `word/document.xml`, `META-INF/container.xml`, the OPF package. The
+# reference reads all three with `xml.etree.ElementTree.fromstring`, which is strict XML
+# over the whole document, so the port needs a tree with a query API rather than a pull
+# parser. `roxmltree` 0.21 depends on `memchr` and nothing else — measured, against
+# `html5ever`'s tree-builder chain — and its parser is the same strict-XML reading.
+roxmltree = "0.21.3"
+
+# The HTML leg, and the one that decides the shape of the port: the EPUB spine files are
+# parsed by `html.parser.HTMLParser`, not by `ElementTree`, and measured over the library
+# they are **not** well-formed XML (Volume 29: 324 of its 983 spine items refuse
+# `ElementTree`). A tolerant tokenizer is therefore required, and the reference's algorithm
+# is a *stream* over it — a capture buffer and a tag stack, `_html_records`
+# (line 1045) — so the HTML Standard tokenizer is taken where the events are available:
+# `html5ever::tokenizer`. `html-parser` was the smaller option and was measured out —
+# 0.7.0 exposes no tokenizer, only a `Dom` walk.
+html5ever = "0.40.1"
+
+# The `.txt` reader's two heading patterns are the reference's own regular expressions
+# (`^#{1,3}\s+` and the `chapter|appendix` one with `re.I`), so the pattern engine is here
+# rather than a hand-written matcher — the call `crates/summarize` already makes for the
+# script's four. Already in the workspace and in the local registry cache, so no fetch.
+regex = "1.13"
+
+# The test decodes the artefact it encodes, so the reader is a dev
+# dependency and not part of the product (`00287`).
+[dev-dependencies]
+image = { version = "0.25", default-features = false, features = ["png"] }

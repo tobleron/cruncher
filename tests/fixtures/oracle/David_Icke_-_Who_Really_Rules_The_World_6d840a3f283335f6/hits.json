@@ -1,0 +1,752 @@
+[
+ {
+  "question": "What is the table of contents of this book?",
+  "results": [
+   {
+    "file": "chunk_007_David Icke in Stoke on Trent_ England.md",
+    "chapter": "David Icke in Stoke on Trent, England",
+    "page_range": [
+     12,
+     17
+    ],
+    "score": 22.584072918566108,
+    "content_sha256": "e2c2afc7e738e298bf3951d77bef94cbedeeb34915b07ae2fdf07d2fec6c6197"
+   }
+  ]
+ },
+ {
+  "question": "How many chapters does this book have and what are their page ranges?",
+  "results": [
+   {
+    "file": "chunk_018_EVERYTHING IS UNDER CONTROL - Hidden Mysteries Books.md",
+    "chapter": "EVERYTHING IS UNDER CONTROL - Hidden Mysteries Books",
+    "page_range": [
+     91,
+     95
+    ],
+    "score": 14.924851432608282,
+    "content_sha256": "76ac07cb3392d68f2a3551180e3d4e92be311846d129a08c17c6d302a226685c"
+   },
+   {
+    "file": "chunk_011_REPTILIANS_ WHY THEY ARE OBSESSED WITH BLOODLINE AND RITUAL _ Articles by David Icke.md",
+    "chapter": "REPTILIANS: WHY THEY ARE OBSESSED WITH BLOODLINE AND RITUAL ~ Articles by David Icke",
+    "page_range": [
+     26,
+     31
+    ],
+    "score": 14.8420466649815,
+    "content_sha256": "463cb8a4562a2af4bde917550e56f64c949f5cadb321a1ed0b081bd199c488f8"
+   },
+   {
+    "file": "chunk_001_Who Really Rules The World_pdf.md",
+    "chapter": "Who Really Rules The World.pdf",
+    "page_range": [
+     1,
+     5
+    ],
+    "score": 14.464290340609796,
+    "content_sha256": "5f06c3734a10bd06daf225fff3e24f9bc0aa8e3f9406798a298d455e60573ddf"
+   },
+   {
+    "file": "chunk_022_The Illuminati Formula - Hidden Mysteries.md",
+    "chapter": "The Illuminati Formula - Hidden Mysteries",
+    "page_range": [
+     101,
+     104
+    ],
+    "score": 13.882703549043274,
+    "content_sha256": "ee3b6474bf89a257e1930c8396329f01f366d5e2366e0edebfd244b093f3bbf0"
+   },
+   {
+    "file": "chunk_020_Reaching for Reality - Hidden Mysteries Books.md",
+    "chapter": "Reaching for Reality - Hidden Mysteries Books",
+    "page_range": [
+     97,
+     99
+    ],
+    "score": 13.438416120905954,
+    "content_sha256": "ef9b4b13db7d9491f518d66945e9b7141e7df03048d0cd0dea17583c8cee3f15"
+   }
+  ]
+ },
+ {
+  "question": "Who or what rules the world?",
+  "results": [
+   {
+    "file": "chunk_001_Who Really Rules The World_pdf.md",
+    "chapter": "Who Really Rules The World.pdf",
+    "page_range": [
+     1,
+     5
+    ],
+    "score": 11.365813261867586,
+    "content_sha256": "154eb4ae126d7cc88fe181800b94088151223b53b44779cfc5c99686e83356bb"
+   },
+   {
+    "file": "chunk_007_David Icke in Stoke on Trent_ England.md",
+    "chapter": "David Icke in Stoke on Trent, England",
+    "page_range": [
+     12,
+     17
+    ],
+    "score": 7.42291267525769,
+    "content_sha256": "ae4492ea6dda66de8ee741e911d0c1895524e82b36173e7dcbb1c5e00d8b07fc"
+   },
+   {
+    "file": "chunk_006_Welcome to David Icke_s WebSite _ www_davidicke_com.md",
+    "chapter": "Welcome to David Icke's WebSite ~ www.davidicke.com",
+    "page_range": [
+     11,
+     11
+    ],
+    "score": 7.289992466030602,
+    "content_sha256": "3bafeb637b4d993d6ea3c642b0669dadf493ea7bb7858eca5a2106fc9d07807c"
+   },
+   {
+    "file": "chunk_002_Additional recommended free reading.md",
+    "chapter": "Additional recommended free reading:",
+    "page_range": [
+     6,
+     6
+    ],
+    "score": 7.200790024831775,
+    "content_sha256": "b2e114fb59a1a3fa56437154fe16982b54b35870d4c0ef6765fea874e0fb239b"
+   },
+   {
+    "file": "chunk_023_Witchcraft _ the Illuminati - Hidden Mysteries.md",
+    "chapter": "Witchcraft & the Illuminati - Hidden Mysteries",
+    "page_range": [
+     105,
+     105
+    ],
+    "score": 6.815535019148699,
+    "content_sha256": "d0c562cc5b14825e8795ff8e515eeb4df2b040743a8ca65105aba8c9e1c44928"
+   }
+  ]
+ },
+ {
+  "question": "What are the bloodlines and how do they pass on?",
+  "results": [
+   {
+    "file": "chunk_002_Additional recommended free reading.md",
+    "chapter": "Additional recommended free reading:",
+    "page_range": [
+     6,
+     6
+    ],
+    "score": 14.77726169785102,
+    "content_sha256": "b2e114fb59a1a3fa56437154fe16982b54b35870d4c0ef6765fea874e0fb239b"
+   },
+   {
+    "file": "chunk_022_The Illuminati Formula - Hidden Mysteries.md",
+    "chapter": "The Illuminati Formula - Hidden Mysteries",
+    "page_range": [
+     101,
+     104
+    ],
+    "score": 12.976168259136285,
+    "content_sha256": "d87f05bd828ea7ed0e7607264fe710b9148bedae4d36bb976b9bbe1c6915fbb3"
+   },
+   {
+    "file": "chunk_001_Who Really Rules The World_pdf.md",
+    "chapter": "Who Really Rules The World.pdf",
+    "page_range": [
+     1,
+     5
+    ],
+    "score": 12.046059927371251,
+    "content_sha256": "5f06c3734a10bd06daf225fff3e24f9bc0aa8e3f9406798a298d455e60573ddf"
+   },
+   {
+    "file": "chunk_011_REPTILIANS_ WHY THEY ARE OBSESSED WITH BLOODLINE AND RITUAL _ Articles by David Icke.md",
+    "chapter": "REPTILIANS: WHY THEY ARE OBSESSED WITH BLOODLINE AND RITUAL ~ Articles by David Icke",
+    "page_range": [
+     26,
+     31
+    ],
+    "score": 9.000468648700718,
+    "content_sha256": "463cb8a4562a2af4bde917550e56f64c949f5cadb321a1ed0b081bd199c488f8"
+   }
+  ]
+ },
+ {
+  "question": "What is the dream world we believe to be real?",
+  "results": [
+   {
+    "file": "chunk_005_- David Icke -.md",
+    "chapter": "- David Icke -",
+    "page_range": [
+     10,
+     10
+    ],
+    "score": 14.766754204419428,
+    "content_sha256": "9bc92a5a6e1977ad68c3b44e07fff971160ca8d7c4032e9b0cc21ae24874ed62"
+   },
+   {
+    "file": "chunk_013_Welcome to the David Icke Site.md",
+    "chapter": "Welcome to the David Icke Site",
+    "page_range": [
+     33,
+     64
+    ],
+    "score": 14.322789983163334,
+    "content_sha256": "8f7afbdb701d396876436d55f5acc005c92f0f97fab1ff6d32a12eb6cb6c5842"
+   },
+   {
+    "file": "chunk_022_The Illuminati Formula - Hidden Mysteries.md",
+    "chapter": "The Illuminati Formula - Hidden Mysteries",
+    "page_range": [
+     101,
+     104
+    ],
+    "score": 13.766063419104263,
+    "content_sha256": "1be44fdac71091d3c367c6937edc7f8b7c1eeaa788577f1a434d3aac5a549f96"
+   },
+   {
+    "file": "chunk_010_ENEMY OF FREEDOM.md",
+    "chapter": "ENEMY OF FREEDOM",
+    "page_range": [
+     22,
+     25
+    ],
+    "score": 10.258486447489684,
+    "content_sha256": "91e6e6c0fe3a59c781525a4776928a11690ee775b663254119634e66cb8e09f3"
+   },
+   {
+    "file": "chunk_009_CAN YOU HELP BRING DAVID.md",
+    "chapter": "CAN YOU HELP BRING DAVID",
+    "page_range": [
+     20,
+     21
+    ],
+    "score": 10.12731089956144,
+    "content_sha256": "9c775e87970e7c3c95941a34f5b6c0e80d861dcb5ca506293126529ec3874ca6"
+   }
+  ]
+ },
+ {
+  "question": "What happens in the time loop?",
+  "results": [
+   {
+    "file": "chunk_011_REPTILIANS_ WHY THEY ARE OBSESSED WITH BLOODLINE AND RITUAL _ Articles by David Icke.md",
+    "chapter": "REPTILIANS: WHY THEY ARE OBSESSED WITH BLOODLINE AND RITUAL ~ Articles by David Icke",
+    "page_range": [
+     26,
+     31
+    ],
+    "score": 16.4732045408959,
+    "content_sha256": "e57215e28c14ffaf1a7d1e38137bf037be2634274473af939137070f30dc8f06"
+   }
+  ]
+ },
+ {
+  "question": "What is the biggest secret?",
+  "results": [
+   {
+    "file": "chunk_004_David Icke - Children of the Matrix - The Biggest Secret - Reptilian Agenda - Freedom Road.md",
+    "chapter": "David Icke - Children of the Matrix - The Biggest Secret - Reptilian Agenda - Freedom Road",
+    "page_range": [
+     8,
+     9
+    ],
+    "score": 15.81389874723208,
+    "content_sha256": "fb6891444cfb74455cd7750c99c0f247862895eba3fd7142e0a8f2dfa2106007"
+   },
+   {
+    "file": "chunk_003_David Icke - Children of the Matrix - The Biggest Secret - Reptilian Agenda - Freedom Road.md",
+    "chapter": "David Icke - Children of the Matrix - The Biggest Secret - Reptilian Agenda - Freedom Road",
+    "page_range": [
+     7,
+     7
+    ],
+    "score": 15.416250186866304,
+    "content_sha256": "61f2c8b01289bba424a25b842d8f867e902599c25631001c827276a778f2bdb6"
+   },
+   {
+    "file": "chunk_007_David Icke in Stoke on Trent_ England.md",
+    "chapter": "David Icke in Stoke on Trent, England",
+    "page_range": [
+     12,
+     17
+    ],
+    "score": 9.72852371876694,
+    "content_sha256": "8c4685c09c48198249ffe8840f044845e911636c44632dbb124cb76e0de566c4"
+   },
+   {
+    "file": "chunk_005_- David Icke -.md",
+    "chapter": "- David Icke -",
+    "page_range": [
+     10,
+     10
+    ],
+    "score": 9.242390731714263,
+    "content_sha256": "9bc92a5a6e1977ad68c3b44e07fff971160ca8d7c4032e9b0cc21ae24874ed62"
+   },
+   {
+    "file": "chunk_002_Additional recommended free reading.md",
+    "chapter": "Additional recommended free reading:",
+    "page_range": [
+     6,
+     6
+    ],
+    "score": 8.275266550796571,
+    "content_sha256": "b2e114fb59a1a3fa56437154fe16982b54b35870d4c0ef6765fea874e0fb239b"
+   }
+  ]
+ },
+ {
+  "question": "Who are the reptilians?",
+  "results": [
+   {
+    "file": "chunk_011_REPTILIANS_ WHY THEY ARE OBSESSED WITH BLOODLINE AND RITUAL _ Articles by David Icke.md",
+    "chapter": "REPTILIANS: WHY THEY ARE OBSESSED WITH BLOODLINE AND RITUAL ~ Articles by David Icke",
+    "page_range": [
+     26,
+     31
+    ],
+    "score": 21.228162275152805,
+    "content_sha256": "463cb8a4562a2af4bde917550e56f64c949f5cadb321a1ed0b081bd199c488f8"
+   },
+   {
+    "file": "chunk_008_Welcome to the David Icke Site.md",
+    "chapter": "Welcome to the David Icke Site",
+    "page_range": [
+     18,
+     19
+    ],
+    "score": 12.874120207160106,
+    "content_sha256": "fc4328992e7adff864a4728dc09cf981e20d95389fa76de85fd95bb25c58a6b0"
+   }
+  ]
+ },
+ {
+  "question": "What is the planetary dark box?",
+  "results": [
+   {
+    "file": "chunk_022_The Illuminati Formula - Hidden Mysteries.md",
+    "chapter": "The Illuminati Formula - Hidden Mysteries",
+    "page_range": [
+     101,
+     104
+    ],
+    "score": 13.292774368459279,
+    "content_sha256": "0e5f2db44592cf443c857fadb1dc0b98d26af20fb4789b662baa3138178b671c"
+   },
+   {
+    "file": "chunk_021_P_O_ Box 950 - 201 West Grande.md",
+    "chapter": "P.O. Box 950 - 201 West Grande",
+    "page_range": [
+     100,
+     100
+    ],
+    "score": 9.884880830572223,
+    "content_sha256": "3c6327171e3e0702439fb794898cb15aa85852a9e3a7f3dee388e64b55f05d5f"
+   }
+  ]
+ },
+ {
+  "question": "What did Alice in Wonderland have to do with the World Trade Center?",
+  "results": [
+   {
+    "file": "chunk_008_Welcome to the David Icke Site.md",
+    "chapter": "Welcome to the David Icke Site",
+    "page_range": [
+     18,
+     19
+    ],
+    "score": 28.551937703879524,
+    "content_sha256": "fc4328992e7adff864a4728dc09cf981e20d95389fa76de85fd95bb25c58a6b0"
+   },
+   {
+    "file": "chunk_005_- David Icke -.md",
+    "chapter": "- David Icke -",
+    "page_range": [
+     10,
+     10
+    ],
+    "score": 18.088679003497916,
+    "content_sha256": "9bc92a5a6e1977ad68c3b44e07fff971160ca8d7c4032e9b0cc21ae24874ed62"
+   },
+   {
+    "file": "chunk_018_EVERYTHING IS UNDER CONTROL - Hidden Mysteries Books.md",
+    "chapter": "EVERYTHING IS UNDER CONTROL - Hidden Mysteries Books",
+    "page_range": [
+     91,
+     95
+    ],
+    "score": 15.951998501621738,
+    "content_sha256": "76ac07cb3392d68f2a3551180e3d4e92be311846d129a08c17c6d302a226685c"
+   },
+   {
+    "file": "chunk_001_Who Really Rules The World_pdf.md",
+    "chapter": "Who Really Rules The World.pdf",
+    "page_range": [
+     1,
+     5
+    ],
+    "score": 14.589143603188244,
+    "content_sha256": "5f06c3734a10bd06daf225fff3e24f9bc0aa8e3f9406798a298d455e60573ddf"
+   }
+  ]
+ },
+ {
+  "question": "What is the secret ritual of the O.T.O.?",
+  "results": [
+   {
+    "file": "chunk_011_REPTILIANS_ WHY THEY ARE OBSESSED WITH BLOODLINE AND RITUAL _ Articles by David Icke.md",
+    "chapter": "REPTILIANS: WHY THEY ARE OBSESSED WITH BLOODLINE AND RITUAL ~ Articles by David Icke",
+    "page_range": [
+     26,
+     31
+    ],
+    "score": 18.571802517522322,
+    "content_sha256": "dedc9acdab1ead03087946535ab7ec2db84f3dd5cc980e6f4a036069b3a8045e"
+   },
+   {
+    "file": "chunk_002_Additional recommended free reading.md",
+    "chapter": "Additional recommended free reading:",
+    "page_range": [
+     6,
+     6
+    ],
+    "score": 14.61559458628298,
+    "content_sha256": "b2e114fb59a1a3fa56437154fe16982b54b35870d4c0ef6765fea874e0fb239b"
+   }
+  ]
+ },
+ {
+  "question": "How does mind control work?",
+  "results": [
+   {
+    "file": "chunk_001_Who Really Rules The World_pdf.md",
+    "chapter": "Who Really Rules The World.pdf",
+    "page_range": [
+     1,
+     5
+    ],
+    "score": 19.222399389753996,
+    "content_sha256": "5f06c3734a10bd06daf225fff3e24f9bc0aa8e3f9406798a298d455e60573ddf"
+   },
+   {
+    "file": "chunk_022_The Illuminati Formula - Hidden Mysteries.md",
+    "chapter": "The Illuminati Formula - Hidden Mysteries",
+    "page_range": [
+     101,
+     104
+    ],
+    "score": 12.489295805656994,
+    "content_sha256": "d87f05bd828ea7ed0e7607264fe710b9148bedae4d36bb976b9bbe1c6915fbb3"
+   },
+   {
+    "file": "chunk_017_Hidden Mysteries Author Menu.md",
+    "chapter": "Hidden Mysteries Author Menu",
+    "page_range": [
+     76,
+     90
+    ],
+    "score": 9.830260434778035,
+    "content_sha256": "ac7a85cb3bdfd94653144af2c3c375cde4a9ee0dbc71e0357f1ece6b38f292f5"
+   },
+   {
+    "file": "chunk_014_Hidden Mysteries Books.md",
+    "chapter": "Hidden Mysteries Books",
+    "page_range": [
+     65,
+     65
+    ],
+    "score": 9.820986335546166,
+    "content_sha256": "9c429de7e704b4c7a21db64a37f87d81c3081fa7759117756fa54ede8578791d"
+   }
+  ]
+ },
+ {
+  "question": "What is infinite love?",
+  "results": [
+   {
+    "file": "chunk_007_David Icke in Stoke on Trent_ England.md",
+    "chapter": "David Icke in Stoke on Trent, England",
+    "page_range": [
+     12,
+     17
+    ],
+    "score": 8.56450066220325,
+    "content_sha256": "1e2b23e4b3bc532e36ffbb8581ef4456867ab63ee9ca83abae0f39ad06bcaaee"
+   },
+   {
+    "file": "chunk_001_Who Really Rules The World_pdf.md",
+    "chapter": "Who Really Rules The World.pdf",
+    "page_range": [
+     1,
+     5
+    ],
+    "score": 6.408860209377083,
+    "content_sha256": "3a499fc98fa74cfc785601efc82c1b6dbdce78017f5b92b33e18097ded489ebd"
+   },
+   {
+    "file": "chunk_008_Welcome to the David Icke Site.md",
+    "chapter": "Welcome to the David Icke Site",
+    "page_range": [
+     18,
+     19
+    ],
+    "score": 6.33488454638037,
+    "content_sha256": "167edf9c8c9187a8776ef22c8cba127b1ac3dfabc75e47b66580a89018c8f741"
+   },
+   {
+    "file": "chunk_010_ENEMY OF FREEDOM.md",
+    "chapter": "ENEMY OF FREEDOM",
+    "page_range": [
+     22,
+     25
+    ],
+    "score": 5.8609851403083075,
+    "content_sha256": "151c524be8e9d134aa2b3c25d3e9c5bf1980e9d2b38435bd9f03070540387b4c"
+   }
+  ]
+ },
+ {
+  "question": "What is the protocol of the learned elders of Zion?",
+  "results": [
+   {
+    "file": "chunk_017_Hidden Mysteries Author Menu.md",
+    "chapter": "Hidden Mysteries Author Menu",
+    "page_range": [
+     76,
+     90
+    ],
+    "score": 12.684655129606599,
+    "content_sha256": "2115c167bb81574867808ed84bbc0a1e68a7a1a71db61cc181d599da38f2b870"
+   },
+   {
+    "file": "chunk_022_The Illuminati Formula - Hidden Mysteries.md",
+    "chapter": "The Illuminati Formula - Hidden Mysteries",
+    "page_range": [
+     101,
+     104
+    ],
+    "score": 9.202689947394886,
+    "content_sha256": "0078265b5e027d0eb5f8488e5184647ed8ee4a44e3e065bc3fdb58387fd96d9d"
+   }
+  ]
+ },
+ {
+  "question": "What is the robots' rebellion about?",
+  "results": [
+   {
+    "file": "chunk_002_Additional recommended free reading.md",
+    "chapter": "Additional recommended free reading:",
+    "page_range": [
+     6,
+     6
+    ],
+    "score": 23.643618716561633,
+    "content_sha256": "b2e114fb59a1a3fa56437154fe16982b54b35870d4c0ef6765fea874e0fb239b"
+   }
+  ]
+ },
+ {
+  "question": "What does this book say about the Moon?",
+  "results": [
+   {
+    "file": "chunk_017_Hidden Mysteries Author Menu.md",
+    "chapter": "Hidden Mysteries Author Menu",
+    "page_range": [
+     76,
+     90
+    ],
+    "score": 13.052337394027532,
+    "content_sha256": "bbfec13f087d6ec017396d87ab6efcf2b57c4e5fe11f247c81e280c39a37c751"
+   },
+   {
+    "file": "chunk_020_Reaching for Reality - Hidden Mysteries Books.md",
+    "chapter": "Reaching for Reality - Hidden Mysteries Books",
+    "page_range": [
+     97,
+     99
+    ],
+    "score": 8.081580074435344,
+    "content_sha256": "1763fbda9ee25912a1cb7a8c6856da508bf8360e6b0babe7b808966af2acb994"
+   }
+  ]
+ },
+ {
+  "question": "What is the Second Coming?",
+  "results": [
+   {
+    "file": "chunk_013_Welcome to the David Icke Site.md",
+    "chapter": "Welcome to the David Icke Site",
+    "page_range": [
+     33,
+     64
+    ],
+    "score": 13.86972616688435,
+    "content_sha256": "66145f95a04bb67be86e31079af2d497b009b8f8abf6045a4af6fb1b9ec8062f"
+   }
+  ]
+ },
+ {
+  "question": "What does the author conclude?",
+  "results": [
+   {
+    "file": "chunk_017_Hidden Mysteries Author Menu.md",
+    "chapter": "Hidden Mysteries Author Menu",
+    "page_range": [
+     76,
+     90
+    ],
+    "score": 8.535579865492913,
+    "content_sha256": "8dccd034e1e4e863fd168ffec7557ecb4efe0631799286c839b5f93b27ea063d"
+   },
+   {
+    "file": "chunk_020_Reaching for Reality - Hidden Mysteries Books.md",
+    "chapter": "Reaching for Reality - Hidden Mysteries Books",
+    "page_range": [
+     97,
+     99
+    ],
+    "score": 6.582235775356338,
+    "content_sha256": "7049bb881e5606835e89d97036954b344a0069920d0bc24ae77f7369f6059d32"
+   },
+   {
+    "file": "chunk_014_Hidden Mysteries Books.md",
+    "chapter": "Hidden Mysteries Books",
+    "page_range": [
+     65,
+     65
+    ],
+    "score": 6.337440133361564,
+    "content_sha256": "9c429de7e704b4c7a21db64a37f87d81c3081fa7759117756fa54ede8578791d"
+   },
+   {
+    "file": "chunk_013_Welcome to the David Icke Site.md",
+    "chapter": "Welcome to the David Icke Site",
+    "page_range": [
+     33,
+     64
+    ],
+    "score": 6.164648214314271,
+    "content_sha256": "98c4c706d618821a2df31336bdf72f6ab5d4ad6f1aa9965f28720e6733591620"
+   },
+   {
+    "file": "chunk_006_Welcome to David Icke_s WebSite _ www_davidicke_com.md",
+    "chapter": "Welcome to David Icke's WebSite ~ www.davidicke.com",
+    "page_range": [
+     11,
+     11
+    ],
+    "score": 5.771195665438215,
+    "content_sha256": "3bafeb637b4d993d6ea3c642b0669dadf493ea7bb7858eca5a2106fc9d07807c"
+   }
+  ]
+ },
+ {
+  "question": "What does the first chapter or first article of this book cover?",
+  "results": [
+   {
+    "file": "chunk_015_Bibliography of.md",
+    "chapter": "Bibliography of",
+    "page_range": [
+     66,
+     73
+    ],
+    "score": 11.897676596396154,
+    "content_sha256": "4098e45a70c0819ae05f16e364b2a30cb675b3f650da73f6ccaf424a36787ae6"
+   },
+   {
+    "file": "chunk_013_Welcome to the David Icke Site.md",
+    "chapter": "Welcome to the David Icke Site",
+    "page_range": [
+     33,
+     64
+    ],
+    "score": 8.323247068496327,
+    "content_sha256": "e4c28fd06e82bce963b4684b04bae58b617e4f007d2f017f2c12a1a5983d86d6"
+   },
+   {
+    "file": "chunk_008_Welcome to the David Icke Site.md",
+    "chapter": "Welcome to the David Icke Site",
+    "page_range": [
+     18,
+     19
+    ],
+    "score": 7.152289003977836,
+    "content_sha256": "167edf9c8c9187a8776ef22c8cba127b1ac3dfabc75e47b66580a89018c8f741"
+   },
+   {
+    "file": "chunk_009_CAN YOU HELP BRING DAVID.md",
+    "chapter": "CAN YOU HELP BRING DAVID",
+    "page_range": [
+     20,
+     21
+    ],
+    "score": 6.848052556745452,
+    "content_sha256": "fbef28d2849ec7c444d5d73a0cbeb1be600ced8dfde995d6eb1811341904eaf7"
+   },
+   {
+    "file": "chunk_010_ENEMY OF FREEDOM.md",
+    "chapter": "ENEMY OF FREEDOM",
+    "page_range": [
+     22,
+     25
+    ],
+    "score": 6.6172412874448625,
+    "content_sha256": "91e6e6c0fe3a59c781525a4776928a11690ee775b663254119634e66cb8e09f3"
+   }
+  ]
+ },
+ {
+  "question": "Summarise this book in one paragraph.",
+  "results": [
+   {
+    "file": "chunk_020_Reaching for Reality - Hidden Mysteries Books.md",
+    "chapter": "Reaching for Reality - Hidden Mysteries Books",
+    "page_range": [
+     97,
+     99
+    ],
+    "score": 6.159846313836145,
+    "content_sha256": "3e518fe0960837d8de6b14305b1b471b7ccc9656f7123fdb8c5b1820776c7cc9"
+   },
+   {
+    "file": "chunk_018_EVERYTHING IS UNDER CONTROL - Hidden Mysteries Books.md",
+    "chapter": "EVERYTHING IS UNDER CONTROL - Hidden Mysteries Books",
+    "page_range": [
+     91,
+     95
+    ],
+    "score": 5.702615728066162,
+    "content_sha256": "76ac07cb3392d68f2a3551180e3d4e92be311846d129a08c17c6d302a226685c"
+   },
+   {
+    "file": "chunk_001_Who Really Rules The World_pdf.md",
+    "chapter": "Who Really Rules The World.pdf",
+    "page_range": [
+     1,
+     5
+    ],
+    "score": 5.146443439451676,
+    "content_sha256": "5f06c3734a10bd06daf225fff3e24f9bc0aa8e3f9406798a298d455e60573ddf"
+   },
+   {
+    "file": "chunk_004_David Icke - Children of the Matrix - The Biggest Secret - Reptilian Agenda - Freedom Road.md",
+    "chapter": "David Icke - Children of the Matrix - The Biggest Secret - Reptilian Agenda - Freedom Road",
+    "page_range": [
+     8,
+     9
+    ],
+    "score": 5.1150206161694145,
+    "content_sha256": "86b042544e4ddacb8f53f1e869702d4d9b33ec2e003747ce638177bfe29afc81"
+   },
+   {
+    "file": "chunk_015_Bibliography of.md",
+    "chapter": "Bibliography of",
+    "page_range": [
+     66,
+     73
+    ],
+    "score": 4.790632561564523,
+    "content_sha256": "3852ae40b68f9c4cd83465b8aa72c81e8d4bb51a69fe162c4e79472c3ec3db95"
+   }
+  ]
+ }
+]

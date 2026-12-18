@@ -1,0 +1,178 @@
+name: CI
+on: [push, pull_request]
+
+jobs:
+  unit:
+    name: Unit tests (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 3.12 is the floor CI has always used; 3.14 is what
+        # portable_tools/venv_data_cruncher ships, so both have to pass.
+        python-version: ["3.12", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ matrix.python-version }}" }
+      - run: python -m venv .venv
+      - run: .venv/bin/pip install -r requirements.txt
+      # Task 00222: editorial protected-term detection reads a system
+      # dictionary; ubuntu runners ship none. wamerican provides
+      # /usr/share/dict/american-english so those tests run, not skip.
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq wamerican
+      - name: Unit tests
+        # `tests/e2e` is discovered by this command too — it is a package under
+        # `tests/` — and every e2e test drives the pipeline binary through
+        # `resolve_crunch()`, which asserts on a missing build. This job installs
+        # no Rust toolchain, so on a clean checkout those tests would error rather
+        # than skip. The e2e suites belong to the `pipeline` job, which builds the
+        # binary first; the `-k` filter keeps this job to the suites over
+        # `legacy/scripts/` and the operational scripts. Measured 2026-12-14:
+        # `-k "tests.test_*"` runs `tests.test_docs_consistency` (14 tests, OK) and
+        # collects nothing from `tests/e2e`.
+        run: .venv/bin/python -m unittest discover -s tests -t . -v -k "tests.test_*"
+      - name: Chunk-format sample check
+        # Task 0109: this step was `|| true`, i.e. a permanent no-op. The
+        # archive/*/chunks markdown is tracked, so the check runs against real
+        # data on a fresh checkout and now fails the job on a formatting slip.
+        #
+        # Gated on the chunk trees, the way the parity jobs below are gated on the
+        # originals: `scripts/publish_github.py` excludes `archive/*/chunks` from the
+        # mirror (4 166 tracked files, ~50 MB — the reason the snapshot is 14.5 MB), so
+        # a checkout of the mirror has entries with no chunks and the check would have
+        # nothing to read. Measured 2026-12-14, run 49305478183: `checked=4 issues=4`,
+        # four ISSUE lines reading `summaries/summary.md` for a missing `*Source: ...*`
+        # line — the walk had fallen into `summaries/` and applied the chunk rules there,
+        # which `chunk_format.py`'s `iter_chunks` now stops doing. Where the chunks are
+        # present the step runs; where they are not, it is skipped rather than vacuous.
+        if: hashFiles('archive/*/chunks/*.md') != ''
+        run: .venv/bin/python legacy/scripts/chunking/chunk_format.py archive --sample 50
+
+  # Task 00244: the pipeline is Rust, so before this nothing in CI exercised the
+  # workspace at the repository root — the two jobs below covered `ui/`, which is
+  # a separate workspace, and the Python suites, which drive the binary as a
+  # subprocess. This job builds it, tests it, lints it and runs the e2e suites
+  # against the built binary.
+  pipeline:
+    name: Pipeline (Rust workspace + e2e)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.14" }
+      # The extraction service is still Python (PyMuPDF), and the e2e helpers run
+      # with whichever interpreter is current when there is no portable venv.
+      - run: python -m venv .venv
+      - run: .venv/bin/pip install -r requirements.txt
+      - name: Workspace tests
+        # --locked, as the ui job does: the root Cargo.lock is tracked, so this
+        # also proves the lock and the manifests agree.
+        run: cargo test --locked --workspace
+      - name: Parity jobs (only where the archive is present)
+        # The 17 parity jobs are #[ignore]d and compare against artefacts that are
+        # gitignored — the loose originals under archive/*/, output/oracle/*/chunks
+        # and output/oracle/*/extraction.json — so a clean checkout has nothing to
+        # diff against and the job above skips them. On a machine that carries the
+        # library the step runs them; hashFiles finds the originals or finds none.
+        if: hashFiles('archive/*/original.*') != ''
+        run: cargo test --locked --workspace -- --ignored
+      - name: Workspace lints
+        # Clippy is part of the build (`rust-best-practices` ch. 2), and the set
+        # is the workspace's. Measured locally 2026-12-14: zero warnings across
+        # --all-targets, so -D warnings does not ship a red job on day one.
+        run: cargo clippy --locked --workspace --all-targets -- -D warnings
+      - name: Build the binary the e2e suites drive
+        # `cargo test --bin` does not produce it, and the e2e helpers assert on
+        # its absence rather than falling back to the retired crunch.py.
+        run: cargo build
+      - name: End-to-end suites
+        # Offline by default (DC_LIVE_LLM is opt-in), so no endpoint is needed;
+        # the two LLM-gated tests skip when nothing answers on :8080.
+        run: .venv/bin/python -m unittest discover -s tests/e2e -t . -v
+
+  frontend:
+    name: Frontend stylesheet check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      # Task 00213: brace-check every stylesheet under ui/frontend/src
+      # (comment/string-aware), so an unbalanced brace fails this job instead
+      # of silently killing the rules after it. Task 00234: the inline-script
+      # wiring check of the Python page retired with the app to legacy/web_app/,
+      # so this no longer needs Node.
+      - name: Brace-check the frontend stylesheets
+        run: python scripts/check_frontend.py
+
+  # Task 00235: both jobs above run Python. The product UI is Rust + Svelte
+  # (task 00234), so before this a broken ui/src/main.rs or a Svelte syntax
+  # error passed CI. The two jobs below cover it.
+  rust:
+    name: Rust relay tests (cargo test)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # ubuntu-latest ships no cargo, so without this the job fails at step one
+      # instead of running anything.
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Relay tests
+        # Task 00235: --locked is the honest flag — ui/Cargo.lock is tracked, so
+        # the job also proves the lock and Cargo.toml agree (task 00230's crate
+        # rename is exactly the kind of edit that desynchronises them).
+        # ui/target/ is gitignored, so the runner fetches the locked crates from
+        # crates.io: this job needs egress on first run, and it cannot pass
+        # vacuously the way task 00109's `|| true` step did. Measured locally,
+        # a deliberate `-> u32 { "not a number" }` in src/main.rs fails here with
+        # `error[E0308] --> src/main.rs`.
+        #
+        # `cargo fmt --check` deliberately does NOT join this job. Measured
+        # 2026-12-13: `cd ui && cargo fmt --check` exits 1 with 41 diffs, every
+        # one in ui/src/main.rs, so joining it would ship a red job on day one —
+        # and reformatting means rewriting main.rs, which is its own task.
+        working-directory: ui
+        run: cargo test --locked
+
+  web:
+    name: Svelte frontend build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Pinned to 22, the floor ui/frontend's vite 8 asks for (^20.19 || >=22.12),
+      # not the 25 on a dev machine; the drift check below is what catches a
+      # divergence if there ever is one.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: ui/frontend/package-lock.json
+      - name: Install dependencies
+        working-directory: ui/frontend
+        run: npm ci
+      - name: Build
+        # Task 00235: npm run build writes into ui/static (vite.config.js outDir,
+        # emptyOutDir), which scripts/check_frontend.py never touches. Measured
+        # 2026-12-13, the rebuild is byte-identical to the tracked bundle, so the
+        # check below is a real assertion, not a wish.
+        working-directory: ui/frontend
+        run: npm run build
+      - name: Fail when the shipped bundle drifts
+        # Task 00235: ui/static/ is tracked by decision — it is the artefact the
+        # Rust server serves. Since the rebuild reproduces it byte for byte, a
+        # non-empty diff means someone changed ui/frontend/src and committed
+        # without rebuilding.
+        #
+        # No browser test joins this job: playwright is a devDependency and no
+        # *.spec.* exists anywhere in the tree, so `npx playwright install
+        # chromium` (~150 MB) would buy a step with nothing to run — the same
+        # vacuity as task 00109. The :8090 probe stays local; a committed spec
+        # would join here.
+        run: |
+          dirty="$(git status --porcelain -- ui/static)"
+          if [ -n "$dirty" ]; then
+            printf '%s\n' "$dirty"
+            echo "::error file=ui/static::ui/static is stale — run npm run build in ui/frontend and commit the bundle"
+            exit 1
+          fi

@@ -1,0 +1,95 @@
+{
+  "archive_entry": "David_Icke_-_Exposing_the_Dream_World_We_Believe_to_be_Real_96353100957426e4",
+  "artifacts": {
+    "cksum": "dec0c81f8a7ec80fe7150c745503895d95e3ad90a09a57241a119d2871f9551c",
+    "extraction.json": "ae010fee91921a09f383787892154b76e9a678acef0d335bd5084ceaf49c2b4f",
+    "hits.json": "952a2213650c40a1e23dd18df7ba07ddf6008026dccf7bc8fa7adeaec301f93d",
+    "integrity.json": "45b2db18ff39ff90c59edf70d8b9cd2982c404e203dd96ebad81f737e9478980",
+    "map.yaml": "43145afe9c20e64e37dffcda693aeb8086b0816bb7232598cffeba0f640efea8",
+    "search_index.json": "c6792ac451c6b6dd571068f6dbac052efc5604db9f48733ebba38acf4a927e68"
+  },
+  "captured_by": "scripts/processing/capture_oracle.py",
+  "chunk_count": 13,
+  "chunks": [
+    {
+      "file": "00000_Front matter.md",
+      "sha256": "21982a32ab8e5a63879910ce9c8cf8e242413708fe0a5c0e5f77402b492e491d"
+    },
+    {
+      "file": "00001_CHAPTER ONE.md",
+      "sha256": "a37007b75e5c5792cc7440b7448c31bcfd8dd8e2fe8ead91518345666b849276"
+    },
+    {
+      "file": "00002_CHAPTER TWO.md",
+      "sha256": "4a95a9e9250757cc858768f1abe6bb5b225becac9c72a2b094d3aba479079c68"
+    },
+    {
+      "file": "00003_CHAPTER THREE.md",
+      "sha256": "00447fe6734161adcce34ae648799133c713595eb0d2988c6e6977b0f9eb93d2"
+    },
+    {
+      "file": "00004_CHAPTER FOUR.md",
+      "sha256": "935640f2759c27611deb7acde111136c81cf6cff72c93078c29b88e86e2e9cf3"
+    },
+    {
+      "file": "00005_CHAPTER FIVE.md",
+      "sha256": "2029ebb8b7771de5d8c8767087a6ff6feab9fe861e20c07994058f92878829e4"
+    },
+    {
+      "file": "00006_CHAPTER SIX.md",
+      "sha256": "a2258504804dcf85dc1d24ed986fe5b59448a32885b9952ef1921054b86ca808"
+    },
+    {
+      "file": "00007_CHAPTER SEVEN.md",
+      "sha256": "4c33c8708e8c11fd8310650961e31fecefc9a425f622325630b381b7613eef2b"
+    },
+    {
+      "file": "00008_CHAPTER EIGHT.md",
+      "sha256": "6bdb29c9c0170b9e2770bc805c8eb202f18499192e21240dc676d8d4b917b2f6"
+    },
+    {
+      "file": "00009_CHAPTER NINE.md",
+      "sha256": "572c97f094552869f2f341e9a9784ba5a1f3bf1ecf33fafbc5077ae0ded1419c"
+    },
+    {
+      "file": "00010_CHAPTER TEN.md",
+      "sha256": "85e06cb1712b3cddbe9f2850125d33bd8563e2bf3c2c78f58d963337b7f78136"
+    },
+    {
+      "file": "00011_Appendix I Human DNA is a Biological Internet.md",
+      "sha256": "cb8f413cc75ba0f7cf1cffdc293eaab1b20a3bf5ad7d1f6cbdc29d1485eae852"
+    },
+    {
+      "file": "00012_APPENDIX II So the Reptilian Connection.md",
+      "sha256": "7c95be18b44770673d664bab4d2ccf225ced756007ef2245d5be3fa846c5185f"
+    }
+  ],
+  "page_count": 229,
+  "questions": [
+    "What is the table of contents of this book?",
+    "How many chapters does this book have and what are their page ranges?",
+    "Who or what rules the world?",
+    "What are the bloodlines and how do they pass on?",
+    "What is the dream world we believe to be real?",
+    "What happens in the time loop?",
+    "What is the biggest secret?",
+    "Who are the reptilians?",
+    "What is the planetary dark box?",
+    "What did Alice in Wonderland have to do with the World Trade Center?",
+    "What is the secret ritual of the O.T.O.?",
+    "How does mind control work?",
+    "What is infinite love?",
+    "What is the protocol of the learned elders of Zion?",
+    "What is the robots' rebellion about?",
+    "What does this book say about the Moon?",
+    "What is the Second Coming?",
+    "What does the author conclude?",
+    "What does the first chapter or first article of this book cover?",
+    "Summarise this book in one paragraph."
+  ],
+  "section_count": 0,
+  "source": "/Users/r2/Desktop/Cruncher/input/David Icke - Exposing the Dream World We Believe to be Real.pdf",
+  "source_sha256": "96353100957426e4185e8238866f931434187bc5e6faa31b0f81313677e1eeb5",
+  "summarize": false,
+  "top_n": 5
+}

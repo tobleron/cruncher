@@ -1,0 +1,23 @@
+{
+  "algorithm": "sha256",
+  "scope": "cksum, original source, map.yaml, chunks/*.md, and figures/*.png",
+  "files": {
+    "chunks/chunk_001_Front matter.md": "21982a32ab8e5a63879910ce9c8cf8e242413708fe0a5c0e5f77402b492e491d",
+    "chunks/chunk_002_CHAPTER ONE.md": "a37007b75e5c5792cc7440b7448c31bcfd8dd8e2fe8ead91518345666b849276",
+    "chunks/chunk_003_CHAPTER TWO.md": "4a95a9e9250757cc858768f1abe6bb5b225becac9c72a2b094d3aba479079c68",
+    "chunks/chunk_004_CHAPTER THREE.md": "00447fe6734161adcce34ae648799133c713595eb0d2988c6e6977b0f9eb93d2",
+    "chunks/chunk_005_CHAPTER FOUR.md": "935640f2759c27611deb7acde111136c81cf6cff72c93078c29b88e86e2e9cf3",
+    "chunks/chunk_006_CHAPTER FIVE.md": "2029ebb8b7771de5d8c8767087a6ff6feab9fe861e20c07994058f92878829e4",
+    "chunks/chunk_007_CHAPTER SIX.md": "a2258504804dcf85dc1d24ed986fe5b59448a32885b9952ef1921054b86ca808",
+    "chunks/chunk_008_CHAPTER SEVEN.md": "4c33c8708e8c11fd8310650961e31fecefc9a425f622325630b381b7613eef2b",
+    "chunks/chunk_009_CHAPTER EIGHT.md": "6bdb29c9c0170b9e2770bc805c8eb202f18499192e21240dc676d8d4b917b2f6",
+    "chunks/chunk_010_CHAPTER NINE.md": "572c97f094552869f2f341e9a9784ba5a1f3bf1ecf33fafbc5077ae0ded1419c",
+    "chunks/chunk_011_CHAPTER TEN.md": "85e06cb1712b3cddbe9f2850125d33bd8563e2bf3c2c78f58d963337b7f78136",
+    "chunks/chunk_012_Appendix I Human DNA is a Biological Internet.md": "cb8f413cc75ba0f7cf1cffdc293eaab1b20a3bf5ad7d1f6cbdc29d1485eae852",
+    "chunks/chunk_013_APPENDIX II So the Reptilian Connection.md": "7c95be18b44770673d664bab4d2ccf225ced756007ef2245d5be3fa846c5185f",
+    "cksum": "dec0c81f8a7ec80fe7150c745503895d95e3ad90a09a57241a119d2871f9551c",
+    "map.yaml": "43145afe9c20e64e37dffcda693aeb8086b0816bb7232598cffeba0f640efea8",
+    "original.pdf": "96353100957426e4185e8238866f931434187bc5e6faa31b0f81313677e1eeb5",
+    "search_index.json": "07575b76800275efa7075001c33d40e68e312eee86084e5ac4cd66b0dd0c0b6f"
+  }
+}

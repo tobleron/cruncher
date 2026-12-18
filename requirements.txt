@@ -1,0 +1,29 @@
+# CRUNCHER dependencies — direct imports only (task 00112).
+#
+# Every pin below is imported by scripts/ (fitz/pymupdf, pymupdf4llm,
+# docx, yaml, numpy, rich). Transitive packages are resolved by pip from
+# these: lxml (python-docx), tabulate + pymupdf-layout (pymupdf; its
+# import name is pymupdf.layout — there is no importable `pymupdf_layout`
+# module), packaging (onnxruntime, pytest). Historical pins with no
+# import anywhere — beautifulsoup4, soupsieve, markdownify, chardet,
+# pypdf, PyPDF2 — were removed in 00112 (HTML is parsed with the stdlib
+# html.parser; see scripts/processing/crunch.py).
+#
+# rich is guarded: utils.py falls back to a no-op progress bar when it is
+# absent, so a venv without it still runs everything except the bars.
+#
+# Optional and deliberately unpinned: sentence_transformers powers
+# semantic search when present (HAS_SEMANTIC in utils.py / chat.py);
+# without it chat falls back to lexical search and the tests patch
+# HAS_SEMANTIC instead of needing the package.
+#
+# Install with:
+#   source portable_tools/venv_data_cruncher/bin/activate
+#   pip install -r requirements.txt
+
+numpy==2.5.4
+pymupdf==2.0
+pymupdf4llm==2.0
+python-docx==1.2.0
+PyYAML==6.0.3
+rich==14.3.3

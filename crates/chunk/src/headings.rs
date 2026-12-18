@@ -1,0 +1,1215 @@
+//! The book's own headings, found in the page's lines (task `00288`).
+//!
+//! One concern: which lines are the author's section titles, and where they sit.
+//!
+//! **Split first, join second** — the order `assemble.py` had backwards. It joined the page into prose
+//! and *then* looked for headings, which is why `Conservation of Linear / Momentum: Rifles and / Rockets`
+//! — a title that **wraps across three lines** in `pages/0037.txt:14-16` — was reflowed into body text.
+//! Joining first reflows a wrapped title into the middle of a sentence, and no later pass can tell it
+//! apart from prose. So [`classify`] runs on the **lines**, before [`super::prose::page_prose`] joins
+//! them.
+//!
+//! Two sources of a heading, and they are not the same kind of fact:
+//!
+//! - **spaced capitals**, from [`extract::engine::structure::runin`], deterministically. Measured over
+//!   365 pages: **1 368 runs, 1 001 distinct**, and **4 of the 4 headings** in the sample chunk. The runs
+//!   are returned **verbatim, not de-spaced**, because `E L E C T R I C C H A R G E .` carries no wide gap
+//!   and de-spacing two adjacent runs by hand would yield `ELECTRICCHARGE` with no way back to the word
+//!   boundary.
+//! - **mixed case**, from the model. The reader's decision, 2026-12-15: **the scan finds the titles first
+//!   and the model names the rest.** Two readings of a purely deterministic rule were measured and both
+//!   fail over all 365 pages — *short + no terminal punctuation* gives **15 924** candidates, and *30–45
+//!   characters* gives **5 438** whose samples are body text (`is to explain how scientific phenomena can
+//!   be`, 45 characters, p5). Length does not separate them: the page mixes a **40–59** column with
+//!   **87–145** full-width lines.
+//!
+//! **Why [`promote`] compares with the whitespace taken out.** A title the model returns as
+//! `ELECTRIC CHARGE` has to match the page's `E L E C T R I C C H A R G E`, and both reduce to the same
+//! character sequence once the spaces are removed — which is the only comparison that survives the
+//! spaced form without having to recover a word boundary the page never printed. The match is then
+//! mapped back to the page's own byte offsets, so a title that does not locate is dropped rather than
+//! inserted at a guessed position.
+
+use regex::Regex;
+
+use super::regions::collapse;
+use crate::syntax;
+use crate::syntax::Form;
+
+/// A run-in title: capitals, closed by a period **or a colon**, and **one word or several**. `A` is one
+/// letter, so single-letter words count.
+///
+/// **The colon is the second shape, and the measurement is why** (task `00312`). The glossary pages mark every
+/// entry with `CONSERVATION OF MASS: A physical principle stating that total mass is constant…` and the
+/// pattern only accepted a period, so page 38's eight entries stayed in the prose as **one paragraph of 1 900
+/// characters**. Counted over all 365 pages of the reference book: **234** lines open with two or more
+/// capitals and a colon against **232** with a period — the same shape, roughly half a page apart, and the
+/// period-only rule took one of them.
+///
+/// **And a single word is a term too**, measured the same way: **402** lines open with one capital word and a
+/// colon, and every one of them is a glossary entry — `ABSOLUTE: Fixed; not dependent on`, `MASS: A measure of
+/// inertia`, `VACUUM: Space entirely devoid of`. A two-word minimum left `CONSERVE:`, `FRICTION:`,
+/// `MOMENTUM:` and `SYSTEM:` inside the paragraph under `CONSERVATION OF MASS`, which is the same defect one
+/// word shorter.
+static RUN_IN: std::sync::OnceLock<Regex> = std::sync::OnceLock::new();
+
+/// The run-in pattern, compiled once.
+///
+/// **The terminator must be a boundary** (task `00312`): a period or colon followed by whitespace or the
+/// end of the line — the second capture group, because the `regex` crate has no look-around. Measured over
+/// the 357 chunks: **14** of them carried a `## D` heading, every one from the reference pages breaking
+/// `Washington, / D.C.: National Geographic Society, 1996.` across lines — `D` alone matched the pattern
+/// and was promoted, and `D` is an initial, not a title. Without the boundary the `.` after the initial
+/// closes a "title" and the rest of the citation (`C.: National Geographic Society, 1996.`) becomes the
+/// prose under it. With it, `D.C.:` matches nothing at the head and the line stays prose, while every
+/// measured shape still matches: `ELECTRIC CHARGE.` at the end of a line, `FIRING A RIFLE. The
+/// conservation` with prose after it, and the glossary's `MASS: A measure of inertia` — the terminator is
+/// followed by a space in all of them.
+///
+/// The boundary is **captured, not looked at**: `head_run_in` takes the title from group 1 and the prose
+/// from the text after the whole match, so a consumed space is trimmed off exactly as a looked-at one was.
+pub fn run_in() -> &'static Regex {
+    RUN_IN.get_or_init(|| Regex::new(r"\b([A-Z]{1,}(?: [A-Z]{1,}){0,6})[.:](\s|$)").expect("a valid pattern"))
+}
+
+/// The run-in pattern **without the token cap**, for the fold's continuations only (task `00312`).
+///
+/// The first match keeps the cap — an author's printed title runs to seven tokens at most on this book —
+/// but a continuation can run past it: the p276 caption prints `A COMMON EXAMPLE OF RESONANCE: A PARENT
+/// PUSHES HER CHILD ON A SWING.` on **one line**, and its continuation is **8** tokens, so the capped
+/// pattern finds no match at offset 0 and the fold stops with the title cut in half. Measured on the
+/// 00312d set: the cap left **1** of the 7 shapes, and this one takes it to **0**.
+static RUN_IN_CONTINUATION: std::sync::OnceLock<Regex> = std::sync::OnceLock::new();
+
+fn run_in_continuation() -> &'static Regex {
+    RUN_IN_CONTINUATION.get_or_init(|| {
+        Regex::new(r"\b([A-Z]{1,}(?: [A-Z]{1,})*)[.:](\s|$)").expect("a valid pattern")
+    })
+}
+
+/// One passage of a page: a heading the book printed, or the prose around it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Block {
+    /// A section title the book set apart, verbatim as the page prints it, without its closing period.
+    Heading(String),
+    /// Lines of body text, still unjoined — the caller joins them, in order.
+    Prose(Vec<String>),
+}
+
+/// Classify a page's lines into headings and prose runs, **before** anything is joined.
+///
+/// `head` is **true when the page's first kept line already carries the title** — a fact of the page's own
+/// left edges, which [`classify`] cannot see: `Conservation` and `Laws` print on two lines at one edge on
+/// page 39 and both are half of `Conservation Laws`. The column route passes it; every other caller passes
+/// `false`.
+///
+/// A line is a heading when a run-in sits at its **head** — whether it fills the line or prose follows it
+/// on the same line. `ELECTRIC CHARGE.` becomes the heading alone; `FIRING A RIFLE. The conservation`
+/// becomes the heading and the rest is the prose under it.
+///
+/// **The head is the rule, and the measurement is why.** The whole-line rule alone promoted **2** of the
+/// sample's **4** headings over pages 36–37, because `ELECTRIC CHARGE. The conservation of both linear…`
+/// and `FIRING A RIFLE. The conservation` are run-ins that *open* a line. A run-in **inside** a line is
+/// still body text — `Momentum is a property REAL-LIFE APPLICATIONS of a moving body` — because splitting
+/// mid-sentence is what [`super::sentences`] is for, and a wrapped mixed-case title is what [`promote`] is for.
+pub fn classify(lines: &[&str], head: bool, titles: &[String]) -> Vec<Block> {
+    let kept: Vec<&str> = lines
+        .iter()
+        .map(|line| line.trim())
+        .filter(|line| !line.is_empty())
+        .collect();
+
+    // **A page whose every line is display type is a list of headings** (task `00321`). A part opener prints
+    // one section name per line and nothing else — page 155 keeps `WORK AND ENERGY WORK AND ENERGY`,
+    // `MECHANICAL ADVANTAGE AND`, `SIMPLE MACHINES`, `ENERGY` — and `head_run_in` needs a `.`/`:` terminator
+    // which a part opener carries none of, so every one of them fell to prose and `join_lines` fused the
+    // page into a single line. Measured over the archive's 357 chunks, **7** carry no prose at all and every
+    // one of the seven is such a page (`00001`, `00033`, `00124`, `00147`, `00172`, `00296`, `00314`).
+    //
+    // **No terminal mark anywhere is the guard that keeps a caption out.** A caption set in small capitals
+    // carries a full stop (`…FROM CAR JACKS TO TOILETS.`), so a caption page is not display-only and its
+    // lines stay captions.
+    // **A display page is a list of headings, and the column's own head is one title** (task `00321`).
+    // A part opener prints one section name per line and nothing else, so every line is display type;
+    // but a column whose first two lines are `Conservation` / `Laws` is one title split across the page's
+    // lines, and promoting each on its own yields `## Conservation` and `## Laws` over the same heading.
+    // The first line is the title's first half and the second carries the run-in that completes it.
+    // **A column whose whole body is display type is one title per pair of lines** (task `00321`). A part
+    // opener prints one section name per line, so every line is display type and each is its own heading;
+    // but a column whose first two lines are `Conservation` / `Laws` is one title split across them, and
+    // promoting each on its own yields `## Conservation` and `## Laws` over the same heading.
+    if !kept.is_empty() && kept.iter().all(|line| is_display(line)) {
+        // **A display page is a list of headings, one per line** (task `00321`). A part opener prints one
+        // section name per line — page 155's `WORK AND ENERGY`, `MECHANICAL ADVANTAGE AND`, `SIMPLE
+        // MACHINES`, `ENERGY` — and every one of them is its own heading. The `head` flag pairs two lines
+        // into one title only where the page is **not** display-only, which is a column whose first two
+        // lines are `Conservation` / `Laws`: there the run-in pattern needs a `.`/`:` the second line
+        // carries, and the pair is one title rather than two.
+        return display_headings(&kept);
+    }
+
+    // **A caption's own lines are not headings** (task `00339`, the reader, 2026-12-18: *"Chapter 23 'THEM' as a
+    // title???"*). Page 244 prints the caption over three capitals lines and the third — `THEM. (Milepost 92
+    // 1/2/Corbis. Reproduced by permission.)` — carries a full stop, so `head_run_in` promoted it to `== THEM`
+    // above the credit and the caption's own tail became the heading the reader asked about.
+    //
+    // **[`crate::captions::wrapped`] is the caption leg's own run walk, one line wider**, so the two read the
+    // page's typography the same way and cannot disagree about which line is a caption — and the bar that
+    // tells the two apart is the wrap itself: **a caption wraps across the column and a run-in heading is one
+    // line**. [`crate::captions::marks`] stays one line wide for [`join_lines`], where the caption is fused
+    // into the sentence above it and has nothing to wrap with.
+    //
+    // **Position for position over the page's own lines**, because [`kept`] drops the blank ones and the loop
+    // below walks every line.
+    let marked = crate::captions::wrapped(&kept);
+    let mut captioned = vec![false; lines.len()];
+
+    for (position, index) in (0..lines.len()).filter(|index| !lines[*index].trim().is_empty()).enumerate() {
+        captioned[index] = marked[position];
+    }
+
+    let mut blocks: Vec<Block> = Vec::new();
+
+    for (index, line) in lines.iter().enumerate() {
+        let trimmed = line.trim();
+        if trimmed.is_empty() {
+            continue;
+        }
+
+        if captioned[index] {
+            push_prose(&mut blocks, trimmed);
+            continue;
+        }
+
+        // **A line the layout model labels a sub-title is a heading, and the position is the fact** (task
+        // `00322`). `head_run_in` needs a `.`/`:` terminator, which a sub-title carries none of, so
+        // `Other Conservation Laws` and `REAL-LIFE APPLICATIONS` on pages 36–37 fell to prose while the
+        // run-ins around them were promoted — the route's two headings there are `## CONSERVATION OF MASS.
+        // Mass itself is relative…` and `## ELECTRIC CHARGE`, and the committed sample names **4** over the
+        // same pages. The model reads the same fact from where the line sits: both are `paragraph_title`
+        // regions at **0.967** and **0.904**.
+        //
+        // **The whitespace is collapsed on both sides**, because a sub-title set over two lines arrives in the
+        // box as `REAL-LIFE\nAPPLICATIONS` and the page's own text prints it on one line.
+        //
+        // **A heading is a name, and the run is measured against that** (task `00322`). Page 78 keeps one
+        // line — `acceleration must have an inverse relationship. This can be illustrated by performing a
+        // simple` — and it came back as the chunk's only heading. It is a body sentence whose own line
+        // fusion cut it in half: the text layer prints the column beside it *before* the column the body
+        // continues in, so a sentence's tail lands on the next page's head and the head is mid-sentence from
+        // the book's own reading. A display line never opens lowercase and never carries a terminal mark, so
+        // the two facts are the shape and the position together.
+        // **A line the page printed as a contents entry is not a title** (task `00339`, the reader, 2026-12-18:
+        // *"Still some dots in some of the first indexes… which was supposed to be converted to asciidoc
+        // format."*). The page prints `Introduction.............................................v Advisory Board
+        // ......................................vii` and this loop promoted it to `== Introduction…v Advisory
+        // Board …vii` — a heading carrying every dot — so [`super::contents::expand`] never saw the line and the
+        // leader survived into the edition the reader reads. **The promotion runs before the contents leg**, so
+        // the fix is here and above it: a leader is the page's typography for a column of entries and a
+        // heading is a name, and the two cannot be the same line. [`contents::is_an_entry`] is the same bar
+        // [`expand`] reads, so the two legs cannot disagree about which line is which.
+        if super::contents::is_an_entry(trimmed) {
+            push_prose(&mut blocks, trimmed);
+            continue;
+        }
+
+        if titles.iter().any(|title| title.as_str() == collapse(trimmed)) && is_title_shape(trimmed) {
+            blocks.push(Block::Heading(trimmed.to_string()));
+            continue;
+        }
+
+        // **The first line of a column carries the title's first half** (task `00321`). `Conservation` prints
+        // at x **491.8** and `Laws` at **535.4** — the running head's edge, not the body's — and the second
+        // line carries the `:` the run-in pattern needs, so `Laws` alone matched and `## Laws` was promoted
+        // with `Conservation` left dangling above it. `head` is the fact `classify` cannot see: the page's
+        // own left edges. The first line is taken as printed, and index 1 joins it to the run-in below.
+        // **Index 0 on a column is the title's first half, and it is taken as printed** (task `00321`).
+        // The run-in pattern needs a `.`/`:` terminator, which a mixed-case title — `Conservation` — carries
+        // none of, so `head_run_in` returns `None` and the line falls to prose with `Laws` promoted above it
+        // as its own heading. The position is the fact: the first line of a column is the title.
+        // **A run-in at index 0 is still the author's title** (task `00322`, round 14). The guard above took
+        // every first line of a two-column page as prose, and the book is two-column on **333 of 365** pages,
+        // so a glossary entry at the head of the page never reached the run-in arms below: page 22 keeps
+        // `ENERGY. Thermal and electromagnetic energy…` as the chunk's first line and it came back as a
+        // paragraph opening on the run-in. Measured over the 357: **24** of them. The position is a fact about
+        // a **title's first half**, and a line that carries a run-in is not one — `head_run_in` returning
+        // `None` is the test, and `Conservation` still falls to prose on it.
+        if head && index == 0 && head_run_in(trimmed).is_none() {
+            push_prose(&mut blocks, trimmed);
+            continue;
+        }
+
+        // **Index 1 on a column is the run-in that completes the line above it** (task `00321`), and the
+        // pair is one heading. The run-in pattern needs a `.`/`:` terminator, which a title carrying none —
+        // `Laws` — does not match at all, so the guard is the position and the first line's shape.
+        if head && index == 1 {
+            if let Some((title, rest)) = head_run_in(trimmed) {
+                blocks.push(Block::Heading(title_of(&first_line(&blocks), &title)));
+                if !rest.is_empty() {
+                    push_prose(&mut blocks, rest);
+                }
+                continue;
+            }
+
+            // **MEASUREMENT — the fallback is switched off** (task `00322`, round 13). The position is not
+            // the fact: `head` is `page.columns.len() >= 2` and the book is two-column on **333 of 365**
+            // pages, so this fires on nearly every page and fuses the page's **first two kept lines**, which
+            // on ordinary body pages are two consecutive lines of one wrapped sentence. Page 23 keeps
+            // `The character of Salviati argued for Galileo's` and `ideas and Simplicio for those of
+            // Aristotle, while` — one sentence, one column, consecutive lines — and the fallback popped the
+            // first and printed `## <line 0> <line 1>`. Measured over the 357 chunks: **197** headings run
+            // past 70 characters with no internal mark and **69** of them sit on a chunk that opens
+            // mid-sentence. The run below measures what the fallback earns before the edge gate replaces it.
+            let first = match blocks.last() {
+                Some(Block::Prose(lines)) if lines.len() == 1 => lines.first().map(String::as_str).unwrap_or("").to_string(),
+                _ => String::new(),
+            };
+
+            if !first.is_empty() && joins_a_title(&first) {
+                blocks.pop();
+                blocks.push(Block::Heading(title_of(&first, trimmed)));
+                continue;
+            }
+
+            push_prose(&mut blocks, trimmed);
+            continue;
+        }
+
+        // A run-in at the head is the author's title. Whether prose follows it on the same line decides
+        // only whether a second block is opened, and the rest joins into the prose under the heading.
+        match head_run_in(trimmed) {
+            // **The line above is the first half of a wrapped title**, so this run-in completes it rather
+            // than opening a heading — see [`wraps`].
+            // **The run-in completes a title the column's own edge already began** (task `00321`). The
+            // page's first kept line and the second are the two halves of one title — `Conservation` /
+            // `Laws` on page 39 — and the second carries the `.`/`:` the run-in pattern needs. `classify`
+            // reads lines and cannot see the edges, so it promoted `Laws` to `## Laws` on its own; the
+            // column route passes `head` and the pair stays one title instead of two.
+            Some((_, _)) if wraps(&blocks) && !head => push_prose(&mut blocks, trimmed),
+            // **This line's run-in carries the title's continuation on the next line**, so taking it
+            // truncates the title — see [`wraps_ahead`].
+            Some((_, rest)) if wraps_ahead(rest, lines.get(index + 1)) => push_prose(&mut blocks, trimmed),
+            // **The run-in completes a title already printed above it, and the two are one heading**
+            // (task `00321`). `Conservation` / `Laws` on page 39 print at **491.8** and **535.4** — the
+            // running head's edge, not the body's — and the second line carries the `:` the run-in pattern
+            // needs, so `Laws` alone matched and `## Laws` was promoted with `Conservation` left dangling
+            // above it. `head` is the fact `classify` cannot see: the first line is the title's first half.
+            // **`head` is the line's own position**: index 0 is the title's first half and index 1 is the
+            // run-in that completes it, so the guard is the position and not the flag alone.
+            Some((title, rest)) if head && index == 1 => {
+                blocks.push(Block::Heading(title_of(&first_line(&blocks), &title)));
+                if !rest.is_empty() {
+                    push_prose(&mut blocks, rest);
+                }
+            }
+            Some((title, rest)) => {
+                blocks.push(Block::Heading(title));
+                if !rest.is_empty() {
+                    push_prose(&mut blocks, rest);
+                }
+            }
+            None => push_prose(&mut blocks, trimmed),
+        }
+    }
+
+    blocks
+}
+
+/// The words a section name does not **end** on (task `00318`). A display line closing on one of them is the
+/// first half of a name that wrapped: page 40 prints `KINEMATICS AND` over `PARTICLE DYNAMICS`, and the
+/// contents page (p4) prints the same name as `KINEMATICS AND PARTICLE` over `DYNAMICS` — two different wraps
+/// of one title, and neither line carries it whole.
+const WRAP_WORDS: &[&str] = &["AND", "OF", "THE", "IN", "FOR", "WITH", "ON", "TO"];
+
+/// A display-only page is a list of headings, **a wrapped name is one heading**, and a name the page prints
+/// twice is one heading (task `00318`).
+///
+/// **The measurement is page 40.** The part opener prints `KINEMATICS AND` / `PARTICLE DYNAMICS` /
+/// `KINEMATICS AND` / `PARTICLE DYNAMICS` — the part's own name, wrapped and doubled — and one heading per
+/// line came back as **four**, `## KINEMATICS AND` twice over `## PARTICLE DYNAMICS` twice. The per-line
+/// collapse in `prose::kept_lines` cannot reach it: `collapse_repeats` works on **one line**, and the page's
+/// p8 doubling (`GENERAL CONCEPTS GENERAL CONCEPTS`) is on one line while p40's is across four.
+///
+/// **The wrap is read off the line's own last word**, and the page is the guard: this branch runs only where
+/// **every** line is display type, so a caption wrapped before its full stop is not here — a caption carries
+/// the mark on its last line and the page is not display-only.
+fn display_headings(kept: &[&str]) -> Vec<Block> {
+    let mut out: Vec<Block> = Vec::with_capacity(kept.len());
+    let mut index = 0;
+
+    while index < kept.len() {
+        let mut name = kept[index].to_string();
+
+        // **A name that ends on a function word runs on under the next line**, and the join keeps the words
+        // the page printed: `KINEMATICS AND` + `PARTICLE DYNAMICS` is the title, not `KINEMATICS ANDPARTICLE`.
+        while ends_on_wrap_word(&name) && index + 1 < kept.len() {
+            index += 1;
+            name = format!("{name} {}", kept[index]);
+        }
+
+        // **A name the page prints twice is one heading** — the same doubling `collapse_repeats` takes on one
+        // line, read here across the lines the wrap put it on.
+        if !out.last().is_some_and(|last| matches!(last, Block::Heading(held) if held == &name)) {
+            out.push(Block::Heading(name));
+        }
+
+        index += 1;
+    }
+
+    out
+}
+
+/// Whether a display line closes on a word a section name does not end on.
+fn ends_on_wrap_word(line: &str) -> bool {
+    line.split_whitespace()
+        .last()
+        .is_some_and(|last| WRAP_WORDS.contains(&last))
+}
+
+/// One title made of the line above and this one's run-in, in the order the page prints them.
+fn title_of(first: &str, run_in: &str) -> String {
+    format!("{first} {run_in}").split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
+/// The first line of a page's kept lines, which is the title's first half on a column that carries one.
+///
+/// `None` on a page with no blocks yet, which is the honest reading: nothing above the run-in to join.
+fn first_line(blocks: &[Block]) -> String {
+    match blocks.first() {
+        Some(Block::Prose(lines)) => lines.first().map(String::as_str).unwrap_or("").to_string(),
+        Some(Block::Heading(title)) => title.clone(),
+        None => String::new(),
+    }
+}
+
+/// Whether the line before this one is the **first half of a wrapped title**, so the run-in on this line
+/// completes it and the pair is prose rather than a heading.
+///
+/// **The measurement, and why the heading is not taken** (task `00312`). A title wraps across the page's
+/// column, so `CONSERVATION OF ELECTRICAL` prints on one line and `CHARGE: A physical law which holds` on the
+/// next, and `CONSERVATION OF ANGULAR MO` / `MENTUM:` splits a word between them. Promoting the second line
+/// alone yields `## CHARGE` with `CONSERVATION OF ELECTRICAL` left dangling at the foot of the paragraph
+/// above it, and joining the two by hand is wrong one way or the other: `MO MENTUM` with a space and
+/// `ELECTRICALCHARGE` without. **413** capitals-only lines carry no terminator over the reference book, so
+/// this is a common shape and the honest reading of it is prose, not a heading cut in half.
+fn wraps(blocks: &[Block]) -> bool {
+    let previous = match blocks.last() {
+        Some(Block::Prose(lines)) => lines.last().map(String::as_str),
+        // **A heading above the line is not a wrapped title's first half** — the heading closed the block the
+        // run-in would otherwise continue.
+        Some(Block::Heading(_)) | None => None,
+    };
+
+    previous.is_some_and(capitals_only)
+}
+
+/// A line in capitals with no closing punctuation — a section label, or the first half of one that wrapped.
+pub fn capitals_only(line: &str) -> bool {
+    let cased: Vec<char> = line.chars().filter(|character| character.is_alphabetic()).collect();
+
+    !cased.is_empty() && cased.iter().all(|character| character.is_uppercase())
+}
+
+/// Whether a line is **display type** — every word in capitals, two words or more, and carrying no
+/// terminal mark.
+///
+/// **One word is a name too**, and the measurement says so: page 155's last line is `ENERGY`, alone, and
+/// requiring two left the page out of the display-only test so the whole page fell to prose and fused.
+/// The absent terminal mark is what keeps a caption out — a caption set in small capitals closes on a full
+/// stop and is content.
+fn is_display(line: &str) -> bool {
+    capitals_only(line) && !line.ends_with(['.', '?', '!'])
+}
+
+/// Whether the line above a run-in is a **title's first half** and not a column line of body text
+/// (task `00322`, round 13).
+///
+/// **The position is not the fact, and the measurement is the page.** `head` is `page.columns.len() >= 2`
+/// (`chunk.rs:322`) and `extract::engine::columns` returns two columns on **333 of 365** pages of this book,
+/// so the guard fired on nearly every page and fused the page's **first two kept lines** into one heading.
+/// On an ordinary body page those two lines are consecutive lines of one wrapped sentence: page 23 keeps
+/// `The character of Salviati argued for Galileo's` and `ideas and Simplicio for those of Aristotle, while`
+/// — one sentence, one column — and the fallback printed `## <line 0> <line 1>` over the prose below it.
+/// Counted over the 357 chunks: **197** headings run past 70 characters carrying no internal mark, and
+/// **69** of them sit on a chunk that opens mid-sentence.
+///
+/// **What separates the two is the length of the first half**, measured on the pairs themselves. A title
+/// wraps after a word or two — `Conservation` is **1** word and **12** characters, `Frame of` is **2** and
+/// **9** — while a body line fills the column it prints in: page 23's first line is **6** words and **45**
+/// characters, and the book's body lines run **40–59** and **87–145**. Two words is the calibration, and
+/// it is the same reading `is_display` takes of a name: a title is short, a sentence is not.
+///
+/// **Two wider readings were measured and both are worse**, over all 357:
+///
+/// - taking **every** run-in line (`head_run_in(first).is_some()`) restores the glossary's terms — the
+///   all-caps run-in class stays at **5** — but puts **10** more chunks back on a mid-sentence opening
+///   (**31 → 41**), because a definition's first half is then the heading over the rest of it.
+/// - capping that at **four** words lands between them (**35** and **20**), which buys neither.
+///
+/// So the run-in arm is **named, not taken**: the glossary's `ANGLE OF SHEAR: The angle of deformation…`
+/// stays a bare line under variant one and is round 14's, not this gate's.
+fn joins_a_title(first: &str) -> bool {
+    is_display(first) || (first.split_whitespace().count() <= 2 && is_title_shape(first))
+}
+
+/// Whether a line has the shape of a **title** rather than a sentence (task `00322`).
+///
+/// Two facts, both the book's own: it **does not open lowercase**, and it **carries no terminal mark**.
+/// Page 78 keeps one line — `acceleration must have an inverse relationship. This can be illustrated by
+/// performing a simple` — and it came back as the chunk's only heading, because the model's sub-title test
+/// is the position and the position said sub-title. The line is a body sentence cut in half by the text
+/// layer: the column beside it prints first, so a sentence's tail lands on the next page's head. A title
+/// opens with a capital and closes on none of `.`, `!`, `?`, and the two readings disagree nowhere else on
+/// this book.
+fn is_title_shape(line: &str) -> bool {
+    !line.chars().next().is_some_and(char::is_lowercase) && !line.ends_with(['.', '!', '?'])
+}
+
+/// Append `text` to the open prose block, or open one.
+fn push_prose(blocks: &mut Vec<Block>, text: &str) {
+    match blocks.last_mut() {
+        Some(Block::Prose(open)) => open.push(text.to_string()),
+        _ => blocks.push(Block::Prose(vec![text.to_string()])),
+    }
+}
+
+/// The run-in at a line's **head**, as the title and whatever prose follows it.
+///
+/// `None` when no run-in starts the line.
+///
+/// **The title runs past the first terminator when the rest opens with more capitals closed by one**
+/// (task `00312`). Measured over the 357 chunks: **7** carried a heading cut in half — the pattern closing
+/// at the first period or colon while the title runs on. `METRIC VS. BRITISH. Scientists almost always use`
+/// (p14, one line) promoted `## METRIC VS` with `BRITISH. Scientists…` dangling at the head of the paragraph
+/// under it; `AMERICA AND CHINA: FRAME` / `OF REFERENCE IN PRACTICE.` (p10, wrapped across two lines) did the
+/// same. The fold takes every same-line continuation: `METRIC VS. BRITISH` becomes the whole title and
+/// `Scientists…` the prose under it. The glossary's term-and-definition shape is untouched — `CONSERVATION
+/// OF MASS: A physical principle…` — because the rest is mixed case and the fold never fires.
+fn head_run_in(line: &str) -> Option<(String, &str)> {
+    let first = run_in().captures(line)?;
+    let match_span = first.get(0)?;
+
+    // The match has to begin at offset 0: a run-in found further in is body text, and `is_match` alone
+    // would take either.
+    if match_span.start() != 0 {
+        return None;
+    }
+
+    let mut title = first.get(1)?.as_str().to_string();
+    // The terminator that closed the title so far, taken from the match itself: the title, then the
+    // terminator, then the boundary the pattern captured.
+    let mut separator =
+        &match_span.as_str()[first.get(1)?.end()..match_span.end() - first.get(2)?.as_str().len()];
+
+    let mut rest = &line[match_span.end()..];
+
+    // **Every continuation folds into the title** (task `00312`), while the rest keeps opening with
+    // capitals closed by a terminator. `METRIC VS.` takes `BRITISH.`; a mixed-case rest — a definition, a
+    // paragraph — ends the fold where the title ended. The continuation pattern is **uncapped**, because
+    // the p276 caption's continuation runs to 8 tokens, past the first match's cap of 7.
+    loop {
+        let trimmed = rest.trim_start();
+        let captures = match run_in_continuation().captures(trimmed) {
+            Some(captures) => captures,
+            None => break,
+        };
+        let continuation_span = captures.get(0)?;
+        if continuation_span.start() != 0 {
+            break;
+        }
+
+        title = format!("{title}{separator} {}", captures.get(1)?.as_str());
+        separator = &continuation_span.as_str()
+            [captures.get(1)?.end()..continuation_span.end() - captures.get(2)?.as_str().len()];
+        rest = &trimmed[continuation_span.end()..];
+    }
+
+    Some((title, rest.trim_start()))
+}
+
+/// Whether the run-in's rest is the **title's continuation on the next line** (task `00312`).
+///
+/// `AMERICA AND CHINA: FRAME` prints on one line with the title's second half on the next —
+/// `OF REFERENCE IN PRACTICE. An old joke…` — so taking the first half as a heading truncates it and leaves
+/// the rest dangling in the prose under it. The pair is prose and the title survives verbatim inside it, the
+/// way the sample keeps `Conservation of Linear Momentum: Rifles and Rockets`. The rest has to be capitals
+/// with no prose mixed in, and the next line has to open with a capital: a mixed-case rest is a definition
+/// or a paragraph, and the heading stands.
+fn wraps_ahead(rest: &str, next: Option<&&str>) -> bool {
+    !rest.is_empty()
+        && capitals_only(rest)
+        && next.is_some_and(|line| line.trim().chars().next().is_some_and(char::is_uppercase))
+}
+
+/// Mark a title the model returned as a heading, **located** in the prose.
+///
+/// `None` when the title does not locate, which is the honest reading: `assemble.py` inserted the
+/// fragments it could find and dropped the rest, and a heading placed at a guessed offset would sit in
+/// the wrong sentence.
+pub fn promote(prose: &str, title: &str, form: Form) -> Option<String> {
+    let (start, after) = locate(prose, title)?;
+
+    Some(marked(prose, start, after, title, form))
+}
+
+/// A sub-title the page's own reading placed at **one end of a paragraph** (task `00322`, round 11).
+///
+/// **The book's sub-titles wrap, and the text layer fuses the pair into the prose.** Page 19 prints
+/// `The Birth of Physics in` on one line and `Greece` on the next, and `join_lines` puts them back together
+/// as one string at the **foot** of the paragraph above — `…the most basic science—physics. The Birth of
+/// Physics in Greece`. The same page prints `The Place of Physics in the` / `Sciences` at the **head** of the
+/// paragraph under it. Both are the author's sub-title, both read by the layout model as `paragraph_title`
+/// at **0.944** and **0.942**, and neither is a line the page carries whole, so `classify`'s line test never
+/// sees one.
+///
+/// **The guard is the paragraph's own ends, and the measurement is why.** Locating a title anywhere in a
+/// paragraph is not enough: the model reads `CONCEPT` as a `paragraph_title` on page 9, and `CONCEPT`
+/// squeezed is the same character sequence as the `concept` in `…the concept of concepts…` on page 19's own
+/// paragraph — so an unguarded locate split that sentence in two and promoted a common noun to a heading.
+/// A fused sub-title sits at an end of the paragraph it was printed on, because the pair it wrapped over is
+/// the paragraph's last lines or its first, so **the title occupies one end** and the split leaves one side
+/// empty. A title found between two prose runs is not that shape and is left where it is.
+pub fn promote_edge(prose: &str, title: &str, form: Form) -> Option<String> {
+    let (start, after) = locate(prose, title)?;
+    let head = prose[..start].trim();
+    let tail = prose[after..].trim();
+
+    if !head.is_empty() && !tail.is_empty() {
+        return None;
+    }
+
+    // **A title at the head has to leave a sentence behind it, and the measurement is page 27** (task
+    // `00322`, round 11). The page prints `Density and Volume DENSITY AND VOLUME` — the running head fused to
+    // the capitals title block — above `Density and volume are simple topics, yet in order to work…`, and the
+    // case-folded comparison took the sub-title out of the **front of that sentence**, leaving
+    // `are simple topics…` as the paragraph. The sub-title is the sentence's own subject there, not a heading
+    // over it, and the tell is the same one `is_body_continuation` reads: the text after it opens lowercase.
+    if head.is_empty() && tail.chars().next().is_some_and(char::is_lowercase) {
+        return None;
+    }
+
+    Some(marked(prose, start, after, title, form))
+}
+
+/// Split a paragraph at **every** sub-title the page's own reading placed at one of its ends.
+///
+/// **A paragraph can carry two, and the measurement is why.** Page 19's body paragraph opens on
+/// `The Place of Physics in the Sciences` and closes on `The Birth of Physics in Greece` — both
+/// `paragraph_title`, at **0.944** and **0.942** — and the first version of this leg promoted the head and
+/// left the foot buried, because one `find_map` takes one title per paragraph. Measured over the 357 chunks:
+/// **15** changed, and `The Birth of Physics in Greece` was still the paragraph's tail in the one chunk where
+/// both ends carried a sub-title.
+///
+/// **The pass count is bounded, and it ends.** Every pass either splits a block into more blocks or turns one
+/// into a heading, and a heading is never split again — so a paragraph of `n` sub-titles is split at most
+/// `n` times and the loop runs out. The bound is the page's own sub-title count, measured at **four** on
+/// page 19.
+pub fn promote_edges(paragraph: &str, titles: &[String], form: Form) -> Vec<String> {
+    let mut blocks: Vec<String> = vec![paragraph.to_string()];
+
+    for _ in 0..titles.len() + 1 {
+        let current = std::mem::take(&mut blocks);
+        let mut changed = false;
+
+        for block in current {
+            // **A heading is not split again** — the same policy `mark_topics` keeps, and the reason the loop
+            // ends: the display head a page's own reading produced is already marked.
+            if syntax::carries_a_mark(&block, form) {
+                blocks.push(block);
+                continue;
+            }
+
+            match titles.iter().find_map(|title| promote_edge(&block, title, form)) {
+                Some(marked) => {
+                    changed = true;
+                    blocks.extend(marked.split("\n\n").map(str::to_string));
+                }
+                None => blocks.push(block),
+            }
+        }
+
+        if !changed {
+            break;
+        }
+    }
+
+    blocks
+}
+
+/// Where a title sits in a paragraph, as byte offsets: the start of the title, and the offset just past
+/// its closing period. `None` when the title does not locate.
+fn locate(prose: &str, title: &str) -> Option<(usize, usize)> {
+    let (haystack, offsets) = squeezed(prose);
+    let (needle, _) = squeezed(title);
+    if needle.is_empty() {
+        return None;
+    }
+
+    let at = find(&haystack, &needle)?;
+    let start = *offsets.get(at)?;
+    // The byte offset just past the matched run, so the heading takes the title and no more.
+    let mut after = offsets.get(at + needle.len()).copied().unwrap_or(prose.len());
+
+    // The title's own closing period belongs to the heading: `ELECTRIC CHARGE.` marks the title and the
+    // prose after it does not open on the punctuation.
+    while prose[after..].starts_with('.') {
+        after += 1;
+    }
+
+    Some((start, after))
+}
+
+/// **A run-in heading is one level below the page's own headings** (task `00336`, leg D). `chunk.rs` writes the
+/// page's `paragraph_title` headings at level 2, so a heading found inside a paragraph is level 3 — the depth
+/// the reader's point 1 asked for, and the one the tree had none of: `###` read **0** over the **363** chunks.
+const RUN_IN_LEVEL: usize = 3;
+
+/// **The level comes from position, not from the label** (task `00336`, leg D).
+///
+/// `promote`, `promote_edge` and `promote_edges` are the only routes that reach a heading **located inside a
+/// paragraph**, so they are the ones that write [`RUN_IN_LEVEL`]. Measured before the change: `#` **363**,
+/// `##` **1 298** and **`###` 0** over the **363** chunks — every heading in the book was written at one depth,
+/// so the tree carried no depth in it. `regions.rs:54` keeps `TITLE_LABELS` to `paragraph_title` alone for the
+/// same reason: a `doc_title` on page 9 is the running head, and the label does not say which of the two it is.
+fn marked(prose: &str, start: usize, after: usize, title: &str, form: Form) -> String {
+    let head = prose[..start].trim();
+    let tail = prose[after..].trim();
+    let heading = syntax::heading(form, RUN_IN_LEVEL, title.trim());
+
+    match (head.is_empty(), tail.is_empty()) {
+        (true, true) => heading,
+        (true, false) => format!("{heading}\n\n{tail}"),
+        (false, true) => format!("{head}\n\n{heading}"),
+        (false, false) => format!("{head}\n\n{heading}\n\n{tail}"),
+    }
+}
+
+/// The text with its whitespace removed and its case folded, and the **byte offset of every surviving
+/// character** in the original.
+///
+/// The offsets are what let a match found in the squeezed text be placed back in the page: without them
+/// the heading would go in at a position counted in a string the page is not written in.
+///
+/// **Both sides are characters, and the measurement is why.** The first version kept the squeezed text as a
+/// `String` and indexed the offset table by the byte position `find` returned, which is the same index only
+/// while every surviving character is one byte. Page 19's own paragraph carries an em dash — `…the most
+/// basic science—physics. The Birth of Physics in Greece` — and the three-byte character shifted the table
+/// by two, so the heading was placed four characters late and the paragraph above it came back ending on
+/// `The B`. A `Vec<char>` on both sides makes the index one thing.
+fn squeezed(text: &str) -> (Vec<char>, Vec<usize>) {
+    let mut out: Vec<char> = Vec::new();
+    let mut offsets = Vec::new();
+    let mut offset = 0;
+
+    for character in text.chars() {
+        if !character.is_whitespace() {
+            out.push(character.to_ascii_uppercase());
+            offsets.push(offset);
+        }
+        offset += character.len_utf8();
+    }
+
+    (out, offsets)
+}
+
+/// The position of the first run of `needle` in `haystack`, as an index into both.
+fn find(haystack: &[char], needle: &[char]) -> Option<usize> {
+    if needle.len() > haystack.len() {
+        return None;
+    }
+
+    (0..=haystack.len() - needle.len()).position(|at| &haystack[at..at + needle.len()] == needle)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// The sample chunk's headings are all run-ins in the page text.
+    #[test]
+    fn a_line_that_is_only_a_run_in_becomes_the_heading() {
+        let blocks = classify(&["ELECTRIC CHARGE.", "The conservation of both linear and angular momentum"], false, &[]);
+
+        assert_eq!(blocks[0], Block::Heading("ELECTRIC CHARGE".to_string()), "the closing period is the punctuation, not the title");
+        assert!(matches!(&blocks[1], Block::Prose(lines) if lines.len() == 1));
+    }
+
+    /// Two run-ins are **two** headings: the sample has four, and merging them would collapse sections.
+    #[test]
+    fn two_run_ins_are_two_headings_not_one() {
+        let blocks = classify(&["CONSERVATION OF MASS.", "ELECTRIC CHARGE."], false, &[]);
+
+        assert_eq!(blocks.len(), 2, "got {blocks:?}");
+    }
+
+    /// A run-in **inside** body text keeps the whole line as prose: splitting mid-sentence is
+    /// [`super::sentences`]'s job, not this one's.
+    #[test]
+    fn a_run_in_inside_a_sentence_stays_prose() {
+        let blocks = classify(&["Momentum is a property REAL-LIFE APPLICATIONS of a moving body"], false, &[]);
+
+        assert!(matches!(&blocks[0], Block::Prose(_)), "got {blocks:?}");
+    }
+
+    /// **The head is the rule**, and the measurement is why: the whole-line rule alone promoted **2** of the
+    /// sample's **4** headings over pages 36–37, because `FIRING A RIFLE. The conservation` opens a line
+    /// and prose follows it on the same line.
+    #[test]
+    fn a_run_in_that_opens_a_line_is_the_heading_and_the_rest_is_the_prose_under_it() {
+        let blocks = classify(&["FIRING A RIFLE. The conservation", "of linear momentum is reflected in"], false, &[]);
+
+        assert_eq!(blocks[0], Block::Heading("FIRING A RIFLE".to_string()), "got {blocks:?}");
+        assert!(
+            matches!(&blocks[1], Block::Prose(lines) if lines == &vec!["The conservation".to_string(), "of linear momentum is reflected in".to_string()]),
+            "the prose under the heading joins into one block, got {blocks:?}"
+        );
+    }
+
+    /// **A run-in at the head of a column is the author's title, and the position does not take it**
+    /// (task `00322`, round 14). The book is two-column on **333 of 365** pages, so the first line of nearly
+    /// every page took the position guard and a glossary entry at the head never reached the run-in arms.
+    #[test]
+    fn a_run_in_at_the_head_of_a_column_is_the_heading_under_it() {
+        let blocks = classify(&["ENERGY. Thermal and electromagnetic energy"], true, &[]);
+
+        assert_eq!(blocks[0], Block::Heading("ENERGY".to_string()), "got {blocks:?}");
+        assert!(matches!(&blocks[1], Block::Prose(lines) if lines.len() == 1), "got {blocks:?}");
+    }
+
+    /// **The position is not the fact** (task `00322`, round 13). Page 23's first two kept lines are
+    /// consecutive lines of one wrapped sentence in one column, and the book is two-column on **333 of 365**
+    /// pages, so the guard fired on nearly every page and printed `## <line 0> <line 1>` over the prose
+    /// below it. The two lines stay prose.
+    #[test]
+    fn two_lines_of_one_wrapped_sentence_are_not_a_split_title() {
+        let blocks = classify(
+            &[
+                "The character of Salviati argued for Galileo’s",
+                "ideas and Simplicio for those of Aristotle, while",
+                "the genial Sagredo sat by and made occasional",
+            ],
+            true,
+            &[],
+        );
+
+        assert!(
+            matches!(&blocks[0], Block::Prose(lines) if lines.len() == 3),
+            "the three lines are one paragraph, got {blocks:?}"
+        );
+    }
+
+    /// The same page's other case: the title and its prose share one line and the split is at the period.
+    #[test]
+    fn a_run_in_with_prose_on_the_same_line_is_split_at_the_period() {
+        let blocks = classify(&["ELECTRIC CHARGE. The conservation of both linear and angular momentum"], false, &[]);
+
+        assert_eq!(blocks[0], Block::Heading("ELECTRIC CHARGE".to_string()), "got {blocks:?}");
+        assert!(matches!(&blocks[1], Block::Prose(lines) if lines.len() == 1), "got {blocks:?}");
+    }
+
+    /// `Conservation` and `Laws` print 7 and 6 times over the book, and `Laws` alone is six characters;
+    /// the run-in pattern is what tells them apart from ordinary short lines.
+    #[test]
+    fn the_margin_head_is_not_a_heading() {
+        let blocks = classify(&["Conservation", "Laws", "CONSERVATION OF MASS."], false, &[]);
+
+        assert!(matches!(&blocks[0], Block::Prose(_)));
+        assert_eq!(blocks.last(), Some(&Block::Heading("CONSERVATION OF MASS".to_string())));
+    }
+
+    /// **The head is one title, and the column is the fact that says so** (task `00321`). Page 39 prints
+    /// `Conservation` at x **491.8** and `Laws` at **535.4** — the running head's edge, not the body's — and
+    /// the second line carries the `:` the run-in pattern needs, so `Laws` alone matched and `## Laws` was
+    /// promoted with `Conservation` left dangling above it. `classify` reads lines; the edges are the caller's.
+    #[test]
+    fn a_title_split_across_two_lines_is_one_heading() {
+        let blocks = classify(&["Conservation", "Laws"], true, &[]);
+
+        assert_eq!(blocks, vec![Block::Heading("Conservation Laws".to_string())], "got {blocks:?}");
+    }
+
+    /// **A sub-title the run-in pattern cannot see is a heading anyway** (task `00322`). `head_run_in` needs a
+    /// `.`/`:` terminator, which `Other Conservation Laws` and `REAL-LIFE APPLICATIONS` carry none of, so both
+    /// fell to prose on pages 36–37 while the run-ins around them were promoted — and the committed sample
+    /// names **4** headings over the same two pages.
+    #[test]
+    fn a_sub_title_the_model_labelled_is_a_heading_without_a_terminator() {
+        let titles = vec!["Other Conservation Laws".to_string()];
+        let blocks = classify(&["In addition to the conservation of energy", "Other Conservation Laws"], false, &titles);
+
+        assert_eq!(
+            blocks,
+            vec![
+                Block::Prose(vec!["In addition to the conservation of energy".to_string()]),
+                Block::Heading("Other Conservation Laws".to_string()),
+            ],
+            "got {blocks:?}"
+        );
+    }
+
+    /// **The comparison collapses the whitespace on both sides**, because a sub-title set over two lines
+    /// arrives in the box as `REAL-LIFE\nAPPLICATIONS` and the page's own text prints it on one line.
+    #[test]
+    fn a_sub_title_set_over_two_lines_locates_on_one_line() {
+        let titles = vec!["REAL-LIFE APPLICATIONS".to_string()];
+        let blocks = classify(&["REAL-LIFE APPLICATIONS"], false, &titles);
+
+        assert_eq!(blocks, vec![Block::Heading("REAL-LIFE APPLICATIONS".to_string())], "got {blocks:?}");
+    }
+
+    /// The sample's fourth heading, which is a run-in and a sentence opener at once.
+    #[test]
+    fn a_run_in_closed_by_a_period_is_a_heading() {
+        assert_eq!(classify(&["ROCKETING THROUGH SPACE."], false, &[])[0], Block::Heading("ROCKETING THROUGH SPACE".to_string()));
+    }
+
+    /// A title the model returned is located and marked, and a title that does not locate is dropped
+    /// rather than inserted at a guessed offset.
+    #[test]
+    fn a_returned_title_is_located_before_it_is_marked() {
+        let prose = "REAL-LIFE APPLICATIONS Conservation of Linear Momentum: Rifles and Rockets FIRING A RIFLE.";
+
+        let marked = promote(prose, "Conservation of Linear Momentum: Rifles and Rockets", crate::syntax::Form::Markdown).expect("the title locates");
+
+        assert!(marked.contains("### Conservation of Linear Momentum: Rifles and Rockets"));
+        assert_eq!(promote(prose, "A title the page never printed", crate::syntax::Form::Markdown), None);
+    }
+
+    /// **A wrapped sub-title fused to the foot of a paragraph is a heading** (task `00322`, round 11). Page 19
+    /// prints `The Birth of Physics in` on one line and `Greece` on the next, the model reads the box as
+    /// `paragraph_title` at **0.942**, and `join_lines` puts the pair back together at the foot of the
+    /// paragraph above it — so the author's sub-title was carried in the prose as the paragraph's tail.
+    #[test]
+    fn a_sub_title_at_the_foot_of_a_paragraph_becomes_the_heading_under_it() {
+        let prose = "…the realm of the most basic science—physics. The Birth of Physics in Greece";
+
+        let marked = promote_edge(prose, "The Birth of Physics in Greece", crate::syntax::Form::Markdown).expect("the sub-title locates");
+
+        assert_eq!(
+            marked,
+            "…the realm of the most basic science—physics.\n\n### The Birth of Physics in Greece",
+            "got {marked:?}"
+        );
+    }
+
+    /// **The same sub-title at the head of the paragraph below it.** Page 19 prints
+    /// `The Place of Physics in the` / `Sciences` above `Physics may be regarded as the queen of the
+    /// sciences`, read as `paragraph_title` at **0.944**, and the fused pair opened the paragraph.
+    #[test]
+    fn a_sub_title_at_the_head_of_a_paragraph_is_the_heading_over_it() {
+        let prose = "The Place of Physics in the Sciences Physics may be regarded as the queen of the sciences";
+
+        let marked = promote_edge(prose, "The Place of Physics in the Sciences", crate::syntax::Form::Markdown).expect("the sub-title locates");
+
+        assert_eq!(
+            marked,
+            "### The Place of Physics in the Sciences\n\nPhysics may be regarded as the queen of the sciences",
+            "got {marked:?}"
+        );
+    }
+
+    /// **A wrapped section name is one heading** (task `00318`). Page 40's part opener prints
+    /// `KINEMATICS AND` over `PARTICLE DYNAMICS` and the contents page prints the same name as
+    /// `KINEMATICS AND PARTICLE` over `DYNAMICS` — two wraps of one title, and neither line carries it whole.
+    #[test]
+    fn a_wrapped_section_name_is_one_heading() {
+        let blocks = classify(&["KINEMATICS AND", "PARTICLE DYNAMICS"], false, &[]);
+
+        assert_eq!(blocks, vec![Block::Heading("KINEMATICS AND PARTICLE DYNAMICS".to_string())], "got {blocks:?}");
+    }
+
+    /// **A name the page prints twice is one heading** (task `00318`). Page 40 prints the wrapped name twice,
+    /// and one heading per line came back as four.
+    #[test]
+    fn a_section_name_printed_twice_is_one_heading() {
+        let blocks = classify(&["KINEMATICS AND", "PARTICLE DYNAMICS", "KINEMATICS AND", "PARTICLE DYNAMICS"], false, &[]);
+
+        assert_eq!(blocks, vec![Block::Heading("KINEMATICS AND PARTICLE DYNAMICS".to_string())], "got {blocks:?}");
+    }
+
+    /// **A section list keeps one name per line** (task `00321`). Page 155 prints `WORK AND ENERGY`,
+    /// `MECHANICAL ADVANTAGE AND`, `SIMPLE MACHINES`, `ENERGY` — the second is a wrapped name and joins the
+    /// third, and the other three stand.
+    #[test]
+    fn a_part_opener_keeps_one_heading_per_name() {
+        let blocks = classify(&["WORK AND ENERGY", "MECHANICAL ADVANTAGE AND", "SIMPLE MACHINES", "ENERGY"], false, &[]);
+
+        assert_eq!(
+            blocks,
+            vec![
+                Block::Heading("WORK AND ENERGY".to_string()),
+                Block::Heading("MECHANICAL ADVANTAGE AND SIMPLE MACHINES".to_string()),
+                Block::Heading("ENERGY".to_string()),
+            ],
+            "got {blocks:?}"
+        );
+    }
+
+    /// **A sub-title taken out of the front of a sentence leaves the sentence behind it cut** (task `00322`,
+    /// round 11). Page 27 prints `Density and Volume DENSITY AND VOLUME` above `Density and volume are simple
+    /// topics, …`, and the case-folded comparison took the sub-title out of the sentence's own subject.
+    #[test]
+    fn a_sub_title_inside_a_sentence_is_not_promoted() {
+        let prose = "Density and volume are simple topics, yet in order to work within any of the hard sciences";
+
+        assert_eq!(promote_edge(prose, "DENSITY AND VOLUME", crate::syntax::Form::Markdown), None, "the sub-title is the sentence's subject");
+    }
+
+    /// **A paragraph carrying a sub-title at both ends is split at both** (task `00322`, round 11). Page 19's
+    /// body paragraph opens on `The Place of Physics in the Sciences` and closes on `The Birth of Physics in
+    /// Greece`, both `paragraph_title`, and one title per paragraph left the foot buried.
+    #[test]
+    fn a_paragraph_carrying_two_sub_titles_is_split_at_both_ends() {
+        let titles = vec![
+            "The Place of Physics in the Sciences".to_string(),
+            "The Birth of Physics in Greece".to_string(),
+        ];
+        let prose = "The Place of Physics in the Sciences Physics may be regarded as the queen of the sciences …the most basic science—physics. The Birth of Physics in Greece";
+
+        let blocks = promote_edges(prose, &titles, crate::syntax::Form::Markdown);
+
+        assert_eq!(
+            blocks,
+            vec![
+                "### The Place of Physics in the Sciences".to_string(),
+                "Physics may be regarded as the queen of the sciences …the most basic science—physics.".to_string(),
+                "### The Birth of Physics in Greece".to_string(),
+            ],
+            "got {blocks:?}"
+        );
+    }
+
+    /// **A common word inside a paragraph is not a sub-title, and the measurement is why.** The model reads
+    /// `CONCEPT` as a `paragraph_title` on page 9, and squeezed `CONCEPT` is the `concept` in page 19's own
+    /// paragraph — an unguarded locate promoted a common noun to a heading and split the sentence in two.
+    #[test]
+    fn a_common_word_between_two_prose_runs_is_not_promoted() {
+        let prose = "Webster's defines physics as a science that deals with matter and energy, the concept of which is fundamental";
+
+        assert_eq!(promote_edge(prose, "CONCEPT", crate::syntax::Form::Markdown), None, "the title sits between two prose runs");
+    }
+
+    /// **A heading is a name, and a sentence is not one** (task `00322`). Page 78 keeps one line —
+    /// `acceleration must have an inverse relationship. This can be illustrated by performing a simple` — and
+    /// the model's sub-title test is the position, so the position said sub-title and a body sentence came
+    /// back as the chunk's only heading. The shape is the book's own fact: a title opens upper case and
+    /// carries no terminal mark, and a sentence does neither.
+    #[test]
+    fn a_sub_title_that_is_a_sentence_stays_prose() {
+        let titles = vec!["acceleration must have an inverse relationship".to_string()];
+        let blocks = classify(&["acceleration must have an inverse relationship"], false, &titles);
+
+        assert!(matches!(&blocks[0], Block::Prose(_)), "got {blocks:?}");
+    }
+
+    /// **A line the model did not read is a heading on its own shape**, and the display-only branch is what
+    /// decides it: `MOMENTUM` on page 41 prints inside the model's `header` region, so it is not a
+    /// `paragraph_title`, and the route's own display test takes it.
+    #[test]
+    fn a_display_line_is_a_heading_without_a_reading() {
+        let blocks = classify(&["MOMENTUM"], false, &[]);
+
+        assert_eq!(blocks, vec![Block::Heading("MOMENTUM".to_string())], "got {blocks:?}");
+    }
+
+    /// The spaced-capital case the model returned in `split.json`: `E L E C T R I C C H A R G E` and
+    /// `ELECTRIC CHARGE` are the same character sequence once the spaces are out, which is the only
+    /// comparison that survives the spaced form.
+    #[test]
+    fn the_spaced_form_locates_the_closed_title() {
+        let prose = "E L E C T R I C C H A R G E . The conservation of both linear momentum";
+
+        let marked = promote(prose, "ELECTRIC CHARGE", crate::syntax::Form::Markdown).expect("the spaced form locates the closed one");
+
+        assert!(marked.starts_with("### ELECTRIC CHARGE"), "got {marked:?}");
+    }
+
+    /// The heading lands where the title starts in the page, not where the squeezed text says it is, and
+    /// the title's own period does not leak into the prose after it.
+    #[test]
+    fn the_heading_is_placed_at_the_pages_own_offset() {
+        let prose = "  Leading prose.   ELECTRIC CHARGE. The rest follows.";
+
+        let marked = promote(prose, "ELECTRIC CHARGE", crate::syntax::Form::Markdown).expect("the title locates");
+
+        assert_eq!(marked, "Leading prose.\n\n### ELECTRIC CHARGE\n\nThe rest follows.");
+    }
+
+    /// **The glossary's own shape** (task `00312`): an entry is a term closed by a colon and its definition
+    /// after it, and the period-only rule left all eight of page 38's entries in one paragraph of 1 900
+    /// characters. Measured over the whole book: **234** lines open this way against **232** closed by a
+    /// period.
+    #[test]
+    fn a_term_closed_by_a_colon_is_a_heading_and_its_definition_is_the_prose_under_it() {
+        let blocks = classify(&["CONSERVATION OF MASS: A physical principle stating that total mass is con", "stant, and is unaffected by factors"], false, &[]);
+
+        assert_eq!(blocks[0], Block::Heading("CONSERVATION OF MASS".to_string()), "got {blocks:?}");
+        assert!(matches!(&blocks[1], Block::Prose(lines) if lines.len() == 2), "got {blocks:?}");
+    }
+
+    /// **A wrapped title is prose, not a heading cut in half** (task `00312`): the first half prints on the
+    /// line above with no terminator, so promoting the second alone gives `## CHARGE` and leaves
+    /// `CONSERVATION OF ELECTRICAL` dangling at the foot of the paragraph before it.
+    #[test]
+    fn a_run_in_completing_a_wrapped_title_stays_prose() {
+        let blocks = classify(&["CONSERVATION OF ELECTRICAL", "CHARGE: A physical law which holds"], false, &[]);
+
+        assert_eq!(blocks.len(), 1, "the pair is one prose block, got {blocks:?}");
+        assert!(matches!(&blocks[0], Block::Prose(lines) if lines.len() == 2), "got {blocks:?}");
+    }
+
+    /// **A continuation past the token cap folds whole** (task `00312`, p276): the caption prints on one
+    /// line — `A COMMON EXAMPLE OF RESONANCE: A PARENT PUSHES HER CHILD ON A SWING. (Photograph by …)` —
+    /// and its continuation is **8** tokens, past the run-in pattern's cap of **7**, so the capped pattern
+    /// found no match at offset 0 and left the title cut in half with the caption dangling under it.
+    #[test]
+    fn a_long_all_caps_continuation_folds_whole() {
+        let blocks = classify(
+            &[
+                "A COMMON EXAMPLE OF RESONANCE: A PARENT PUSHES HER CHILD ON A SWING. (Photograph by Annie Griffiths Belt/Corbis.)",
+            ],
+            false,
+            &[],
+        );
+
+        assert_eq!(
+            blocks[0],
+            Block::Heading("A COMMON EXAMPLE OF RESONANCE: A PARENT PUSHES HER CHILD ON A SWING".to_string()),
+            "the whole caption is the title, got {blocks:?}"
+        );
+        assert!(
+            matches!(&blocks[1], Block::Prose(lines) if lines == &vec!["(Photograph by Annie Griffiths Belt/Corbis.)".to_string()]),
+            "the photograph credit is the prose under it, got {blocks:?}"
+        );
+    }
+
+    /// **The title runs past the first terminator when the rest opens with more capitals** (task `00312`,
+    /// p14): `METRIC VS. BRITISH. Scientists almost always use` prints as **one line** — the heading
+    /// carries an internal period and the paragraph follows it — and closing at the first period promoted
+    /// `## METRIC VS` with `BRITISH. Scientists…` dangling at the head of the paragraph under it.
+    #[test]
+    fn the_title_takes_every_same_line_continuation_in_capitals() {
+        let blocks = classify(&["METRIC VS. BRITISH. Scientists almost always use the metric system"], false, &[]);
+
+        assert_eq!(
+            blocks[0],
+            Block::Heading("METRIC VS. BRITISH".to_string()),
+            "the whole title survives, got {blocks:?}"
+        );
+        assert!(
+            matches!(&blocks[1], Block::Prose(lines) if lines == &vec!["Scientists almost always use the metric system".to_string()]),
+            "the prose under it is what follows the title, got {blocks:?}"
+        );
+    }
+
+    /// **A title continued on the next line stays prose whole** (task `00312`, p10): `AMERICA AND CHINA:
+    /// FRAME` prints with the title's second half on the next line — `OF REFERENCE IN PRACTICE. An old
+    /// joke…` — so taking the first half as a heading truncates it and leaves the rest dangling. The pair is
+    /// one prose block and the title survives verbatim inside it, the way the sample keeps
+    /// `Conservation of Linear Momentum: Rifles and Rockets`.
+    #[test]
+    fn a_title_continued_on_the_next_line_stays_prose_whole() {
+        let blocks = classify(&["AMERICA AND CHINA: FRAME", "OF REFERENCE IN PRACTICE. An old joke follows"], false, &[]);
+
+        assert_eq!(blocks.len(), 1, "the pair is one prose block, got {blocks:?}");
+        assert!(
+            matches!(&blocks[0], Block::Prose(lines) if lines == &vec!["AMERICA AND CHINA: FRAME".to_string(), "OF REFERENCE IN PRACTICE. An old joke follows".to_string()]),
+            "both lines are the title's prose, got {blocks:?}"
+        );
+    }
+
+    /// **A definition does not fold into the term** (task `00312`): the fold fires only while the rest
+    /// opens with capitals closed by a terminator, and the glossary's definition is mixed case.
+    #[test]
+    fn a_definition_does_not_fold_into_the_term() {
+        assert_eq!(
+            head_run_in("CONSERVATION OF MASS: A physical principle").expect("the run-in locates"),
+            ("CONSERVATION OF MASS".to_string(), "A physical principle")
+        );
+    }
+
+    /// The same rule does not reach a run-in that **opens** a paragraph: the line above it ends in a sentence,
+    /// not in capitals, so `ELECTRIC CHARGE.` is still the author's heading.
+    #[test]
+    fn a_run_in_after_a_sentence_is_still_a_heading() {
+        let blocks = classify(&["The charge of each proton remains the same.", "ELECTRIC CHARGE. The conservation"], false, &[]);
+
+        // **The prose above the heading stays its own block**, so the heading is the second one and not the
+        // first — the rule suppresses a heading cut in half and nothing else.
+        assert_eq!(blocks[1], Block::Heading("ELECTRIC CHARGE".to_string()), "got {blocks:?}");
+        assert!(matches!(&blocks[0], Block::Prose(_)), "got {blocks:?}");
+    }
+
+    /// A title with nothing in it locates nothing.
+    #[test]
+    fn an_empty_title_is_not_marked() {
+        assert_eq!(promote("Some prose.", "   ", crate::syntax::Form::Markdown), None);
+    }
+
+    /// **The initial is not a title** (task `00312`): the reference pages break `Washington, / D.C.:
+    /// National Geographic Society, 1996.` across lines and **14** chunks carried a `## D` heading — the
+    /// `.` after the initial closed a "title" and the rest of the citation became the prose under it. The
+    /// terminator has to be a boundary: `D.C.:` matches nothing at the head and the line stays prose.
+    #[test]
+    fn a_citation_initial_is_not_a_heading() {
+        let blocks = classify(
+            &[
+                "Suplee, Curt. Everyday Science Explained. Washington,",
+                "D.C.: National Geographic Society, 1996.",
+            ],
+            false,
+            &[],
+        );
+
+        // **One prose block, the citation whole** — the second line opens no heading, so it joins the
+        // paragraph above it exactly as ordinary prose does.
+        assert_eq!(blocks.len(), 1, "the citation is one prose block, got {blocks:?}");
+        assert!(
+            matches!(&blocks[0], Block::Prose(lines) if lines.len() == 2),
+            "both lines are the citation's prose, got {blocks:?}"
+        );
+    }
+
+    /// **A contents line is not a heading, however the page prints it** (task `00339`, the reader, 2026-12-18:
+    /// *"Still some dots in some of the first indexes… which was supposed to be converted to asciidoc format."*).
+    /// Page 3 prints two entries on **one** line and the loop promoted the whole of it to `== Introduction…v
+    /// Advisory Board …vii`, so every dot reached the edition the reader reads. A heading is a name; a leader is
+    /// the page's typography between a title and its page, and the two cannot be the same line.
+    #[test]
+    fn a_line_carrying_a_leader_is_prose_and_not_a_heading() {
+        let blocks = classify(
+            &[
+                "Introduction.............................................v Advisory Board ......................................vii",
+            ],
+            false,
+            &[],
+        );
+
+        assert!(
+            matches!(&blocks[..], [Block::Prose(lines)] if lines.len() == 1),
+            "the page's own line stays prose for the contents leg to take apart, got {blocks:?}",
+        );
+    }
+
+    /// **A caption's own tail is not a heading** (task `00339`, the reader, 2026-12-18: *"Chapter 23 'THEM' as a
+    /// title???"*). Page 244 prints the caption over three capitals lines and the third carries a full stop, so
+    /// `head_run_in` promoted it to `== THEM` above the credit — the heading the reader asked about, and the
+    /// caption's own last words.
+    #[test]
+    fn a_wrapped_captions_tail_is_prose_and_not_a_heading() {
+        let blocks = classify(
+            &[
+                "BECAUSE STEEL HAS A RELATIVELY HIGH COEFFICIENT OF THERMAL EXPANSION, STANDARD RAILROAD TRACKS ARE",
+                "CONSTRUCTED SO THAT THEY CAN SAFELY EXPAND ON A HOT DAY WITHOUT DERAILING THE TRAINS TRAVELING OVER",
+                "THEM. (Milepost 92 1/2/Corbis. Reproduced by permission.)",
+            ],
+            false,
+            &[],
+        );
+
+        assert!(
+            blocks.iter().all(|block| matches!(block, Block::Prose(_))),
+            "the caption is one block and no line of it is a heading, got {blocks:?}",
+        );
+    }
+}

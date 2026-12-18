@@ -1,0 +1,38 @@
+[package]
+name = "summarize"
+version.workspace = true
+edition.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+# `asm` matches the archive crate's choice: the checkpoint digest is per section, and the
+# software digest is roughly half the speed of OpenSSL SHA-NI without it.
+sha2 = { version = "0.10", features = ["asm"] }
+hex = "0.4"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = { version = "1.0", features = ["preserve_order"] }
+# The run's clock (`processed_at`, a checkpoint's `created_at`) is local wall time, as
+# `datetime.now().isoformat()` gives it — which is what `chrono`'s local formatter is for.
+chrono = "0.4.45"
+# The transport: `crates/llm` owns the completion call and the retry rule, so the summarising
+# run does not carry a copy of either (task 0217's measured rule lives there).
+llm = { path = "../llm" }
+# Pass 2 (`polished.rs`) reads a chapter's own header — `PDF physical pp.`, `title_page=`,
+# `chunk=` — with the script's four case-insensitive regexes, so the pattern engine is here and
+# not in the caller. The same choice `crates/cli` makes for its page fallback.
+regex = "1.13"
+# `_load_map` reads the entry's YAML map, and a map that cannot be parsed is `{}` rather than a
+# failure — which is why the parser is a dependency of this crate and not of the driver.
+serde_yaml = "0.9"
+# The Pass 2 error type, `thiserror` per `rust-best-practices` ch. 4: a missing Pass 1, a read
+# that failed and an endpoint that answered nothing are three different failures.
+thiserror = "2"
+
+[dev-dependencies]
+archive = { path = "../archive" }
+# The interpreter rule the parity jobs run the reference with (`tests/common/mod.rs` reaches
+# `crates/cli`'s shared helper, which resolves it here). A dev-dependency, not a product one: the
+# summarising stage never shells out to Python.
+extract = { path = "../extract" }

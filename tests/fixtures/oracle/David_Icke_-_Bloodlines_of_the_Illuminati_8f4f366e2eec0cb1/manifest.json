@@ -1,0 +1,135 @@
+{
+  "archive_entry": "David_Icke_-_Bloodlines_of_the_Illuminati_8f4f366e2eec0cb1",
+  "artifacts": {
+    "cksum": "e413116e9fd64c59d9211bcc68343cbdb92dc2f300dd7b655198835625f16741",
+    "extraction.json": "0e29a3e64fa96fdec5b0f6f9eb7874033428542037deaed92a37a142db9dab77",
+    "hits.json": "1f31f00d18af638513a628853eea8174bbbf6886cd533957eccffb0ebc617743",
+    "integrity.json": "7d820cd8d2d929870793993dc1e56d252e8e52eb3fad1fde6de4f02cd57424dc",
+    "map.yaml": "9376abc065278ffadcd325a91a56d792fee62a00f148f349949d0a6ce97887f8",
+    "search_index.json": "9511258828283fdc186ebd6d44bb893ba82aac6be2313aaca77f907f33892c52"
+  },
+  "captured_by": "scripts/processing/capture_oracle.py",
+  "chunk_count": 23,
+  "chunks": [
+    {
+      "file": "00000_Front matter.md",
+      "sha256": "33a390512c64026076f5f7a8e36a5c103379462fc7cbbe297e379808878602fd"
+    },
+    {
+      "file": "00001_Chapter 1_ THE ASTOR FAMILY.md",
+      "sha256": "b1208756acc57d1a2e3d43ac3155ec00e88cc65b3d7d6484bc512f41d2f46903"
+    },
+    {
+      "file": "00002_Bloodlines of Illuminati.md",
+      "sha256": "5f19af568673fb68785fd2b6afd281b45687c7c38d28365073eb80050d482bdd"
+    },
+    {
+      "file": "00003_THE COLLINS BLOODLINE.md",
+      "sha256": "10599aafdc39778ee293d03a7a34c0884941375efe934d0dccd58a92f9b4a637"
+    },
+    {
+      "file": "00004_THE DuPONTS.md",
+      "sha256": "f4f704ce9797515d83e86c58c165952cd165d3a0ecc3cf41adfbdd32883b917f"
+    },
+    {
+      "file": "00005_THE KENNEDY FAMILY.md",
+      "sha256": "c842404604087f972c8ec4ef59decae7203ab83fa5f24f7aeb0f625a16a53b16"
+    },
+    {
+      "file": "00006_The Li Family.md",
+      "sha256": "20c1a5d1f5eff1a64347769f3249c68abcb1a491c627bf9172dda8e593de4ce9"
+    },
+    {
+      "file": "00007_THE ONASSIS BLOODLINE.md",
+      "sha256": "ef3b7b20fda149e8a370ef0e7a8e983c9a240446fcce50645557cba4a0cf6634"
+    },
+    {
+      "file": "00008_The Rockefeller Bloodline.md",
+      "sha256": "c0184f3a27faa847669d1365fb040f94c101686a5411855958c6b677ff100037"
+    },
+    {
+      "file": "00009_PREFACE.md",
+      "sha256": "2b7a6b194aa66be2637a77e6f3ccf90725b1dd34df31d36b400957555aa9cfaf"
+    },
+    {
+      "file": "00010_BIBLIOGRAPHY _ SOURCES.md",
+      "sha256": "a063831e4c612fccd93c0ee712c53922d85f28f87e17bdac09464756c4b180f5"
+    },
+    {
+      "file": "00011_The Rothschild Bloodline.md",
+      "sha256": "0eb3ff7c730cd60308b127e0613e8ac0d9b3b8d3e29ac367b9ec6bf2b166a49e"
+    },
+    {
+      "file": "00012_Part I.md",
+      "sha256": "13f14a58d104cdeedb1b45e5ce5b00ae2c05624bab40aee74e2efcebbf0958c1"
+    },
+    {
+      "file": "00013_Bibliography.md",
+      "sha256": "2f80d0f7fa46e94da214a2931773cbc963431c9e1ddf848411df0aaa9003a1fd"
+    },
+    {
+      "file": "00014_The Russell Bloodline.md",
+      "sha256": "02f5d7d1b76c27b1006ebac2a21419fd2465991d984cf0f39cb9ed953d5c9ed3"
+    },
+    {
+      "file": "00015_NOTES.md",
+      "sha256": "557c8639271bdfea7f62ce34eb7360b6ef74d448c49533edd257a8759cdc0329"
+    },
+    {
+      "file": "00016_PART 2.md",
+      "sha256": "4d2e809aa95e7c6302cb2fd7469b53ad187e876e431bd109c6a84a0285b3fac7"
+    },
+    {
+      "file": "00017_THE VAN DUYN BLOODLINE.md",
+      "sha256": "412b11d3df4512b3e5efea0f7899d947ebe684d7c35653d2f0cbbe3405c743f3"
+    },
+    {
+      "file": "00018_The Merovingian Bloodline.md",
+      "sha256": "8943e4f650fa3697541008df1b307d6ca95a2b813b1dcd9e36257a143c21afde"
+    },
+    {
+      "file": "00019_THE SKILL OF LYING.md",
+      "sha256": "c4d709c987779a0cd54d0eaaf6fa43032687610e2434d057a27f39574121b6a4"
+    },
+    {
+      "file": "00020_The Reynolds Bloodline.md",
+      "sha256": "b29c6819bf737850a31698944059fc1cc2e36cdc5fc929b2a90654cd24519fc3"
+    },
+    {
+      "file": "00021_McDonald Family.md",
+      "sha256": "69e644ec7514d80883cb160f423a2f799f66844370f496746722074e86eb9724"
+    },
+    {
+      "file": "00022_THE KRUPPS _ THE ILLUMINATI.md",
+      "sha256": "f5e5214147d43f523115840133e76b42dc7fa6720485a42bbd1b511095bb7a3b"
+    }
+  ],
+  "page_count": 292,
+  "questions": [
+    "What is the table of contents of this book?",
+    "How many chapters does this book have and what are their page ranges?",
+    "Who or what rules the world?",
+    "What are the bloodlines and how do they pass on?",
+    "What is the dream world we believe to be real?",
+    "What happens in the time loop?",
+    "What is the biggest secret?",
+    "Who are the reptilians?",
+    "What is the planetary dark box?",
+    "What did Alice in Wonderland have to do with the World Trade Center?",
+    "What is the secret ritual of the O.T.O.?",
+    "How does mind control work?",
+    "What is infinite love?",
+    "What is the protocol of the learned elders of Zion?",
+    "What is the robots' rebellion about?",
+    "What does this book say about the Moon?",
+    "What is the Second Coming?",
+    "What does the author conclude?",
+    "What does the first chapter or first article of this book cover?",
+    "Summarise this book in one paragraph."
+  ],
+  "section_count": 0,
+  "source": "/Users/r2/Desktop/Cruncher/input/David Icke - Bloodlines of the Illuminati.pdf",
+  "source_sha256": "8f4f366e2eec0cb1d7cc81ad9fc120211e55bcab20e9661d356ff6ea4aebffbc",
+  "summarize": false,
+  "top_n": 5
+}

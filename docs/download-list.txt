@@ -1,0 +1,73 @@
+# CRUNCHER's first download queue — items 1-7 of docs/download-queue.md.
+#
+# Resumable, one after the other:
+#
+#     aria2c -c -x 4 -s 4 -d portable_tools/models -i docs/download-list.txt
+#
+# Every entry carries an explicit `out=` so the file lands under a name a reader recognises. Without it aria2
+# takes the last URL segment, and for a Hugging Face LFS file that segment is the blob's checksum — which is the
+# "only a hash as the filename" problem this file exists to avoid.
+#
+# Sizes are the repositories' own byte counts, measured 2026-12-15: 555 MB in total.
+
+# 1. DocumentFigureClassifier-v2.5 — 17 MB — what kind of picture is on the page (00286's first step)
+https://huggingface.co/docling-project/DocumentFigureClassifier-v2.5/resolve/main/model.onnx
+  out=document-figure-classifier-v2.5/model.onnx
+  dir=portable_tools/models
+https://huggingface.co/docling-project/DocumentFigureClassifier-v2.5/resolve/main/config.json
+  out=document-figure-classifier-v2.5/config.json
+  dir=portable_tools/models
+https://huggingface.co/docling-project/DocumentFigureClassifier-v2.5/resolve/main/preprocessor_config.json
+  out=document-figure-classifier-v2.5/preprocessor_config.json
+  dir=portable_tools/models
+
+# 2. RealESRGAN x4plus — 67 MB — upscaling a blurred photograph, 4x
+https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth
+  out=realesrgan/RealESRGAN_x4plus.pth
+  dir=portable_tools/models
+
+# 3. RealESRGAN x2plus — 67 MB — the same at 2x, all a 72 ppi scan needs to reach 144
+https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.1/RealESRGAN_x2plus.pth
+  out=realesrgan/RealESRGAN_x2plus.pth
+  dir=portable_tools/models
+
+# 4. RealESRGAN x4plus anime 6B — 18 MB — the 6-block variant, the line-art case
+https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.2.4/RealESRGAN_x4plus_anime_6B.pth
+  out=realesrgan/RealESRGAN_x4plus_anime_6B.pth
+  dir=portable_tools/models
+
+# 5. RealESR general x4v3 — 5 MB — the compact general model, for a low-VRAM machine
+https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesr-general-x4v3.pth
+  out=realesrgan/realesr-general-x4v3.pth
+  dir=portable_tools/models
+
+# 6. docling-layout-heron — 172 MB — where the blocks on a page are, per page, in Rust (00284)
+https://huggingface.co/docling-project/docling-layout-heron/resolve/main/model.safetensors
+  out=docling-layout-heron/model.safetensors
+  dir=portable_tools/models
+https://huggingface.co/docling-project/docling-layout-heron/resolve/main/config.json
+  out=docling-layout-heron/config.json
+  dir=portable_tools/models
+https://huggingface.co/docling-project/docling-layout-heron/resolve/main/preprocessor_config.json
+  out=docling-layout-heron/preprocessor_config.json
+  dir=portable_tools/models
+
+# 7. TableFormerV2 — 210 MB — table structure, for a book whose tables matter
+https://huggingface.co/docling-project/TableFormerV2/resolve/main/model.safetensors
+  out=tableformer-v2/model.safetensors
+  dir=portable_tools/models
+https://huggingface.co/docling-project/TableFormerV2/resolve/main/config.json
+  out=tableformer-v2/config.json
+  dir=portable_tools/models
+https://huggingface.co/docling-project/TableFormerV2/resolve/main/generation_config.json
+  out=tableformer-v2/generation_config.json
+  dir=portable_tools/models
+https://huggingface.co/docling-project/TableFormerV2/resolve/main/tokenizer.json
+  out=tableformer-v2/tokenizer.json
+  dir=portable_tools/models
+https://huggingface.co/docling-project/TableFormerV2/resolve/main/tokenizer_config.json
+  out=tableformer-v2/tokenizer_config.json
+  dir=portable_tools/models
+https://huggingface.co/docling-project/TableFormerV2/resolve/main/special_tokens_map.json
+  out=tableformer-v2/special_tokens_map.json
+  dir=portable_tools/models

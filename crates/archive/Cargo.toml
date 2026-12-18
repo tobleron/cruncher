@@ -1,0 +1,21 @@
+[package]
+name = "archive"
+version.workspace = true
+edition.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+hex = "0.4"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+# `map.yaml` is read here because entry validity counts its `entries` against `chunks/`.
+serde_yaml = "0.9"
+# `asm` turns on the SHA-NI intrinsics where the CPU has them; the software
+# digest is roughly twice the speed of Python's hashlib (OpenSSL SHA-NI) without
+# it, measured in tests/cost_of_verification.rs.
+sha2 = { version = "0.10", features = ["asm"] }
+tar = "0.4"
+thiserror = "2.0"
+xz2 = "0.1"

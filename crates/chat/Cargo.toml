@@ -1,0 +1,31 @@
+[package]
+name = "chat"
+version.workspace = true
+edition.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+# Retrieval scores against the index `crates/search` builds, and reads the entry the
+# chunks and the summaries live in — so the two are path dependencies, not reimplementations.
+archive = { path = "../archive" }
+search = { path = "../search" }
+# The completion transport: the answer path posts the assembled messages to the endpoint
+# (`llm::complete`) and branches on its failure taxonomy, which is `crates/llm`'s.
+llm = { path = "../llm" }
+# The question and the chunk carry sentence-shaped patterns (`chapter 3`, `pages 12-34`,
+# `index`) that are not word classes; `crates/search` hand-rolls only tokenisation.
+regex = "1.13"
+serde = { version = "1.0", features = ["derive"] }
+# `preserve_order` is not cosmetic here: the evidence carries `DOCUMENT METADATA`, `CHAPTER MAP`
+# and `SUMMARY MAP` dumps that Python writes with `json.dumps` over a dict in insertion order,
+# and the prompt was tuned against that text. Without the feature the map is a `BTreeMap` and the
+# keys come out sorted, which is a different prompt.
+serde_json = { version = "1.0", features = ["preserve_order"] }
+# `map.yaml` and `summaries/summary.json` are read, never emitted, by this crate.
+serde_yaml = "0.9"
+hex = "0.4"
+# `hits.json` records a sha256 per hit's evidence, so the digest is part of the port.
+sha2 = { version = "0.10", features = ["asm"] }
+thiserror = "2.0"

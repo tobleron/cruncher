@@ -1,0 +1,382 @@
+/* ChatPane — chat.css
+ *
+ * The chat area: the square window, the checkmark column, message actions and queued prompts.
+ *
+ * Split out of `styles.css` in task 00169 step 0, from the recurring 00001
+ * architecture audit: the file was 1200 lines across 11 concerns and every task
+ * cited it by absolute line number. Every rule below is verbatim from its original
+ * range — no selector moved and no declaration was edited — so the cascade is
+ * preserved by the import order in `main.js`.
+ */
+
+/* ---------- chat area ---------- */
+
+/* ---------- the square chat window (task 00166, geometry chosen 2026-12-12) ---------- */
+/* One box: the square is the chat window, and the composer is inside it, so the two
+     cannot disagree about width or alignment. The square takes the height the area
+     has and derives its width from that — the **largest that fits**, not a fraction
+     of it (chosen 2026-12-12, after the 1/phi size cut the reading measure to
+     423 px; it measures 695 px now). */
+/* The conversation surface is a square, and it takes **1/φ of the square the height
+   allows**: `100cqh / φ` reads the height `.main` actually has (it is a size
+   container), so the shape is derived rather than hard-coded, and `min(100%, …)`
+   lets a narrow viewport have a tall panel instead of an overflowing square.
+   `aspect-ratio` then makes the height follow the width, so the box stays square at
+   every viewport. The checkmark column sits at the window's left edge, so the two
+   are right next to each other, and the window is centred — which is where the air
+   around it comes from. */
+/* Task 00167 (reader, 2026-12-12): the frame is gone — no background, no border, no
+   shadow, no radius. The square still governs the width and the alignment; what is
+   removed is the box around it, because the box was adding clutter without adding
+   organisation. The reading surface is the text and the checkmark column, not a card. */
+.chat-window {
+  /* The largest square that fits is `min(area width, area height)` — and that has to
+     be *stated*, not left to `aspect-ratio`. Letting `aspect-ratio` derive the width
+     from a flex-set height produced 791 × 814: the width was capped by `max-width`
+     while the height stayed put, so the box was a rectangle 23 px off. `100cqh` reads
+     the height `.main` has, `min(100%, …)` takes whichever of the two is smaller, and
+     `aspect-ratio` then holds the shape at both sizes. */
+  flex: 0 1 auto;
+  min-height: 0;
+  min-width: 0;
+  width: min(100%, 100cqh);
+  align-self: center;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  flex-direction: column;
+}
+/* Task 00185 (reader: *"The scrolling slider should be on the right side not overlapping with the
+   block tools"*): the slider gets **its own lane**, and the lane is taken out of the scroll container's
+   padding — not asked of the scrollbar itself.
+
+   **Why padding and not a wider scrollbar.** Chromium on macOS draws an **overlay** slider: zero layout
+   width, floating over whatever is beneath it. Measured, `::-webkit-scrollbar { width: 20px }`,
+   `scrollbar-width: thin` and `scrollbar-gutter: stable` each still leave `offsetWidth - clientWidth` at
+   the border width alone (`/tmp/dc_probe_sb_model.mjs`, six variants, all `lane: 2` on a bordered box), so
+   a lane cannot be *requested* from the scrollbar in this browser — it can only be *reserved* in the box
+   the scrollbar paints over. Padding reserves it in both models: an overlay slider floats over that band,
+   a classic one is laid out in it.
+
+   The cost is recorded rather than hidden: `.chat-column` is `margin: 0 auto`, so reserving on the
+   right moves its centre left of the window's. Measured below. */
+.chat-scroll {
+  flex: 1; overflow-y: auto; min-height: 0;
+  padding-right: var(--scroll-w);
+  /* The slider itself, in the reserved band. Chromium reads the pseudo-elements; Firefox reads these
+     two and ignores the pseudo-elements. Neither can force a lane on its own — the padding does that. */
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-default) transparent;
+}
+.chat-scroll::-webkit-scrollbar { width: var(--scroll-w); }
+.chat-scroll::-webkit-scrollbar-track { background: transparent; }
+/* Task 00204: the inset is **one-sided**. The 3 px stays on the side facing the content — the slider
+   keeps its rounded feet and does not touch the paragraph beside it — and drops on the side facing the
+   window's own edge, so the slider is painted flush against the wall and reads as belonging to the
+   window rather than floating in the middle of the band. Measured on the declared box: the painted
+   thumb is 21 px wide against the window's right edge, where a 3 px inset on both sides in a 12 px lane
+   left 6 px of it, 3 px off the wall and 27 px from the text. */
+.chat-scroll::-webkit-scrollbar-thumb {
+  background: var(--line-default);
+  border: 3px solid transparent;
+  border-right-width: 0;
+  border-radius: var(--radius-md);
+  background-clip: padding-box;
+}
+.chat-scroll::-webkit-scrollbar-thumb:hover { background: var(--fg-hint); background-clip: padding-box; }
+/* `--mark-col` lives on `.chat-column`, not on `.mark-col`: a custom property
+   inherits *down*, not sideways, so a sibling `.block-row` grid track could never
+   read it there. 00166 places the square chat window against this one number.
+   `--tool-gutter` is the same number the padding already used, promoted to a token in
+   00176 so the per-block tools can sit in it and the two cannot disagree. */
+/* Task 00204 (reader: the slider *"is too close to the body of the content … far right closer to the
+   wall"*). The right side carries **two** gutters of the same measure: the first is the one the block
+   tools live in (task 00176, `right: -1 * --tool-gutter`, so they cover no text), and the second is the
+   air between them and the slider's reserved band — `--scroll-w`, the content column's own inset. Both
+   are the token, not a new number. Measured at 1280 × 900 in `split`: the text's right edge moved from
+   **668** to **632** inside the window, the band starts at **680**, and the gap from the text to the
+   band is **48 px** where it was 24. The cost is on the record too: the reading column is 614 px wide
+   against 578, and the text sits 9 px left of the window's centre where it was 9 px right of it. */
+.chat-column {
+  --mark-col: 30px; --tool-gutter: 24px;
+  max-width: 780px; margin: 0 auto;
+  padding: 28px calc(var(--tool-gutter) * 2) 16px var(--tool-gutter);
+}
+
+.hero { text-align: center; padding: 18vh 24px 0; }
+/* task 00156: smaller than the 30px display size it replaces, and there is no slogan
+   line under it, so `.hero p` is gone with the markup that used it. */
+.hero h1 { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; margin: 0; }
+/* task 00193: the opened-book prompting state — the book's title over the
+   question, centred in the pane. A state transition, so it takes §2's
+   `appear` entrance (the dialog family), not the message slide. */
+.book-hero { animation: appear var(--motion-enter) var(--motion-ease); }
+.book-hero-title {
+  margin: 0 0 12px; font-size: 12px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-muted);
+}
+/* task 00215: the level the open is at, under the title. Same token as the title
+   (`--fg-muted`, a static hint line — `styles/study-notes.css:26`) and one token
+   per kind of text (§8); it is separated from the title by weight and case, not by a
+   second colour. Measured over the 24 palettes: 3.44 – 7.06, below AA on 13
+   (`/tmp/dc_231/data/contrast.json`) — the same figure the title already carries. */
+.book-hero-level {
+  margin: 0 0 14px; font-size: 12px; font-weight: 400; color: var(--fg-muted);
+}
+
+/* The message row is a **block**, not a flex line, so the checkmark gutter sits at
+   the same x on every row and the marks form one column (task 00165). The prompt is
+   pushed right by its own margin instead of by `justify-content`, which would move
+   the gutter with it. */
+.msg { margin-bottom: 22px; display: block; }
+.msg.user .user-stack { margin-left: auto; }
+
+/* ---------- the checkmark column (task 00165, UI_Preferences.md §9) ---------- */
+/* One mark per markdown block, aligned to the first line of its own block. The
+   gutter width is a token so 00166 can place the square chat window against it
+   without re-deriving the number. */
+.mark-col {
+  /* sized by the hit target, not the glyph — `--mark-col` is inherited from
+     `.chat-column`, so the grid track and the gutter cannot disagree */
+  width: var(--mark-col);
+  display: flex;
+  justify-content: center;
+  padding-top: 3px;
+}
+.block-row {
+  display: grid;
+  grid-template-columns: var(--mark-col, 30px) minmax(0, 1fr);
+  align-items: start;
+}
+/* Faint at rest, solid on hover or keyboard focus — the rule `.msg-actions`
+   already follows (task 0134), and it matters more per block: a column of marks
+   must not compete with the conversation. */
+.check-btn {
+  width: 22px; height: 22px; padding: 0;
+  border: none; border-radius: 50%;
+  background: transparent;
+  color: var(--fg-muted);
+  opacity: 0.35;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: opacity var(--motion-enter) var(--motion-ease),
+              background var(--motion-enter) var(--motion-ease);
+}
+.block-row:hover .check-btn,
+.check-btn:focus-visible { opacity: 1; background: var(--surface-selected); color: var(--fg-default); }
+/* Pressed is the highlight, and it is a token pair: the mark takes the action
+   surface and the action's own text colour. */
+.check-btn[aria-pressed='true'] {
+  opacity: 1;
+  background: var(--action-primary);
+  color: var(--fg-on-action);
+}
+/* The highlight itself inverts foreground and surface — no new colour, so every
+   palette in the catalogue reads it (UI_Preferences.md §9; the count was 17 when
+   measured, and task 00182 took it to 24). */
+.block-body.marked,
+.bubble-user.marked {
+  background: var(--fg-default);
+  color: var(--surface-page);
+  border-radius: var(--radius-lg);
+}
+.block-body.marked :is(a, code, pre) { color: inherit; }
+.block-body.marked pre { background: transparent; border-color: currentColor; }
+/* Task 00175 (reader: "some text on highlight appears black"). The highlight inverts the
+   pair, so a chip that keeps its own surface lands on the wrong side of it: in the dark
+   palettes the block turns pale and the chip stays dark with dark text (1.01 – 1.20 on
+   every palette), and in the light palette it turns dark and the chip stays light with
+   light text (1.05). The chip takes the **reverse pair** instead — the block's own
+   foreground as its surface and its surface as its text — so it stays a chip, readable in
+   every palette, and still a token pair rather than a new colour (§9). */
+.block-body.marked :not(pre) > code {
+  background: var(--surface-page);
+  color: var(--fg-default);
+}
+.block-body { position: relative; }
+/* The per-block actions, placed by the same rule as the marks and `.msg-actions`.
+   Task 00176 (reader: "vertically stacked on the right side of the block … outside the
+   element not inside it so as NOT to overflow with text"): the two buttons stack **down**
+   the right edge and sit in the column's own gutter — `right: -1 * --tool-gutter` puts
+   them in the 24 px of padding the column already carries, so they cover **no** text
+   instead of the first line's tail. That mirrors `.check-btn`, which has always lived in
+   the gutter on the left: one per block, outside the block's surface, on both sides.
+   They stay anchored to the block's **first** line, the same anchor §9 fixes for the mark
+   column, because a stack running the whole edge would put the second tool at an arbitrary
+   y that moves with the block's length. The reveal and its timings are untouched. */
+.block-tools {
+  position: absolute;
+  top: 0; right: calc(-1 * var(--tool-gutter, 24px));
+  display: flex; flex-direction: column; gap: 4px;
+  opacity: 0;
+  transition: opacity var(--motion-enter) var(--motion-ease);
+}
+.block-row:hover .block-tools,
+.block-tools:focus-within { opacity: 1; }
+.block-tool {
+  width: 22px; height: 22px; padding: 0;
+  border: 1px solid var(--edge-rest);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  color: var(--fg-muted);
+  font-size: 11px; line-height: 1;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+}
+.block-tool:hover { color: var(--fg-default); background: var(--surface-selected); }
+
+/* ---------- message actions (task 0129, re-placed in 0134) ---------- */
+/* Copy / edit / delete sit under the bubble in its own column — never beside it,
+   where they read as misplaced and can collide with the turn above. They rest at
+   reduced opacity and come to full strength on hover or keyboard focus, so a
+   stray pointer move across the gap does not blink them away. The whole block
+   being deleted fades out together before the state settles. */
+.user-stack {
+  max-width: 78%;
+  display: flex; flex-direction: column; align-items: flex-end;
+}
+.msg-actions {
+  display: flex; gap: 4px;
+  margin-top: 5px;
+  opacity: 0.45;
+  transition: opacity var(--motion-enter) var(--motion-ease);
+}
+/* Task 00225: the one line that says an answer did not finish. It is **content, not
+   metadata** (§8) — it takes `--fg-default`, not `--fg-muted` — and it is small and quiet
+   because it qualifies the answer above it rather than competing with it. `.msg-actions`
+   is right-aligned above it, so this sits under it at the column's own left edge. */
+.msg-truncated {
+  margin: 5px 0 0;
+  font-size: 11.5px; color: var(--fg-default);
+}
+.user-stack:hover .msg-actions,
+.user-stack:focus-within .msg-actions,
+.assistant-stack:hover .msg-actions,
+.assistant-stack:focus-within .msg-actions { opacity: 1; }
+.icon-btn {
+  width: 26px; height: 26px; padding: 0;
+  border: 1px solid var(--edge-rest);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  color: var(--fg-muted);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; line-height: 1;
+}
+.icon-btn:hover { color: var(--fg-default); background: var(--surface-selected); }
+/* A cut turn leaves on the signature *exit* duration — the shorter of the two, because the
+   reader has already asked for it to go (task 00164). */
+.msg.leaving {
+  opacity: 0; transform: translateX(18px); margin-bottom: 0;
+  transition: opacity var(--motion-exit) var(--motion-ease),
+              transform var(--motion-exit) var(--motion-ease),
+              margin-bottom var(--motion-exit) var(--motion-ease);
+}
+
+.bubble-user {
+  max-width: 78%;
+  padding: 10px 14px;
+  border-radius: var(--radius-2xl);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--edge-rest);
+  font-size: 14.5px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+/* ---------- queued prompts (task 0133) ---------- */
+/* A prompt sent while a reply streams carries a waiting marker on its bubble and
+   a count above the composer, so nothing looks lost while it waits. */
+.queued-chip {
+  align-self: flex-end;
+  margin-top: 4px;
+  font-size: 11px; font-weight: 550;
+  color: var(--fg-muted);
+  background: var(--surface-muted);
+  border: 1px solid var(--edge-rest);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+.queue-hint {
+  margin: 0 0 6px;
+  font-size: 12px;
+  color: var(--fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The model's reply and its actions share one column, so the copy control sits
+   under the answer by the same rule as the prompt's (task 0136). */
+.assistant-stack {
+  width: 100%;
+  display: flex; flex-direction: column;
+}
+.assistant { width: 100%; font-size: 14.5px; line-height: 1.6; }
+.assistant :first-child { margin-top: 0; }
+.assistant :last-child { margin-bottom: 0; }
+.assistant pre {
+  background: var(--surface-code);
+  border: 1px solid var(--edge-rest);
+  border-radius: var(--radius-lg);
+  padding: 12px 14px;
+  overflow-x: auto;
+  font-size: 12.5px;
+}
+.assistant code { font-size: 0.92em; }
+.assistant :not(pre) > code {
+  background: var(--surface-code);
+  border-radius: var(--radius-md);
+  padding: 1px 5px;
+}
+.assistant table { border-collapse: collapse; font-size: 13px; }
+.assistant th, .assistant td { border: 1px solid var(--line-default); padding: 5px 10px; }
+
+/* Task 00163: the Visual HTML level answers in markup, and `marked` passes raw HTML
+   through, so the assistant body styles the elements a model reaches for — headings,
+   lists, rules, quotes, figures — on the theme's own tokens. The Visual ASCII level
+   arrives as a fenced code block, which `.assistant pre` already carries. */
+.assistant h1, .assistant h2, .assistant h3, .assistant h4 {
+  font-weight: 650; margin: 14px 0 6px; line-height: 1.3;
+}
+.assistant h1 { font-size: 16px; }
+.assistant h2 { font-size: 15px; }
+.assistant h3 { font-size: 14px; }
+.assistant h4 { font-size: 13.5px; }
+.assistant p { margin: 8px 0; }
+.assistant ul, .assistant ol { margin: 8px 0; padding-left: 22px; }
+.assistant li { margin: 3px 0; }
+.assistant hr { border: none; border-top: 1px solid var(--edge-rest); margin: 14px 0; }
+.assistant blockquote {
+  margin: 10px 0; padding: 2px 0 2px 12px;
+  border-left: 3px solid var(--line-default); color: var(--fg-muted);
+}
+.assistant figure { margin: 12px 0; }
+.assistant figcaption { font-size: 11.5px; color: var(--fg-muted); margin-top: 4px; }
+.assistant dl { margin: 8px 0; }
+.assistant dt { font-weight: 600; }
+.assistant dd { margin: 0 0 6px 18px; }
+
+/* Task 00313: the dictionary popup. A double-clicked word's definition,
+   over the word, in the conversation family — no blurred backdrop (that is
+   the menu-bar dialog family's focus, §1), and the signature `appear`
+   entrance the thought bubbles take (§2), so the popover arrives the way
+   the conversation's other pop-ins do. The entry naming it in
+   `UI_Preferences.md` lands with the branch. */
+.dictionary-popover {
+  position: fixed; z-index: 60; width: 340px; max-width: calc(100vw - 16px);
+  max-height: 46vh; overflow: auto;
+  background: var(--surface-raised); color: var(--fg-default);
+  border: 1px solid var(--line-default); border-radius: 10px;
+  box-shadow: var(--shadow-soft); padding: 12px 14px;
+  animation: appear var(--motion-enter) var(--motion-ease);
+}
+.dictionary-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.dictionary-head strong { font-size: 14px; }
+.dictionary-pron { color: var(--fg-muted); font-size: 12px; }
+.dictionary-pos { color: var(--fg-muted); font-size: 12px; font-style: italic; }
+.dictionary-close {
+  margin-left: auto; border: none; background: transparent; cursor: pointer;
+  color: var(--fg-muted); font-size: 15px; line-height: 1; padding: 0 2px;
+}
+.dictionary-block { margin: 6px 0; font-size: 12.5px; line-height: 1.45; }
+.dictionary-block[data-kind='example'] { color: var(--fg-muted); }
+.dictionary-block[data-kind='heading'] { font-weight: 650; }
+.dictionary-miss { margin: 8px 0 2px; color: var(--fg-muted); font-size: 12.5px; }

@@ -1,0 +1,38 @@
+# What graphify does not parse, and why each line is here.
+#
+# The first run over this repository (`graphify extract . --code-only --cargo`, 2026-12-15) found **424
+# code files** and put **6 of the top 12 god nodes** in minified third-party bundles — `xs()` (110 edges),
+# `e()` (58), `cm()` (52), `Yu()` (44), `s()` (37), `o()` (36). They are not this project's code: they are
+# the shipped frontend bundle, and an architectural-hub list that reads them is a list of a library.
+#
+# `AGENTS.md` → *Folder Structure* says `ui/static/` ships the pre-built frontend, so it is tracked and
+# graphify parses it. It is a build product, not a source: `ui/frontend/src` is the source and
+# `frontend/node_modules/` and `target/` are already gitignored.
+
+ui/static/
+
+# The Phase 0 capture set. `tests/fixtures/oracle/` holds the books the parity jobs diff against — 290 MB,
+# gitignored in the bulk — and its `extraction.json` files are data with a code extension, so without this
+# line they are parsed as source and crowd the graph. `--code-only` already skips the PDFs themselves.
+
+tests/fixtures/
+
+# The archive entries. `README.md` → *Archive Entry Format* says every file in an entry is written by a run, so
+# this is derived output — the same category as `tests/fixtures/` above and as `output/*.json`. Measured: 14
+# tracked `map.yaml` files produced **543 nodes, 10.1 % of the graph, 39 nodes from each file**, and the top-12
+# hub list carried `page_numbering` four times (33, 33, 33, 28 edges) — the same key in four different books,
+# read as four different symbols. `graphify query page_numbering` names them: six archive `map.yaml` files, each
+# with its own. `archive/_templates/` is inside the rule too; its `map.yaml` is a skeleton for a new entry and
+# carries no symbols worth a node.
+#
+# `integrity.json` and the `chunks/*.md` in an entry produced nothing — `--code-only` skips markdown, and JSON is
+# not parsed as source here — so the 543 are all YAML.
+
+archive/
+
+# The retired Python reference's caches and the other tool's state, neither of which is this project's code.
+# `.crush/` is the Charm CLI's own SQLite session store (`AGENTS.md` → *Folder Structure*), and
+# `__pycache__` is bytecode.
+
+legacy/scripts/__pycache__/
+.crush/
