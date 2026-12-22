@@ -1,0 +1,190 @@
+chapter	defect	count	sample	kind
+chunks/00000_Front matter.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00000_Front matter.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00000_Front matter.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00001_General Concepts.adoc	capitals	0	the base model carries 1 of it	defect
+chunks/00001_General Concepts.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00001_General Concepts.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00001_General Concepts.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00001_General Concepts.adoc	line_breaks	0	the base model carries 35 of it	no_page_evidence
+chunks/00001_General Concepts.adoc	split_blocks	0	the base model carries 19 of it	no_page_evidence
+chunks/00002_Frame of Reference.adoc	mathematics	0	the base model carries 8 of it	defect
+chunks/00002_Frame of Reference.adoc	captions	0	the base model carries 17 of it	defect
+chunks/00002_Frame of Reference.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00002_Frame of Reference.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00002_Frame of Reference.adoc	bullets	0	the base model carries 8 of it	no_page_evidence
+chunks/00002_Frame of Reference.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00002_Frame of Reference.adoc	line_breaks	0	the base model carries 35 of it	no_page_evidence
+chunks/00003_Kinematics and Dynamics.adoc	captions	0	the base model carries 17 of it	defect
+chunks/00003_Kinematics and Dynamics.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00003_Kinematics and Dynamics.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00003_Kinematics and Dynamics.adoc	bullets	0	the base model carries 8 of it	no_page_evidence
+chunks/00003_Kinematics and Dynamics.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00003_Kinematics and Dynamics.adoc	line_breaks	0	the base model carries 35 of it	no_page_evidence
+chunks/00003_Kinematics and Dynamics.adoc	split_blocks	0	the base model carries 19 of it	no_page_evidence
+chunks/00004_Density and Volume.adoc	captions	0	the base model carries 17 of it	defect
+chunks/00004_Density and Volume.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00004_Density and Volume.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00004_Density and Volume.adoc	bullets	0	the base model carries 8 of it	no_page_evidence
+chunks/00004_Density and Volume.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00004_Density and Volume.adoc	line_breaks	0	the base model carries 35 of it	no_page_evidence
+chunks/00005_Conservation Laws.adoc	captions	0	the base model carries 17 of it	defect
+chunks/00005_Conservation Laws.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00005_Conservation Laws.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00005_Conservation Laws.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00005_Conservation Laws.adoc	line_breaks	0	the base model carries 35 of it	no_page_evidence
+chunks/00006_Centripetal Force.adoc	mathematics	0	the base model carries 8 of it	defect
+chunks/00006_Centripetal Force.adoc	captions	0	the base model carries 17 of it	defect
+chunks/00006_Centripetal Force.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00006_Centripetal Force.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00006_Centripetal Force.adoc	bullets	0	the base model carries 8 of it	no_page_evidence
+chunks/00006_Centripetal Force.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00006_Centripetal Force.adoc	line_breaks	0	the base model carries 35 of it	no_page_evidence
+chunks/00007_Friction.adoc	captions	0	the base model carries 17 of it	defect
+chunks/00007_Friction.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00007_Friction.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00007_Friction.adoc	bullets	0	the base model carries 8 of it	no_page_evidence
+chunks/00007_Friction.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00007_Friction.adoc	line_breaks	0	the base model carries 35 of it	no_page_evidence
+chunks/00007_Friction.adoc	split_blocks	0	the base model carries 19 of it	no_page_evidence
+chunks/00008_Laws of Motion.adoc	captions	0	the base model carries 17 of it	defect
+chunks/00008_Laws of Motion.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00008_Laws of Motion.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00008_Laws of Motion.adoc	bullets	0	the base model carries 8 of it	no_page_evidence
+chunks/00008_Laws of Motion.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00008_Laws of Motion.adoc	line_breaks	0	the base model carries 35 of it	no_page_evidence
+chunks/00009_Projectile Motion.adoc	captions	0	the base model carries 17 of it	defect
+chunks/00009_Projectile Motion.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00009_Projectile Motion.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00009_Projectile Motion.adoc	bullets	0	the base model carries 8 of it	no_page_evidence
+chunks/00009_Projectile Motion.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00009_Projectile Motion.adoc	line_breaks	0	the base model carries 35 of it	no_page_evidence
+chunks/00010_Torque.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00010_Torque.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00010_Torque.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00010_Torque.adoc	line_breaks	0	the base model carries 35 of it	no_page_evidence
+chunks/00011_Fluid Mechanics.adoc	mathematics	0	the base model carries 8 of it	defect
+chunks/00011_Fluid Mechanics.adoc	captions	0	the base model carries 17 of it	defect
+chunks/00011_Fluid Mechanics.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00011_Fluid Mechanics.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00011_Fluid Mechanics.adoc	bullets	0	the base model carries 8 of it	no_page_evidence
+chunks/00011_Fluid Mechanics.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00011_Fluid Mechanics.adoc	line_breaks	0	the base model carries 35 of it	no_page_evidence
+chunks/00012_Aerodynamics.adoc	captions	0	the base model carries 17 of it	defect
+chunks/00012_Aerodynamics.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00012_Aerodynamics.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00012_Aerodynamics.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00012_Aerodynamics.adoc	line_breaks	0	the base model carries 35 of it	no_page_evidence
+chunks/00013_Statics and Equilibrium.adoc	captions	0	the base model carries 17 of it	defect
+chunks/00013_Statics and Equilibrium.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00013_Statics and Equilibrium.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00013_Statics and Equilibrium.adoc	bullets	0	the base model carries 8 of it	no_page_evidence
+chunks/00013_Statics and Equilibrium.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00013_Statics and Equilibrium.adoc	line_breaks	0	the base model carries 35 of it	no_page_evidence
+chunks/00014_Pressure.adoc	captions	0	the base model carries 17 of it	defect
+chunks/00014_Pressure.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00014_Pressure.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00014_Pressure.adoc	bullets	0	the base model carries 8 of it	no_page_evidence
+chunks/00014_Pressure.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00014_Pressure.adoc	line_breaks	0	the base model carries 35 of it	no_page_evidence
+chunks/00015_Elasticity.adoc	captions	0	the base model carries 17 of it	defect
+chunks/00015_Elasticity.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00015_Elasticity.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00015_Elasticity.adoc	bullets	0	the base model carries 8 of it	no_page_evidence
+chunks/00015_Elasticity.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00015_Elasticity.adoc	line_breaks	0	the base model carries 35 of it	no_page_evidence
+chunks/00016_Work and Energy.adoc	capitals	0	the base model carries 1 of it	defect
+chunks/00016_Work and Energy.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00016_Work and Energy.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00016_Work and Energy.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00016_Work and Energy.adoc	line_breaks	0	the base model carries 35 of it	no_page_evidence
+chunks/00016_Work and Energy.adoc	split_blocks	0	the base model carries 19 of it	no_page_evidence
+chunks/00017_Mechanical Advantage and Simple Machines.adoc	superscript	0	the base model carries 3 of it	defect
+chunks/00017_Mechanical Advantage and Simple Machines.adoc	mathematics	0	the base model carries 8 of it	defect
+chunks/00017_Mechanical Advantage and Simple Machines.adoc	captions	0	the base model carries 17 of it	defect
+chunks/00017_Mechanical Advantage and Simple Machines.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00017_Mechanical Advantage and Simple Machines.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00017_Mechanical Advantage and Simple Machines.adoc	bullets	0	the base model carries 8 of it	no_page_evidence
+chunks/00017_Mechanical Advantage and Simple Machines.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00017_Mechanical Advantage and Simple Machines.adoc	line_breaks	0	the base model carries 35 of it	no_page_evidence
+chunks/00018_Energy.adoc	captions	0	the base model carries 17 of it	defect
+chunks/00018_Energy.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00018_Energy.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00018_Energy.adoc	bullets	0	the base model carries 8 of it	no_page_evidence
+chunks/00018_Energy.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00018_Energy.adoc	line_breaks	0	the base model carries 35 of it	no_page_evidence
+chunks/00019_Thermodynamics.adoc	superscript	0	the base model carries 3 of it	defect
+chunks/00019_Thermodynamics.adoc	mathematics	0	the base model carries 8 of it	defect
+chunks/00019_Thermodynamics.adoc	captions	0	the base model carries 17 of it	defect
+chunks/00019_Thermodynamics.adoc	double_space	3	Gay-Lussac also discovered that the ratio in which gases combine to form compounds can be expressed in whole numbers: for instance, water is composed of one part oxygen and two parts hydrogen. In the language of modern science, this would be expressed as a relationship between molecules and atoms: one molecule of water contains one oxygen atom and two hydrogen atoms. In the early nineteenth century, however, scientists had yet to recognize a meaningful distinction between atoms and molecules. Avogadro was the first to achieve an understanding of the difference. Intrigued by the whole-number relationship discovered by Gay-Lussac, Avogadro reasoned that one liter of any gas must contain the same number of particles as a liter of another gas. He further maintained that gas consists of particles—which he called molecules—that in turn consist of one or more smaller particles. In order to discuss the behavior of molecules, it was necessary to establish a large quantity as a basic unit, since molecules themselves are very small. For this purpose, Avogadro established the mole, a unit equal to 6.022137  1023 (more than 600 billion trillion) molecules. The term “mole” can be used in the same way we use the word “dozen.” Just as “a dozen” can refer to twelve cakes or twelve chickens, so “mole” always describes the same number of molecules.	defect
+chunks/00019_Thermodynamics.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00019_Thermodynamics.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00019_Thermodynamics.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00019_Thermodynamics.adoc	line_breaks	0	the base model carries 35 of it	no_page_evidence
+chunks/00020_Structure of Matter.adoc	captions	0	the base model carries 17 of it	defect
+chunks/00020_Structure of Matter.adoc	double_space	1	A unit equal to 6.022137  1023 (more than 600 billion trillion) molecules. Their size makes it impossible to weigh molecules in relatively small quantities; hence the mole facilitates comparisons of mass between substances.	defect
+chunks/00020_Structure of Matter.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00020_Structure of Matter.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00020_Structure of Matter.adoc	bullets	0	the base model carries 8 of it	no_page_evidence
+chunks/00020_Structure of Matter.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00020_Structure of Matter.adoc	line_breaks	0	the base model carries 35 of it	no_page_evidence
+chunks/00021_Thermodynamics.adoc	superscript	0	the base model carries 3 of it	defect
+chunks/00021_Thermodynamics.adoc	mathematics	0	the base model carries 8 of it	defect
+chunks/00021_Thermodynamics.adoc	captions	0	the base model carries 17 of it	defect
+chunks/00021_Thermodynamics.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00021_Thermodynamics.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00021_Thermodynamics.adoc	bullets	0	the base model carries 8 of it	no_page_evidence
+chunks/00021_Thermodynamics.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00021_Thermodynamics.adoc	line_breaks	0	the base model carries 35 of it	no_page_evidence
+chunks/00022_Temperature.adoc	captions	0	the base model carries 17 of it	defect
+chunks/00022_Temperature.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00022_Temperature.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00022_Temperature.adoc	bullets	0	the base model carries 8 of it	no_page_evidence
+chunks/00022_Temperature.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00022_Temperature.adoc	line_breaks	0	the base model carries 35 of it	no_page_evidence
+chunks/00023_Thermal Expansion.adoc	captions	0	the base model carries 17 of it	defect
+chunks/00023_Thermal Expansion.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00023_Thermal Expansion.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00023_Thermal Expansion.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00023_Thermal Expansion.adoc	line_breaks	0	the base model carries 35 of it	no_page_evidence
+chunks/00024_Resonance.adoc	captions	0	the base model carries 17 of it	defect
+chunks/00024_Resonance.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00024_Resonance.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00024_Resonance.adoc	bullets	0	the base model carries 8 of it	no_page_evidence
+chunks/00024_Resonance.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00024_Resonance.adoc	line_breaks	0	the base model carries 35 of it	no_page_evidence
+chunks/00025_Interference.adoc	captions	0	the base model carries 17 of it	defect
+chunks/00025_Interference.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00025_Interference.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00025_Interference.adoc	bullets	0	the base model carries 8 of it	no_page_evidence
+chunks/00025_Interference.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00025_Interference.adoc	line_breaks	0	the base model carries 35 of it	no_page_evidence
+chunks/00026_Diffraction.adoc	superscript	0	the base model carries 3 of it	defect
+chunks/00026_Diffraction.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00026_Diffraction.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00026_Diffraction.adoc	bullets	0	the base model carries 8 of it	no_page_evidence
+chunks/00026_Diffraction.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00026_Diffraction.adoc	line_breaks	0	the base model carries 35 of it	no_page_evidence
+chunks/00027_Doppler Effect.adoc	captions	0	the base model carries 17 of it	defect
+chunks/00027_Doppler Effect.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00027_Doppler Effect.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00027_Doppler Effect.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00027_Doppler Effect.adoc	line_breaks	0	the base model carries 35 of it	no_page_evidence
+chunks/00028_Light and Electromagnetism.adoc	captions	0	the base model carries 17 of it	defect
+chunks/00028_Light and Electromagnetism.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00028_Light and Electromagnetism.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00028_Light and Electromagnetism.adoc	bullets	0	the base model carries 8 of it	no_page_evidence
+chunks/00028_Light and Electromagnetism.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00028_Light and Electromagnetism.adoc	line_breaks	0	the base model carries 35 of it	no_page_evidence
+chunks/00029_Electromagnetic Spectrum.adoc	captions	0	the base model carries 17 of it	defect
+chunks/00029_Electromagnetic Spectrum.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00029_Electromagnetic Spectrum.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00029_Electromagnetic Spectrum.adoc	bullets	0	the base model carries 8 of it	no_page_evidence
+chunks/00029_Electromagnetic Spectrum.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00029_Electromagnetic Spectrum.adoc	line_breaks	0	the base model carries 35 of it	no_page_evidence
+chunks/00030_Light.adoc	captions	0	the base model carries 17 of it	defect
+chunks/00030_Light.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00030_Light.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00030_Light.adoc	bullets	0	the base model carries 8 of it	no_page_evidence
+chunks/00030_Light.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00030_Light.adoc	line_breaks	0	the base model carries 35 of it	no_page_evidence

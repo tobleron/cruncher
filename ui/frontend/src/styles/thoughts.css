@@ -1,0 +1,137 @@
+/* ChatPane — thoughts.css
+ *
+ * The thought bubbles — the reasoning the model emits while it thinks.
+ *
+ * Split out of `styles.css` in task 00169 step 0, from the recurring 00001
+ * architecture audit: the file was 1200 lines across 11 concerns and every task
+ * cited it by absolute line number. Every rule below is verbatim from its original
+ * range — no selector moved and no declaration was edited — so the cascade is
+ * preserved by the import order in `main.js`.
+ */
+
+/* ---------- thought bubbles (task 0125) ---------- */
+.panel-title { font-weight: 650; font-size: 13px; margin: 0; }
+.thought-stack {
+  flex: 1; overflow-y: auto;
+  padding: 4px 12px 12px;
+  display: flex; flex-direction: column;
+  overscroll-behavior: contain;
+}
+/* Bottom anchor (task 0132): the stack sits above the footer and grows upward.
+   `margin-top: auto` on an inner wrapper — not `justify-content: flex-end` on
+   the scroll container, which clips overflow past the top edge. */
+.thought-inner {
+  margin-top: auto;
+  display: flex; flex-direction: column; gap: 6px;
+}
+/* task 00153: the idle stand-in for the reasoning stack — gone once the first bubble
+   carries a title (`Sidebar.svelte`, `waitingForReasoning`). Its blink (2.6 s, so it read as
+   "waiting", not as a spinner) is gone too, by the reader's ask in task 00200. */
+/* task 00187 (reader: *"in the middle of the right side bar … a bit larger and dimmed
+   blinking. After the first thought label comes in it fades"*): centred, larger, dimmer,
+   and leaving on the signature's own exit.
+   - **Centred**, not parked. The stack is bottom-anchored (task 0132) and `margin-top: auto`
+     is what parks the bulb; two auto margins split the free space instead, which is the only
+     way to centre inside a bottom-anchored flex column. `.thought-inner.idle` carries it while
+     the bulb is on screen, and the populated stack keeps its anchor untouched.
+   - **Larger**: 20 px → 32 px. Measured against the bar's own width — the content column is
+     **181 px** at 1280 × 900 and **122 px** at 420 × 800 — so 32 px is 18 – 26 % of it, a
+     signal rather than a row, and still shorter than the 36 px a bubble row takes.
+   - **Dimmer** without breaking the 3:1 floor: `--fg-hint`, the app's own "one step below the
+     muted text beside it" colour (§8). Measured across the 24 palettes against the bar's
+     composited backdrop: `--fg-muted` **4.37 – 8.63**, `--fg-hint` **3.60 – 6.65**, and the
+     next step down (`color-mix(… 70%, transparent)`) falls to **2.79** on `light` and
+     `espresso` — under the floor. `--fg-hint` is the dimmest treatment that clears it
+     everywhere, and the pulse stays on the glow, so the outline holds the whole cycle.
+   - **Leaving** is the signature's exit, not a fade of its own: `.leaving` runs `depart` at
+     `--motion-exit`, the same journey a deleted message and a note bubble take (§2). The
+     pulse keeps its own rhythm — it is a signal, and §2 exempts it. */
+/* task 00200 (reader, five asks, each on the last thing they saw: *"bigger and dimmer and
+   slower animaton"*, *"bigger and dimmer and no animation"*, *"It is still too bright … 20%
+   visible"*, *"too dim barely visible + 7%"*, *"25% bigger and 7% more visible"*). The two
+   figures are the reader's arithmetic on the last shipped state: **56 px × 1.25 = 70 px** and
+   **7 % + 7 % = 14 %**. The dimming lives in the **colour**, not in `opacity`:
+   `depart` animates the wrapper's opacity from 1, so an
+   `opacity` here would snap *brighter* on the first frame of the fade. Both layers inherit
+   it (the light path is `fill="currentColor"`), so there is one number and nothing to argue
+   about.
+   The steps, swept across all 24 palettes against the bar's composited backdrop
+   (`/tmp/dc_probe_bulb_dim_sweep.mjs`, `/tmp/bulb_200.json`): `--fg-hint` (85 %) 3.60 –
+   6.65, 80 % 3.35 – 6.07, 75 % 3.05 – 5.52 (nothing under the floor), 70 % 2.79 – 5.00
+   (`light`, `espresso` under it), 20 % 1.13 – 2.00, **19 % measured in `/tmp/bulb_200.json`**.
+   Under §8's 3:1 non-text floor is allowed here because the bulb is decorative —
+   `aria-hidden` on the glyph and an `sr-only` sentence beside it — so its meaning is textual
+   and 1.4.11 is a guideline, not a requirement. The figure is on the record rather than
+   assumed away. */
+.thought-bulb {
+  display: flex; align-items: center; justify-content: center;
+  padding: 8px 4px; margin: 0;
+  color: color-mix(in srgb, var(--fg-muted) 19%, transparent);
+}
+/* Centring the idle bulb inside the bottom-anchored stack (task 00187). */
+.thought-inner.idle { margin-top: auto; margin-bottom: auto; }
+/* Leaving is the signature's own **exit** family (§2): `depart` at `--motion-exit`,
+   `forwards` so the end state sticks while the row is removed. It is the same journey
+   a deleted message and a note bubble take, so the bulb joins them rather than inventing
+   a fade of its own. Under reduced motion `reduced-motion.css` settles it at `opacity: 0` —
+   with the animation dropped the element would otherwise sit at its resting opacity. */
+.thought-bulb.leaving { animation: depart var(--motion-exit) var(--motion-ease) forwards; }
+/* The light inside the bulb, settled. The blink is gone (task 00200, reader: *"no
+   animation"*): 2.6 s (task 00153), then 4 s, then nothing, and `@keyframes bulb-pulse` went
+   with it. Both layers stay (task 00153) — the outline carries the shape, this one the light
+   — and both are still, at the opacity the reduced-motion path already used, so neither
+   reader sees a pulse.
+   The **departure** is untouched: `.thought-bulb.leaving` is the signature's exit, not a
+   signal, and §2 fixes it as shorter than the arrival. */
+.thought-bulb .bulb-glow { animation: none; opacity: 1; }
+/* in the accessibility tree, out of the layout (task 00153) */
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.thought-bar {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--edge-rest);
+  border-radius: var(--radius-md);
+  background: var(--surface-muted);
+  color: var(--fg-default);
+  font-size: 12.5px; font-weight: 550; text-align: left;
+  /* a new bubble rises in as it lands at the bottom of the stack — the app's signature
+     entrance, `appear` (task 00164) */
+  animation: appear var(--motion-enter) var(--motion-ease);
+}
+.thought-bar:hover { background: var(--surface-selected); }
+/* Task 00199: a bubble whose turn was cut leaves on the signature's **exit**, the same
+   journey a cut message (`.msg.leaving`) and a note bubble take (§2, *Disappearing
+   things*) — `forwards`, so the end state holds while the row is removed. */
+.thought-bar.leaving { animation: depart var(--motion-exit) var(--motion-ease) forwards; }
+.thought-bar.open { background: var(--surface-raised); box-shadow: var(--shadow-soft); }
+/* Titles wrap onto further rows instead of being cropped (2026-12-11 pass). Task 00194
+   measured the crop: at the compact width the title column is **58 px** inside a 97 px bar,
+   and the longest stored label (45 characters) needed **103 px** — `clipped: true`. The wrap
+   was in place and the row was still too short for it, so the row takes the height it asks
+   for: no `max-height`, no `text-overflow`, no clipped `overflow` on the title, and the bar
+   grows with it. The 2026-12-11 pass bounded the *label*; this bounds the *row*. */
+.thought-title { flex: 1; overflow-wrap: anywhere; min-width: 0; align-self: stretch; }
+/* The bar is a flex row whose items are centred, so a title that wraps to several rows is
+   measured against a single line's height. `align-items: flex-start` lets the row take the
+   height the title needs, and the caret keeps its own alignment. */
+.thought-bar { align-items: flex-start; }
+.thought-bar .chev { margin-top: 2px; }
+/* task 0144: the in-flight state reads as pending, not as a finished title */
+.thought-title.pending { color: var(--fg-muted); font-weight: 500; font-style: italic; }
+.thought-bar .chev { font-size: 10px; color: var(--fg-muted); transition: transform var(--motion-exit) var(--motion-ease); }
+.thought-bar.open .chev { transform: rotate(90deg); }
+.thought-body {
+  padding: 10px 14px;
+  border: 1px solid var(--edge-rest);
+  border-top: none;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  margin-top: -6px;
+  background: var(--surface-raised);
+  font-size: 12.5px; line-height: 1.6; color: var(--fg-muted);
+  white-space: pre-wrap;
+  max-height: 260px; overflow-y: auto;
+}

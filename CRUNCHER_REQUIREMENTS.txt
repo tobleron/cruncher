@@ -1,0 +1,439 @@
+CRUNCHER REQUIREMENTS — instructions for agentic operation
+========================================================
+
+Plain instructions, not prose. AGENTS.md describes the project; this file is what an
+agent working in it has to obey.
+
+**Why the name is CRUNCHER_**: the bare one is taken. `requirements.txt` is the pip
+pin list (task 00112) and this filesystem is case-insensitive, so a file named
+`REQUIREMENTS.txt` resolves to that one and overwrites it. The reader chose
+`CRUNCHER_REQUIREMENTS.txt`, 2026-12-18.
+
+
+1. THE MODEL THE APP RUNS ON
+----------------------------
+
+Minimum: 64k tokens of context.
+Preferable: 128k tokens or more.
+
+The arithmetic uses the FLOOR, never the preferred figure. A run sized for 128k is a
+run that overflows a machine offering 64k. Where a budget is computed, compute it on
+64k.
+
+Reader, 2026-12-18: "write in AGENTS.md that the cruncher app asks for minimum
+requirement of 64k ctx model and 128k ctx or more preferable. The math will be made
+on the floor number for inner context."
+
+The model is **Gemma-4-E4B-Q6_K_P**, unified 2026-12-19 — the reader: "The Gemma4 will
+be the main model from now on and with its new vision capability recently added it will
+be used for all sort of tasks as the default that any user of cruncher will use … it is
+small, it is fast, and it is accurate and it has vision and the ctx is not bad up to
+128k. So unify please." It is **resolved from the endpoint, not named**: the web relay
+already does that (`first_model_id` in ui/src/provider.rs) and the pipeline's default
+string was `granite`, which a single-model server answers with whatever it holds. The
+floor rule above stands — 128k is the preferable figure and never the one the arithmetic
+uses.
+
+**Budgeting is conscious, not merely floored** (reader, 2026-12-19): "Cruncher is designed
+to be used by everyone and not everyone will have high vram, so what I meant is that you
+include in your budgeting plans of what the llm will consume the worst case budget scenario
+being 64k ctx, less than that compaction will hit too early and it is a very tight budget to
+work with for large books. But what I meant is that budgeting should be very conscious on how
+to optimize context window usage while still remaining with accurate answers."
+
+**The window is the one the user connected to** (reader, 2026-12-19, answering which of the two
+rules governs): the budget is computed on the connected model's window when it is known and is
+at least this floor, and on the floor when it is not — so a machine offering 128k is used to
+its full window, one offering less still gets the floor's arithmetic, and nothing overflows.
+The window is **read from the endpoint rather than assumed**. (`00349`, question 1.)
+
+**The configuration is an external file, and the model is resolved from the endpoint**
+(reader, 2026-12-19: *"The model configuration for cruncher should actually be an
+external configuration file not based on a source file like it is now."*). The split is
+settings against contract: the base URL, the model override, the timeouts and the paths
+move out of the source, because they differ per machine and a source default needs a
+rebuild to change; the ranking constants, the artefact formats and the marks the writer
+emits stay, because a user changing them breaks reproducibility. The precedence is a flag,
+then the environment variable, then the file, then **resolution from the endpoint**, then
+the floor default — so the file holds an override and not the model's identity
+(`00357`). **The gap is closed, 2026-12-21** — the reader: *"If the gemma model is functioning
+well on all aspects, we need to re-instate it as default model for cruncher since we have
+modifed that in documents yesterday."* The pipeline resolves the model from `/v1/models`
+(`resolve_model` in `crates/llm/src/lib.rs`), measured on this machine returning
+**Gemma-4-E4B-Q6_K_P** where the source default had said `granite`. `Gemma-4-E4B-Q6_K_P` is the
+**floor** and is used only where nothing answers; the external configuration file is still not
+built, so the flag and the environment are the two rungs above resolution today.
+
+
+2. TWO RETRIEVAL BOUNDS, AND THEY ARE NOT MODEL LIMITS
+------------------------------------------------------
+
+DATA_CRUNCHER_LLM_MAX_CHAT_CHARS   120 000   the whole-chapter allowance
+DATA_CRUNCHER_CHUNK_TRIM_CHARS       8 000   the retrieval trim bound (task 00218)
+
+Both are retrieval bounds. The model's own context is a separate and larger number,
+so a paragraph over the trim bound is cut at the sentence ends the page prints and
+not at a character count (crates/chunk/src/sentences.rs, task 00339 round 4).
+
+**Which path each bound governs** (reader, 2026-12-19): the concept graph **replaces both**
+on its own path (`00351`, `00343` round 5). The depth of a question — measured as the count of
+key concept points, chunks and topics its answer needs, decided by the model through that
+measurable technique — sets both how far the graph is traversed and how long the answer may
+run, and the output floor sits above the model's reasoning as well as above the shortest
+complete sentence. The two below keep governing the keyword path (`00237`'s tiers) until that
+path is retired, and the app's search route still reads the index.
+
+Measured on this book: the longest paragraph 16 712 -> 2 992 characters, paragraphs
+over 3 000: 50 -> 0. 16 712 characters is about 4 000 tokens, inside a 64k window —
+the bound that bites is retrieval, not context.
+
+
+3. RUNNING THE PIPELINE
+-----------------------
+
+Build before running: cargo build --release, then target/release/crunch. Any change
+under crates/ needs a rebuild before --chunk or --assess-entry.
+
+Export BOTH variables in the SAME shell call:
+
+    DATA_CRUNCHER_PDFIUM=/private/tmp/cruncher-00249-pdfium/lib/libpdfium.dylib
+    DATA_CRUNCHER_LAYOUT_MODEL=portable_tools/models/inference.onnx
+
+A machine with no Pdfium bound is told which variable would have prevented it and
+STOPS (task 00282). Nothing falls into the Python reference by itself; it is reached
+only by DATA_CRUNCHER_EXTRACTION_ENGINE=python.
+
+    DATA_CRUNCHER_WORDLIST=dictionary/wordlist-current.txt
+
+Optional, and it is the only one that changes nothing when unset (task 00383). It
+names the word list the page's own break byte is resolved against: the page prints a
+break mark in place of a newline, and the two halves are one word or two depending on
+the book — `measure|ments` is `measurements` and `attorney|general` is two words. The
+book cannot answer that about itself, so the list sits outside it. Measured over the
+four books: 396 pairs kept apart, 7 482 kept joined. Unset, the break byte is dropped
+exactly as the pipeline has always dropped it.
+
+    DATA_CRUNCHER_OCR_ENGINE=tesseract
+    DATA_CRUNCHER_EXTRACTION_ENGINE=python
+
+Both name a non-Rust engine and are reached only by naming them; nothing defers to
+either automatically (00284, 00282).
+
+Flag order: `crunch --chunk FILE --output DIR`. The flags precede the positional
+file — `crunch FILE --chunk --output DIR` errors with "File not found: --output".
+
+Bare entry name, not a path: --build-index, --verify-archive, --verify-checksum,
+--assess-entry, --summarize-entry.
+
+Tests: cargo test --workspace --no-fail-fast. Lint: cargo clippy --locked
+--workspace --all-targets -- -D warnings, at BOTH roots — the workspace and ui/.
+
+
+4. THE TWO EDITIONS, AND WHICH IS WHICH
+---------------------------------------
+
+chunks/*.adoc   one file per chapter, for the READER. Never handed to a model.
+llm/*.md        one file per topic, for the LLM. This is what retrieval reads.
+
+They are the same blocks rendered twice (crates/chunk/src/llm.rs), neither a parse of
+the other, so they cannot disagree about what the book says. Measure both at the
+close: DATA_CRUNCHER_CHUNK_EDITION=adoc for the canonical copy and the default for
+the derived one. The AsciiDoc copy is **canonical**: every other format is converted
+from it (reader, 2026-12-19: "it will be used as the cannonical format from which all
+formats will be converted, to pdf, to epub, to markdown, to any format").
+
+**The rule the two copies are held to** (reader, 2026-12-19): "the words must be the
+same but the layout only typically be the same in some aspects if it changes meaning."
+So the words are identical and the layout is preserved **where it carries meaning**. In
+the AsciiDoc, preserved: bold, italics, underline, superscript, capitals and small
+letters, equations, indentation, bullets and numbered points, the exact wording of
+English and of non-English words, tables, images, captions, footers, the title and
+chapter names the original author chose, and where a paragraph begins and ends — never
+split. Permitted differences in the markdown: an image is carried as the vision model's
+description of it, plus the original author's caption.
+
+Measured, not assumed. On *Science of Everyday Things* the two copies are **3 048**
+characters apart (1 212 067 against 1 209 019) and the assembled books **540** words
+apart, with **27** of **31** chapters differing — against the standing claim of "the same
+text character for character, 1 197 323 on both sides, identical to the last character"
+(README.md, AGENTS.md, 00336), which no population reproduces. The gap is a defect, and a
+disagreement between the copies is resolved **by vision against the original page**:
+"when the gemma vision capability is used to see the original book page, and see the
+suggested change, if the context is in favour of the new word, then it is used."
+
+Length is not a defect. A chapter stays whole whatever its length; the paragraphs
+inside it are broken at their own sentences (reader, 2026-12-18: "fix all defects in
+asciidoc and/or markdown regardless of the length").
+
+
+4a. THE GUARANTEE THE RESTORATION IS HELD TO (the reader's round, 2026-12-21)
+-----------------------------------------------------------------------------
+
+The reader's own list, and it is the list the work is checked against: the meaning of the
+author's book is preserved, and so is everything the author meant by it — indentation,
+capitals, bullets, numbered points, symbols written deliberately, question marks,
+detailed mathematics, line breaks, and a block of related information kept together
+however many columns or pages the author spread it over; bold, italics, underline,
+struck-through, superscript, headings, titles, sub-titles, links, images, captions; and
+the words themselves, accurate in English and left as written in any other language the
+author chose (deja vu stays deja vu).
+
+**The reference is `docs/base_book.adoc`.** It is the base model of what an assembled book
+looks like, and every check counts a chapter against what that file carries.
+
+**A check runs after every write** (reader, 2026-12-21: *"Yes, 1."*, with the addition
+*"make sure to include design beautification measures and making the formatting look
+pretty without losing original meaning (such as proper spacing etc.)"*). So the check has
+two halves and both are measured per chapter: the guarantee's own list, counted against
+the base model's set, and the presentation — spacing between blocks, no double space
+inside a line, no trailing whitespace, indentation kept where the author indented.
+
+**A shortfall is a named defect row and not a percentage** (reader: *"It should be a named
+defect"*). Every check writes a row naming the defect, the chapter it was found in and its
+count, so the residue can be read against the page that printed it.
+
+**The decoration flag is read now** (reader, 2026-12-21: read the page's own underline and
+strike-through). The page's span carries size, bold, italic and raised and carries neither
+decoration, so the leg adds both and the writer emits a mark for each.
+
+**The words are spell-checked, and the rule is the reader's** (2026-12-21): a misspelling is
+corrected **only where the word is in the document's own language**; a word in another
+language is left as written; a word that is slang and not a misspelling (*hodl* for hold) is
+considered and not corrected. The source is **the machine's dictionaries plus Wiktionary**,
+collapsed into **one flat word list** — **768 249** words, **9.0 MB**, built in **3.4 s** —
+and the check reads that file, never the **5.4 GB** of source JSON. A word no dictionary
+knows is **left as printed and named in a row**, with a model pass over the blind spot to
+be tested (reader: *"Left as printed but we need to test if a model pass … would help"*).
+
+Measured on the same **70** chapters of the three books (**21 664** distinct words): every
+machine dictionary together **78.0%**, the machine set plus Wiktionary **82.3%**, Wiktionary
+alone **65.7%**, and the single biggest file — Open English WordNet, **220 996** headwords —
+**63.5%**. **The biggest file is not the best list**: it carries headwords only, so against
+it every plural reads as a misspelling (*waves*, *molecules*, *states*). The learner
+dictionaries carry inflected forms and score higher with a third of the words.
+
+
+5. WHAT AN AGENT MUST NOT DO
+----------------------------
+
+Stage explicit paths. Never `git add -A` — a second session shares this working tree
+and .claude/worktrees/ would be staged whole.
+
+One agent per task on a local model; sub-agents run one at a time, in sequence. The
+cap is hook-enforced.
+
+Download nothing without the reader's yes. A model or a large asset waits for it.
+
+One model resident at a time. The endpoint is a single slot.
+
+Do not re-run a model leg after every rule. The reader, 2026-12-22, took the rules first
+and the model once per round. Measured the same day: the deterministic legs run in
+**0.1 s** a book, and the model legs cost **36 s** on the poetry book (**8** lines),
+**1.54 h** on Icke (**51** lines) and **2.20 h** on the physics book (**246** lines) — a
+ratio of about ten thousand to one. A rule's effect is visible in the defect counts,
+which cost nothing, so a rule is iterated there; the model reads the finished chapters
+once at the round close, so nothing is dropped and only the timing moves. A repair taken
+before the rule that changed it is stale until the close, and the report names it.
+
+Do not ask the model for an answer the entry already holds. A leg's answer is computed
+once and read back, keyed on the line and the model — the rule `00335` step 3 already
+applies to the picture readings, and the reason is the archive's own: an identical file
+processed twice produces an identical entry, which a leg that drifts between runs breaks.
+
+Models live under portable_tools/models/ inside the project directory, and are gitignored.
+
+Commit before and after a task. Subject: `<type>: <what changed> (<task-id>)`. The
+body says why. Write the message to a file and commit with `git commit -F`.
+
+Cite a task by filename, not by bare number, whenever the number is shared.
+
+Report every finished unit to the terminal in a few lines: what changed, what was
+measured, what is next. A failure is reported with its output. A number is reported
+as measured and not rounded into a claim.
+
+
+6. THE REFERENCE IMPLEMENTATION IS FROZEN
+-----------------------------------------
+
+`legacy/scripts/` is the **comparison**, not the transport. The reader, 2026-12-19:
+freeze it — parity answered its question (the PDF engine is chosen), and keeping it live
+means every change is measured against a second implementation nobody reads. The parity
+jobs keep running against it, and nothing in the product reaches it except
+`DATA_CRUNCHER_EXTRACTION_ENGINE=python`; the OCR leg only under
+`DATA_CRUNCHER_OCR_ENGINE=tesseract`, because the earlier figures were taken with it.
+
+The pipeline is Rust end to end, and **a comment that says otherwise is stale**: the
+summariser's model call is made in `crates/summarize/src/run.rs` through `crates/llm`,
+not over `urlopen` from Python.
+
+
+7. THE CYCLE, AND THE GATE THAT STOPS IT
+----------------------------------------
+
+**The problem, in the reader's words** (2026-12-22): preserve the meaning of the original author's
+book exactly, and produce a clean AsciiDoc edition that can later be converted to any other format
+neatly. What the author meant by the book is **§4a's list** and is not repeated here — the two would
+drift the first time one was extended — and the departures counted below are symptoms of that problem
+and not its statement.
+
+**The scope.** Every restored book. Out of the run: the model pass, other output formats, the app and
+the web interface, and any book not already cut.
+
+**What yields first.** Accuracy above all — the tie-break in `AGENTS.md` — then the look, then the
+run's time (reader, 2026-12-22). A long run is accepted rather than traded.
+
+The reader's cycle, with the rule that decides when the model runs. The cycle is **one sentence**
+(reader, 2026-12-22, replacing the seven-step wording it was first written in):
+
+**Take `docs/base_book.adoc` as the standard, find every place a restored book departs from
+it, fix each departure with a deterministic rule, re-cut and re-assemble every book, measure
+the result against that same standard, and repeat until what remains can only be fixed by a
+model pass.**
+
+**A model pass is the last resort and not the first.** A defect goes to the model only when no
+rule can reach it, and the task says so rather than absorbing it — which is the second half of
+the sentence above and the reason the gate below is measured rather than felt.
+
+**The bottleneck is the task files running out** (reader, 2026-12-22): every rule tried and rejected is
+written in its own task file, so the stop is that list exhausting and nothing new is written to carry
+it. **A defect is finished when nothing new can be tried on it, and not when its first rule was
+rejected** (reader, 2026-12-22, against the recommendation): the list grows while the run works, so the
+finish keeps moving, and the cost as stated to the reader is that the run does not stop at the first
+rejection. The list is per defect, so exhaustion is judged per defect and not per book.
+
+**The re-cut and the assembly are cheap, and measured** (2026-12-22): **0 s** and **0 s** on the 33-page
+poetry book, **0 s** and **0 s** on the 100-page encyclopedia, and **0 s** and **2 s** on the physics
+book — the largest of the four, and the one the independent review named as unmeasured. So the expensive
+part of the cycle is the rule work and the model passes, and not the step the cycle repeats after every
+rule, and the figure now covers three of the four books.
+
+**The gate is the books clean, and not the defect classes at zero** (reader, 2026-12-22). The two are
+not the same, and the difference decides when a model pass is ever reached: a class can sit at zero
+while the page still carries a **10 765**-character line.
+
+**A clean book is what the reader named** (2026-12-22): *"no defects and with proper spacing as close
+as it can get to the base model under docs"* — which describes how a title, a subtitle or a
+sub-heading, lists, tables, figures and footnotes are written, a single line of spacing between
+paragraphs, and proper indentation.
+
+**The base model is improved before the run measures**, from `Complete_AsciiDoc.adoc` — **453 lines,
+7 716 bytes**, in `~/Documents` and outside the repository (reader, 2026-12-22). One finished standard, so
+every count is taken against it once and none of them is measured against a standard that later moves; the
+cost as stated to the reader is that the cleanup begins later. It covers tables, images, quotes, captions,
+the contents, verse and listings. **The line mark stays** (reader, 2026-12-22) although the reference file
+carries none — it is AsciiDoc's own, and the reader's own list in §4a counts line breaks the author wrote
+deliberately — so the standard gains a line for it rather than the poetry edition's **623** verse rows
+losing their shape. Those rows and the two `|` titles are written by `crates/chunk/src/lines.rs`.
+
+**The poetry is read off the page and not off its words** (reader, 2026-12-22). The reader chose
+**punctuation and geometry** from three offered signals, and the reader's own example is the mark: *"if we
+are reading a holy bible Psalms ebook, it will be very clear that there is a comma before the line ends,
+making deterministic poetry, hymns etc. detectable to some extent right?"* — and the answer is yes, and the
+punctuation is the stronger half of the two, because prose does not put a mark at the end of a printed line
+as a rule; it runs out to the measure and stops mid-thought with nothing there. `crates/chunk/src/verse.rs`
+reads the last character of a line, whether a line is set in capitals, and how long a line is, and **no word,
+no vocabulary and no language**. The mark **stays** on the runs that are not verse (reader, 2026-12-22), so
+the reading decides the form and not whether the lines are held.
+
+**The reader's challenge on words, 2026-12-22:** *"Are you putting word based signals to determine poetry?
+This is going the wrong direction. What if some books have poetry but do not have the same words?"* The
+answer to the first half is that there are none, and `DATA_CRUNCHER_WORDLIST` is read by the spelling leg
+and by the extraction engines and by neither of those does this rule pass through. The part of the challenge
+that is real is the **numbers**, since two thresholds were fitted while looking at the one poetry book in the
+set — which is why the threshold was taken over all four books and not over one. The closed-share
+distribution is **bimodal with an empty band between 60% and 70%**, no run on any book lands in it, and every
+run at 70% and above on all four books is Rumi verse by eye, so the boundary sits between the two and **70%**
+is the side of it that costs nothing outside the poetry book: **14** verses where **4** were written before,
+and **0** on the three that are not poetry. At **60%** one run comes through on the physics book and at
+**50%** the mark is back on prose. `00389` carries the band table.
+
+**Verse is written as a verse block with stanza gaps** (reader, 2026-12-22): `[verse]` with `____`
+delimiters in AsciiDoc and hard line breaks in the derived copy, blank lines between stanzas.
+
+**The base model's scope is everything a book could carry** (reader, 2026-12-22, against the
+recommendation of the elements an ebook needs). The cost as stated to the reader is that the model grows
+past a compact checklist, and the benefit is that every element a detector can reach has a finished form
+to be measured against. Measured: **363 lines / 7 716 bytes → 411 lines / 11 632 bytes**, blocks
+**145 → 153**, and the build's two warnings unchanged. It now carries a psalm and a numbered hymn in the
+verse form, the same words set as prose beside them as the control, and a reused footnote in the reference
+file's documented form.
+
+**The gate reads the assembled book, measured through its chapters** (reader, 2026-12-22): the reader
+receives the book and §4a counts a chapter, so the chapter is the unit and the book is the artefact, and
+both are counted — because a book can pass while its chapters fail.
+
+`00371`'s pass bar counts the classes and its handoff gate holds before the chunks go to the editorial
+pass; the books clean is the outcome those counts serve. Measured 2026-12-22 on the whole physics book,
+the deterministic legs
+run in **under 20 s** and leave work behind: `--check-entry` in **0.59 s** reports **235 named
+defects, 233 of them absences** on the physics book, every row counting zero — the base model's elements a
+chapter does not carry. **The figure moves under a re-cut**: the same check on the same binary read
+**208** before one re-cut and **235** after it, **+27**, and the check reads only what the re-cut writes,
+so the movement is the re-cut's — the measurement behind taking the count after every rule rather than once
+at the end. **Excluding the two `00380` measured as not the books' defects** — `underline` **31** rows and
+`line_through` **31**, **62** of them — the figure the run compares against is **173 named defects,
+171 of them absences**. `00380` has measured that no page of any of the three books **measured that day**
+prints underline, strike-out, squiggly or highlight, so those are not the books' defects — the run
+itself is the four books named above, and the three are the measurement's own set. `--spelling-
+entry` in **17.3 s** holds **282** words apart and marks **9**. `--layout-entry` in **0.95 s**
+closes **55** marks and splits **439** paragraphs.
+
+So the classes the check counts are at zero, and the residual is the spelling leg's: **282** held
+apart on one book, **49** run-together pairs across all four (`00383`), and **991** distinct words
+in no form within two edits with **555** on the physics book (`00381`, shaped and not run). None
+of those is at zero, so the model passes run that day were early and the reader's rule holds:
+**no model pass until a bottleneck.**
+
+**Success is the count and the reader's eyes, together** (reader, 2026-12-22). The count is of the
+elements §4a lists that a chapter does not carry, and it **excludes the ones `00380` measured as not the
+books' defects** — underline, strike-out, squiggly and highlight — so the measure does not count an item
+the check has already excluded. It is re-taken after every rule, **on all four books** — **0.59 s** per
+book for the check — because it is the only repeatable half and a rule can undo an earlier fix on a book
+that was not re-measured. The reader
+looks at the book **only at the end**, against the recommendation, and the cost as stated to them is
+that a rule which made the book worse is caught only at the end, by which time the run has moved on
+and the cause is harder to find.
+
+**A table is represented as a table** (reader, 2026-12-22). The layout model already says where they
+are: measured over the encyclopedia's first 30 pages, **`table` is one of its own labels — 9
+regions**, from `portable_tools/models/inference.onnx` (**136 832 715 bytes**), wired in Rust. **No leg
+routes the label** — `crates/chunk/src/regions.rs` carries `ROUTER_FURNITURE` and `HEAD_LABELS` and
+neither names `table`, so the region falls through to text, which is why a trade table arrives as one
+long line.
+
+**An absence is a defect only where the original page carried the element** (reader, 2026-12-22, choosing
+*close the absences* from three offered next steps). The base model is a showcase and carries every element, so a
+book with no mathematics reports an absence of mathematics — measured, **862 of the 871** rows the check reported
+were absences and only **9** were named. `crates/editorial/src/page_side.rs` reads what each page carries and the
+check turns an absence into one of two kinds: **an element the page answers and the chapter's pages do not carry is a
+defect**, **an element the page answers and its pages do not carry it either is settled and writes no row**, and **an
+element the page contract carries no mark for is held open** as `no_page_evidence`, because a chapter with no picture
+because the book has none and a chapter with none because a leg dropped one are different facts.
+
+**Twelve elements have a page-side answer and eight do not.** The page carries `bold`, `italic` and `raised` per
+span, its own image objects, its indentation fragments, and the layout model's region labels — `doc_title`,
+`paragraph_title`, `figure_title`, `display_formula`, `inline_formula` — plus the symbols and capitals its text
+prints. **`underline`, `line_through`, `bullets`, `numbered_points`, `links`, `question_marks`, `line_breaks` and
+`split_blocks` have no mark in the contract and no label in the model's set**, which is the same finding `00380`
+reached by reading **572** pages and finding **0** annotation marks (`00382`).
+
+**Measured on the four books, pages carrying each element:** bold **6 / 91 / 0 / 11** of 33 / 107 / 100 / 365,
+italics **7 / 6 / 0 / 216**, superscript **1 / 1 / 92 / 96**, and `figure_title` **0 / 3 / 24 / 64**. *Who Really
+Rules the World* carries bold on **91 of 107** pages, so its chapters that lack it are real losses, and the
+encyclopedia carries none, so its absence is settled — which is why the reading is per page and not per book.
+
+**What proof never touches** (reader, 2026-12-22): the archived originals, the dated session notes, the
+internet quota, and the model's single slot.
+
+**And the model is not a shortcut, because it is not a reliable fixer.** On Britannica page 14
+it read Constantine's dates as **1772–1851** where the page prints **1779–1831** — wrong on both,
+and the sentence garbled; the reader's own vision read both right. So a model reading is the
+check against the book and never the other way round, and a defect that a rule can reach is
+fixed by the rule even where the model would also have answered.
+
+**What the model is for, once the gate opens.** It reads what no rule can reach: the page's own
+copy of a line, a picture, and the meaning a typeset page carries. Measured 2026-12-22, the
+questions the model was asked on the poetry book came back **6 of 9** as *"the answer left the
+line as it was"* — the rule had raised lines the page prints legitimately. That is the rule being
+imprecise, not the model failing, and it is the reason the gate is on the defect counts and not
+on the work feeling finished.

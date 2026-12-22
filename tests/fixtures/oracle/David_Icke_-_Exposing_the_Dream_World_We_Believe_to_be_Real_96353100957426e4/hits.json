@@ -1,0 +1,811 @@
+[
+ {
+  "question": "What is the table of contents of this book?",
+  "results": [
+   {
+    "file": "chunk_001_Front matter.md",
+    "chapter": "Front matter",
+    "page_range": [
+     1,
+     6
+    ],
+    "score": 12.605213097589928,
+    "content_sha256": "9e1e10b4ff182a3cfbcd4723a97b90289fa9f18515d3e7e515fb20b9028d35e0"
+   }
+  ]
+ },
+ {
+  "question": "How many chapters does this book have and what are their page ranges?",
+  "results": [
+   {
+    "file": "chunk_003_CHAPTER TWO.md",
+    "chapter": "Chapter 2",
+    "page_range": [
+     27,
+     40
+    ],
+    "score": 19.976161106586197,
+    "content_sha256": "913bcbb5e40b49931912acc582089ce9f29fb3468c2e0d2c3eccd3211909949f"
+   },
+   {
+    "file": "chunk_002_CHAPTER ONE.md",
+    "chapter": "Chapter 1",
+    "page_range": [
+     7,
+     26
+    ],
+    "score": 18.827876074365406,
+    "content_sha256": "b2efb93ae044f31477819a8383340bddac73f4263e63639c747887c0cd00d6a8"
+   },
+   {
+    "file": "chunk_010_CHAPTER NINE.md",
+    "chapter": "Chapter 9",
+    "page_range": [
+     187,
+     205
+    ],
+    "score": 14.219487973591146,
+    "content_sha256": "defcf3ff47e21bd9d9a63a6d55b99b858840a4ee850da2e35a02f57deeea8883"
+   },
+   {
+    "file": "chunk_007_CHAPTER SIX.md",
+    "chapter": "Chapter 6",
+    "page_range": [
+     131,
+     154
+    ],
+    "score": 14.124491058418005,
+    "content_sha256": "b6015bd984130c2d4740254a3d3e54b5e907d3919972bc3c3fe768413c2c7ae3"
+   },
+   {
+    "file": "chunk_012_Appendix I Human DNA is a Biological Internet.md",
+    "chapter": "Appendix I Human DNA is a Biological Internet,",
+    "page_range": [
+     221,
+     226
+    ],
+    "score": 14.016209474236627,
+    "content_sha256": "38e75c66528eea77e5447f9dcfe2837b1f691fe843b71409a6dd233e4feab7ce"
+   }
+  ]
+ },
+ {
+  "question": "Who or what rules the world?",
+  "results": [
+   {
+    "file": "chunk_008_CHAPTER SEVEN.md",
+    "chapter": "Chapter 7",
+    "page_range": [
+     155,
+     166
+    ],
+    "score": 9.742985240045273,
+    "content_sha256": "68c2d37f9d44eb3493d581e0a18c791b62467479d45cf650faee4d6d93fdb171"
+   },
+   {
+    "file": "chunk_011_CHAPTER TEN.md",
+    "chapter": "Chapter 10",
+    "page_range": [
+     206,
+     220
+    ],
+    "score": 9.070614345330519,
+    "content_sha256": "cb38cef5bce20cb6807386b7ce02e38c74e7195f80aacd6df5ed5274728fb9e8"
+   },
+   {
+    "file": "chunk_012_Appendix I Human DNA is a Biological Internet.md",
+    "chapter": "Appendix I Human DNA is a Biological Internet,",
+    "page_range": [
+     221,
+     226
+    ],
+    "score": 8.25567801962098,
+    "content_sha256": "8f78a4682dabb9722e27296d457e6d24973d96deabbea5620ec07fec7c24752f"
+   },
+   {
+    "file": "chunk_005_CHAPTER FOUR.md",
+    "chapter": "Chapter 4",
+    "page_range": [
+     80,
+     117
+    ],
+    "score": 6.473402597686408,
+    "content_sha256": "e12408364f09bfb35b3c75a81aead474f380ceb6c937b93d214810bb608f2872"
+   },
+   {
+    "file": "chunk_009_CHAPTER EIGHT.md",
+    "chapter": "Chapter 8",
+    "page_range": [
+     167,
+     186
+    ],
+    "score": 6.439653016017767,
+    "content_sha256": "31515c9cec06f67f21d92da1a8b8c4daa6fb102cfb00c80bc6371047842b1b32"
+   }
+  ]
+ },
+ {
+  "question": "What are the bloodlines and how do they pass on?",
+  "results": [
+   {
+    "file": "chunk_005_CHAPTER FOUR.md",
+    "chapter": "Chapter 4",
+    "page_range": [
+     80,
+     117
+    ],
+    "score": 16.526705767606657,
+    "content_sha256": "69257db49da7621b0b625f6c664de9690a7c81d066440f66979777278f37d3e9"
+   },
+   {
+    "file": "chunk_003_CHAPTER TWO.md",
+    "chapter": "Chapter 2",
+    "page_range": [
+     27,
+     40
+    ],
+    "score": 14.21944941878984,
+    "content_sha256": "478625ebde2985ddc2246fa047d5e0eacce4e2deb833a8cf17a03551dc29f296"
+   },
+   {
+    "file": "chunk_002_CHAPTER ONE.md",
+    "chapter": "Chapter 1",
+    "page_range": [
+     7,
+     26
+    ],
+    "score": 11.067677794849939,
+    "content_sha256": "b88a17292b5ba37370b4cbceda823ac3ba8c898a0592f2b89fcc29d3fa5fa832"
+   },
+   {
+    "file": "chunk_007_CHAPTER SIX.md",
+    "chapter": "Chapter 6",
+    "page_range": [
+     131,
+     154
+    ],
+    "score": 9.96882618745057,
+    "content_sha256": "73c66dbfb52d7695599b763656e3d6b2fe33ee9e39f52a4e7759136336ab7efc"
+   },
+   {
+    "file": "chunk_004_CHAPTER THREE.md",
+    "chapter": "Chapter 3",
+    "page_range": [
+     41,
+     79
+    ],
+    "score": 8.66228574921754,
+    "content_sha256": "90c353fa63e4cb03e959c1c2f3d8f9b37ab95d610edd37e3c12ee26672fa2bf0"
+   }
+  ]
+ },
+ {
+  "question": "What is the dream world we believe to be real?",
+  "results": [
+   {
+    "file": "chunk_004_CHAPTER THREE.md",
+    "chapter": "Chapter 3",
+    "page_range": [
+     41,
+     79
+    ],
+    "score": 16.246451556563784,
+    "content_sha256": "86d01a658aeade136d68bbe707ecd9b720d21702cd4b07cd8b154d8eb79c6338"
+   },
+   {
+    "file": "chunk_011_CHAPTER TEN.md",
+    "chapter": "Chapter 10",
+    "page_range": [
+     206,
+     220
+    ],
+    "score": 15.53141515197618,
+    "content_sha256": "44a7b43bdf734c053ae9d7709b40c7c8c31ade940d78667ca8f4629e20e3e16d"
+   },
+   {
+    "file": "chunk_001_Front matter.md",
+    "chapter": "Front matter",
+    "page_range": [
+     1,
+     6
+    ],
+    "score": 15.14194385169569,
+    "content_sha256": "0fb9122b7e339f4edd6589e65582fce609743115e8286cb1d8d8d05e759ff6ab"
+   },
+   {
+    "file": "chunk_008_CHAPTER SEVEN.md",
+    "chapter": "Chapter 7",
+    "page_range": [
+     155,
+     166
+    ],
+    "score": 14.53919635323681,
+    "content_sha256": "68c2d37f9d44eb3493d581e0a18c791b62467479d45cf650faee4d6d93fdb171"
+   },
+   {
+    "file": "chunk_002_CHAPTER ONE.md",
+    "chapter": "Chapter 1",
+    "page_range": [
+     7,
+     26
+    ],
+    "score": 14.175868786429248,
+    "content_sha256": "0a4cd8ac919b2b78a213ef3095e03676a7071afc905a2c155fd53bf429213e5d"
+   }
+  ]
+ },
+ {
+  "question": "What happens in the time loop?",
+  "results": [
+   {
+    "file": "chunk_005_CHAPTER FOUR.md",
+    "chapter": "Chapter 4",
+    "page_range": [
+     80,
+     117
+    ],
+    "score": 11.395289757501281,
+    "content_sha256": "57b62b9a58acaf44c9b9b8e6da19b397985b8990080da6cb1e61187580659112"
+   },
+   {
+    "file": "chunk_004_CHAPTER THREE.md",
+    "chapter": "Chapter 3",
+    "page_range": [
+     41,
+     79
+    ],
+    "score": 11.165473565185088,
+    "content_sha256": "7a1bdf82317f74293aa8becae55c7ffb3c4ed4bf2e113c8951553e3ac35ecbb0"
+   },
+   {
+    "file": "chunk_011_CHAPTER TEN.md",
+    "chapter": "Chapter 10",
+    "page_range": [
+     206,
+     220
+    ],
+    "score": 10.303615911523242,
+    "content_sha256": "e82bce7e9c0ac214a0b8f621fa9ac3d5f6a6360401019584b1b92d27b8adf59d"
+   },
+   {
+    "file": "chunk_002_CHAPTER ONE.md",
+    "chapter": "Chapter 1",
+    "page_range": [
+     7,
+     26
+    ],
+    "score": 10.087966797702503,
+    "content_sha256": "5072c46123c94a190c8b8aff2e14671af1190fda091c7f4bc0eb528b5abdd0f0"
+   },
+   {
+    "file": "chunk_010_CHAPTER NINE.md",
+    "chapter": "Chapter 9",
+    "page_range": [
+     187,
+     205
+    ],
+    "score": 10.077908197287488,
+    "content_sha256": "4d44bb2bbb709db3d838d369e4b9c6aa16792672263693f5729d36fcbdb348cd"
+   }
+  ]
+ },
+ {
+  "question": "What is the biggest secret?",
+  "results": [
+   {
+    "file": "chunk_003_CHAPTER TWO.md",
+    "chapter": "Chapter 2",
+    "page_range": [
+     27,
+     40
+    ],
+    "score": 8.956999333390094,
+    "content_sha256": "fa1bfaabe44ef0646f567f84765fb63618ba4a73e9bbee5a5b487d64af5d49a7"
+   },
+   {
+    "file": "chunk_002_CHAPTER ONE.md",
+    "chapter": "Chapter 1",
+    "page_range": [
+     7,
+     26
+    ],
+    "score": 7.875271395454469,
+    "content_sha256": "f7e54316ac5cc3a09d2f59f7daa0853756b3d9fed2b46d0808b11732b381e1ed"
+   },
+   {
+    "file": "chunk_010_CHAPTER NINE.md",
+    "chapter": "Chapter 9",
+    "page_range": [
+     187,
+     205
+    ],
+    "score": 7.7868403888335544,
+    "content_sha256": "47faf3485564de1bedc488f3ec590de159f0178698868b2bb5f60524c58c2432"
+   },
+   {
+    "file": "chunk_007_CHAPTER SIX.md",
+    "chapter": "Chapter 6",
+    "page_range": [
+     131,
+     154
+    ],
+    "score": 6.858183874313376,
+    "content_sha256": "79d14f2212c307af6265f8563c4d33a7c461dd61aaea3a2a40bdf62c7c60dbd0"
+   },
+   {
+    "file": "chunk_004_CHAPTER THREE.md",
+    "chapter": "Chapter 3",
+    "page_range": [
+     41,
+     79
+    ],
+    "score": 4.538497487313832,
+    "content_sha256": "83ecd53b532bd79ae0553f9c9053f4590cbfa574b7290f4b0e8d7960a8d33ae7"
+   }
+  ]
+ },
+ {
+  "question": "Who are the reptilians?",
+  "results": [
+   {
+    "file": "chunk_003_CHAPTER TWO.md",
+    "chapter": "Chapter 2",
+    "page_range": [
+     27,
+     40
+    ],
+    "score": 7.2165738241625395,
+    "content_sha256": "64223bfbf529ad1725e17bfb3c9ac4862525294fcafc47d16cdc5fad049c7671"
+   },
+   {
+    "file": "chunk_005_CHAPTER FOUR.md",
+    "chapter": "Chapter 4",
+    "page_range": [
+     80,
+     117
+    ],
+    "score": 6.72881970065386,
+    "content_sha256": "7e42ec701011720d926e802afffbb08ecfc5be06a902840a17cde61b4ef30472"
+   }
+  ]
+ },
+ {
+  "question": "What is the planetary dark box?",
+  "results": [
+   {
+    "file": "chunk_008_CHAPTER SEVEN.md",
+    "chapter": "Chapter 7",
+    "page_range": [
+     155,
+     166
+    ],
+    "score": 12.63005857137087,
+    "content_sha256": "ed078ad4952095a0f23a3d091bb3308852453d9221b493bc49cf872e6ab9e4ea"
+   },
+   {
+    "file": "chunk_011_CHAPTER TEN.md",
+    "chapter": "Chapter 10",
+    "page_range": [
+     206,
+     220
+    ],
+    "score": 9.840180081438628,
+    "content_sha256": "73af67f768f43b8c1cde89a865a1dc159e9b7857bd025202afedefc0d0cf2f65"
+   },
+   {
+    "file": "chunk_007_CHAPTER SIX.md",
+    "chapter": "Chapter 6",
+    "page_range": [
+     131,
+     154
+    ],
+    "score": 7.378846024473561,
+    "content_sha256": "e9b9c5ca7c919d1ff1e1b18eb3e4f547a73949fd000fc5f3de7235619ee60aa7"
+   },
+   {
+    "file": "chunk_004_CHAPTER THREE.md",
+    "chapter": "Chapter 3",
+    "page_range": [
+     41,
+     79
+    ],
+    "score": 6.527365349054349,
+    "content_sha256": "1a7c5df7420ed7ac3141c30deacb9aad2162f7422428f625db63b62fe9030800"
+   }
+  ]
+ },
+ {
+  "question": "What did Alice in Wonderland have to do with the World Trade Center?",
+  "results": [
+   {
+    "file": "chunk_002_CHAPTER ONE.md",
+    "chapter": "Chapter 1",
+    "page_range": [
+     7,
+     26
+    ],
+    "score": 25.1228097856057,
+    "content_sha256": "e370757d1bb7d628595191b97123dc66ec2ee38a3d7ce9275a84377d18bdd8bd"
+   }
+  ]
+ },
+ {
+  "question": "What is the secret ritual of the O.T.O.?",
+  "results": [
+   {
+    "file": "chunk_007_CHAPTER SIX.md",
+    "chapter": "Chapter 6",
+    "page_range": [
+     131,
+     154
+    ],
+    "score": 9.080385824176677,
+    "content_sha256": "98736da08290dcb19bbd1e34ecc1f7824394c8d09b6115cbc2240c84fa9e0a25"
+   },
+   {
+    "file": "chunk_003_CHAPTER TWO.md",
+    "chapter": "Chapter 2",
+    "page_range": [
+     27,
+     40
+    ],
+    "score": 8.589583673907079,
+    "content_sha256": "478625ebde2985ddc2246fa047d5e0eacce4e2deb833a8cf17a03551dc29f296"
+   },
+   {
+    "file": "chunk_013_APPENDIX II So the Reptilian Connection.md",
+    "chapter": "APPENDIX II So the Reptilian Connection",
+    "page_range": [
+     227,
+     229
+    ],
+    "score": 4.965313484978406,
+    "content_sha256": "94f60ee99326213d662045e972433a828aac5b30bcfe559e20140370e5eee3b9"
+   },
+   {
+    "file": "chunk_002_CHAPTER ONE.md",
+    "chapter": "Chapter 1",
+    "page_range": [
+     7,
+     26
+    ],
+    "score": 4.886209332738742,
+    "content_sha256": "f7e54316ac5cc3a09d2f59f7daa0853756b3d9fed2b46d0808b11732b381e1ed"
+   },
+   {
+    "file": "chunk_005_CHAPTER FOUR.md",
+    "chapter": "Chapter 4",
+    "page_range": [
+     80,
+     117
+    ],
+    "score": 4.8560411071031755,
+    "content_sha256": "b5c42f86e1b450ccfbec151359447b3e7017e1b0726d05ace481cb1608d77088"
+   }
+  ]
+ },
+ {
+  "question": "How does mind control work?",
+  "results": [
+   {
+    "file": "chunk_011_CHAPTER TEN.md",
+    "chapter": "Chapter 10",
+    "page_range": [
+     206,
+     220
+    ],
+    "score": 13.03689325179287,
+    "content_sha256": "e9167c0e08974b82b01b804d80515d1f98a5cb7ba7e6a55afab029d85307b370"
+   },
+   {
+    "file": "chunk_006_CHAPTER FIVE.md",
+    "chapter": "Chapter 5",
+    "page_range": [
+     118,
+     130
+    ],
+    "score": 12.65012390343313,
+    "content_sha256": "0d3e0434bb05f23110dd1890da6f57d199a22bbf5f14437d4fa802474ce55d0e"
+   },
+   {
+    "file": "chunk_002_CHAPTER ONE.md",
+    "chapter": "Chapter 1",
+    "page_range": [
+     7,
+     26
+    ],
+    "score": 12.517873073937864,
+    "content_sha256": "713f4ece0f516abb37d70ce8eabe6cef183c8fe081d95cf890dbb9b2fea6ac04"
+   },
+   {
+    "file": "chunk_010_CHAPTER NINE.md",
+    "chapter": "Chapter 9",
+    "page_range": [
+     187,
+     205
+    ],
+    "score": 12.381617360993285,
+    "content_sha256": "e43070270c4e695e486cfdc85ec238f9e3cd6d9b52c9f94efa5156e80aa0a92e"
+   },
+   {
+    "file": "chunk_004_CHAPTER THREE.md",
+    "chapter": "Chapter 3",
+    "page_range": [
+     41,
+     79
+    ],
+    "score": 12.210795435709763,
+    "content_sha256": "33991548c8ca1724eba41d116a28525d9de4e4c996fa16898be660bab693e443"
+   }
+  ]
+ },
+ {
+  "question": "What is infinite love?",
+  "results": [
+   {
+    "file": "chunk_011_CHAPTER TEN.md",
+    "chapter": "Chapter 10",
+    "page_range": [
+     206,
+     220
+    ],
+    "score": 9.636307827730288,
+    "content_sha256": "b39c08a6fa192fc7a5f49977b3440a89ed0ceaeeabdf4ea33869cd2eca0ee1a6"
+   },
+   {
+    "file": "chunk_008_CHAPTER SEVEN.md",
+    "chapter": "Chapter 7",
+    "page_range": [
+     155,
+     166
+    ],
+    "score": 9.299743825499341,
+    "content_sha256": "2fe461d22bd409fbf7acbb1a89bf1c96f527f7a346da7e379f331d45d027902c"
+   },
+   {
+    "file": "chunk_004_CHAPTER THREE.md",
+    "chapter": "Chapter 3",
+    "page_range": [
+     41,
+     79
+    ],
+    "score": 8.980684430529678,
+    "content_sha256": "0950dd0566233afdc8e60d0b40196a93752a98a4b876cbd354f35975206bed8b"
+   },
+   {
+    "file": "chunk_006_CHAPTER FIVE.md",
+    "chapter": "Chapter 5",
+    "page_range": [
+     118,
+     130
+    ],
+    "score": 8.930393379038634,
+    "content_sha256": "8ecf889b9e145d47fd78b8f010bef2eb93aa933e041ef0a62a580e74f015bd5f"
+   },
+   {
+    "file": "chunk_005_CHAPTER FOUR.md",
+    "chapter": "Chapter 4",
+    "page_range": [
+     80,
+     117
+    ],
+    "score": 8.843560641433292,
+    "content_sha256": "b3945ca511dff7d28e51a1e03a384a56c5b3156774a8d16c7bcea321416bd81e"
+   }
+  ]
+ },
+ {
+  "question": "What is the protocol of the learned elders of Zion?",
+  "results": [
+   {
+    "file": "chunk_004_CHAPTER THREE.md",
+    "chapter": "Chapter 3",
+    "page_range": [
+     41,
+     79
+    ],
+    "score": 9.468543326762386,
+    "content_sha256": "9d83e49aa70715b2ed1d5485a8f9ab9ca8df13ddc1cbfa1857b7d077dbfb6935"
+   },
+   {
+    "file": "chunk_005_CHAPTER FOUR.md",
+    "chapter": "Chapter 4",
+    "page_range": [
+     80,
+     117
+    ],
+    "score": 6.373553953072918,
+    "content_sha256": "bb6f89509dcb1da1972a9a329f8080334bd4dbddb1d33391266ec8e12c2f54e3"
+   },
+   {
+    "file": "chunk_008_CHAPTER SEVEN.md",
+    "chapter": "Chapter 7",
+    "page_range": [
+     155,
+     166
+    ],
+    "score": 4.762099342689694,
+    "content_sha256": "5280fa24619cb9e7c1970e1f380adf61bf3a846f0ca507d556e79ea2b4ac1642"
+   }
+  ]
+ },
+ {
+  "question": "What is the robots' rebellion about?",
+  "results": []
+ },
+ {
+  "question": "What does this book say about the Moon?",
+  "results": [
+   {
+    "file": "chunk_007_CHAPTER SIX.md",
+    "chapter": "Chapter 6",
+    "page_range": [
+     131,
+     154
+    ],
+    "score": 11.417626563847373,
+    "content_sha256": "d898ec1f2f0705321d102526aeeb1e293178a2f18f97a80da5369f979f78db7d"
+   },
+   {
+    "file": "chunk_005_CHAPTER FOUR.md",
+    "chapter": "Chapter 4",
+    "page_range": [
+     80,
+     117
+    ],
+    "score": 7.724332969037408,
+    "content_sha256": "7e42ec701011720d926e802afffbb08ecfc5be06a902840a17cde61b4ef30472"
+   },
+   {
+    "file": "chunk_004_CHAPTER THREE.md",
+    "chapter": "Chapter 3",
+    "page_range": [
+     41,
+     79
+    ],
+    "score": 7.134931055934226,
+    "content_sha256": "961205713f20ddfd88b43576d4b16498e7738e5960df971b3d9c3aaeedef77dc"
+   }
+  ]
+ },
+ {
+  "question": "What is the Second Coming?",
+  "results": [
+   {
+    "file": "chunk_004_CHAPTER THREE.md",
+    "chapter": "Chapter 3",
+    "page_range": [
+     41,
+     79
+    ],
+    "score": 7.897989297463246,
+    "content_sha256": "1eded9f03b1a2f006af3bed82df184180a604b3d06a3e95213d83bc313f9842c"
+   },
+   {
+    "file": "chunk_003_CHAPTER TWO.md",
+    "chapter": "Chapter 2",
+    "page_range": [
+     27,
+     40
+    ],
+    "score": 6.229011772132654,
+    "content_sha256": "7a6ffcc9a8b22c53b8d15bd0eea07eba955030a07d17b862b9132c9fc6f6cce1"
+   },
+   {
+    "file": "chunk_009_CHAPTER EIGHT.md",
+    "chapter": "Chapter 8",
+    "page_range": [
+     167,
+     186
+    ],
+    "score": 5.122465899860765,
+    "content_sha256": "fadf0e3f1dc3e516a6cbd4a87057da0a2c06524afc9bdb6666fab2fa9b588777"
+   },
+   {
+    "file": "chunk_005_CHAPTER FOUR.md",
+    "chapter": "Chapter 4",
+    "page_range": [
+     80,
+     117
+    ],
+    "score": 4.99472295842922,
+    "content_sha256": "2dea12ed8d7577fc1f5b54b0fa1ef714013d08ab1b4b57e7c2032c146a9e1219"
+   },
+   {
+    "file": "chunk_007_CHAPTER SIX.md",
+    "chapter": "Chapter 6",
+    "page_range": [
+     131,
+     154
+    ],
+    "score": 4.706241435404078,
+    "content_sha256": "c8b50c2c34d64766941e7bb055dc510e73ec177d39ff2bcacfb4fb831fd0142d"
+   }
+  ]
+ },
+ {
+  "question": "What does the author conclude?",
+  "results": [
+   {
+    "file": "chunk_004_CHAPTER THREE.md",
+    "chapter": "Chapter 3",
+    "page_range": [
+     41,
+     79
+    ],
+    "score": 3.7876709026437796,
+    "content_sha256": "d422e9b6cc8edd702c1d55de49840d67ee9bfc75ee23f59022b278250527d788"
+   },
+   {
+    "file": "chunk_009_CHAPTER EIGHT.md",
+    "chapter": "Chapter 8",
+    "page_range": [
+     167,
+     186
+    ],
+    "score": 3.107625372615757,
+    "content_sha256": "80904f2fc020cd936ebf57c12fba210fe7893a726485be6c341f257edd002ef5"
+   },
+   {
+    "file": "chunk_010_CHAPTER NINE.md",
+    "chapter": "Chapter 9",
+    "page_range": [
+     187,
+     205
+    ],
+    "score": 3.1004005069260763,
+    "content_sha256": "a70df2bb3d7397ba789cbb4a4b05424a1da48242740cf872fa8861819542d169"
+   },
+   {
+    "file": "chunk_005_CHAPTER FOUR.md",
+    "chapter": "Chapter 4",
+    "page_range": [
+     80,
+     117
+    ],
+    "score": 3.0593058974750003,
+    "content_sha256": "9feccacf7018c472557f1e82f4092c4ea2d473eb98bacfa25efb1f0c9ef292e9"
+   }
+  ]
+ },
+ {
+  "question": "What does the first chapter or first article of this book cover?",
+  "results": [
+   {
+    "file": "chunk_002_CHAPTER ONE.md",
+    "chapter": "Chapter 1",
+    "page_range": [
+     7,
+     26
+    ],
+    "score": 26.904971345239545,
+    "content_sha256": "293994539016a994ec0dc708ee21287ce58f838df9ab9faf4ddcbafdfc0d3f3a"
+   },
+   {
+    "file": "chunk_001_Front matter.md",
+    "chapter": "Front matter",
+    "page_range": [
+     1,
+     6
+    ],
+    "score": 20.0,
+    "content_sha256": "21982a32ab8e5a63879910ce9c8cf8e242413708fe0a5c0e5f77402b492e491d"
+   }
+  ]
+ },
+ {
+  "question": "Summarise this book in one paragraph.",
+  "results": [
+   {
+    "file": "chunk_002_CHAPTER ONE.md",
+    "chapter": "Chapter 1",
+    "page_range": [
+     7,
+     26
+    ],
+    "score": 13.143324532690873,
+    "content_sha256": "bdc8f07400c5d01b3e5dc5761bad8a2adc92f39eead164c6d8fc79b0bcf91eaf"
+   }
+  ]
+ }
+]

@@ -1,0 +1,64 @@
+/* JobsPanel — jobs.css
+ *
+ * The job board.
+ *
+ * Split out of `styles.css` in task 00169 step 0, from the recurring 00001
+ * architecture audit: the file was 1200 lines across 11 concerns and every task
+ * cited it by absolute line number. Every rule below is verbatim from its original
+ * range — no selector moved and no declaration was edited — so the cascade is
+ * preserved by the import order in `main.js`.
+ */
+
+/* ---------- job board (task 0130, stand-alone card in 0135) ---------- */
+/* Its own object: raised surface, a radius from the existing scale, hairline edge
+   and the ambient shadow — a card floating above the sidebar rather than a recess
+   in it. Empty bars still read as a panel, so the height is fixed. The fills
+   animate on width. */
+.jobs-card {
+  flex-shrink: 0;
+  min-height: 160px;
+  padding: 14px 16px 16px;
+  display: flex; flex-direction: column; gap: 10px;
+  background: var(--surface-raised);
+  border: 1px solid var(--edge-rest);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-surface);
+}
+.jobs-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.jobs-count { font-family: var(--font-mono); font-size: 10.5px; color: var(--fg-muted); font-variant-numeric: tabular-nums; }
+.jobs-bar-row { display: flex; align-items: center; gap: 8px; }
+.jobs-label { width: 56px; flex-shrink: 0; font-size: 11.5px; color: var(--fg-muted); }
+.pbar {
+  flex: 1; height: 8px; border-radius: 999px; overflow: hidden;
+  background: var(--surface-muted); /* the track reads below the card surface */
+  box-shadow: inset 0 0 0 1px var(--edge-rest);
+}
+/* The bar's travel keeps the signature curve; its length is the one exception, because a
+   job board progress fill has to be *readable* while it moves — the entry/exit durations
+   are too quick to follow. Recorded in task 00164. */
+.pbar-fill { height: 100%; width: 0; background: var(--action-primary); transition: width 500ms var(--motion-ease); }
+.jobs-pct { width: 34px; text-align: right; font-family: var(--font-mono); font-size: 10.5px; color: var(--fg-muted); font-variant-numeric: tabular-nums; }
+.jobs-queue { margin: 0; font-size: 11.5px; color: var(--fg-muted); }
+/* Task 00192: the status under the two bars — the one line that says **what** is happening.
+   It takes the card's own 11 px and `--fg-default`, not `--fg-muted`: the queue line above it is
+   already muted metadata, and a status the reader is waiting on is content (§8's rule — a label is
+   content, a placeholder is not). Measured in the live page: the box is **148.8 × 14** — the card's
+   whole usable width, one line, `scrollWidth <= clientWidth` — sitting **below both bars**, with
+   `role="status"` and `aria-live="polite"`. The text is capped on a word boundary before it gets
+   here (`lib/jobStages.js`, `MAX_CHARS = 25`), so the ellipsis is a backstop and not the mechanism.
+   Contrast over all 24 palettes: **6.29 – 19.79**, `belowAA: []`, dimmest `twilight`. */
+.jobs-status {
+  margin: 0; font-size: 11px; color: var(--fg-default); font-weight: 500;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.jobs-stage {
+  margin: 0; font-size: 11px; color: var(--fg-muted);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+/* Task 00297: the per-job rows — file, status, estimate, elapsed, queue position.
+   Muted metadata at the queue line's own size; the status line above stays the
+   one full-strength text (§8). */
+.jobs-list { margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; }
+.jobs-row { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--fg-muted); }
+.jobs-row-file { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jobs-row-state { white-space: nowrap; font-variant-numeric: tabular-nums; }

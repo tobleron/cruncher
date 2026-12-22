@@ -1,0 +1,52 @@
+[package]
+name = "cli"
+version.workspace = true
+edition.workspace = true
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "crunch"
+path = "src/main.rs"
+
+[dependencies]
+# `anyhow` at the edges, per `rust-best-practices` ch. 4: the CLI is the edge of the pipeline,
+# so it reports which stage failed rather than defining its own error hierarchy.
+anyhow = "1"
+serde_json = { version = "1", features = ["preserve_order"] }
+serde_yaml = "0.9"
+archive = { path = "../archive" }
+search = { path = "../search" }
+# The ingest driver (Phase 7) chains the stages: extraction (the Python seam), the structure
+# pass and the chunker, and the entry writer.
+chunk = { path = "../chunk" }
+extract = { path = "../extract" }
+# The phase scheduler (task 00274), and the measured rates it and `--estimate` both price on: one set of
+# numbers in one crate, so the estimate of a run and the schedule of it cannot disagree (`00261`, `00274`).
+phases = { path = "../phases" }
+# The OCR leg's own policy, which `--estimate` reads to know whether the recognition leg exists on this
+# machine (`00261`). `extract` reaches it too, so the direction stays acyclic.
+ocr = { path = "../ocr" }
+# The summarising stage and the endpoint it talks to (task 00244, Phase 7): the driver hands
+# the staged entry's sections to `crates/summarize`, which reaches the model through `crates/llm`.
+summarize = { path = "../summarize" }
+llm = { path = "../llm" }
+# Pass 1 editorial formatting, which `--polished-entry` and the ingest path's `--polished` both
+# run over an entry's chunks.
+editorial = { path = "../editorial" }
+# Chat retrieval: `--chat` prints the hits `crates/chat` ranks, which is `chat_query`'s job.
+chat = { path = "../chat" }
+# `--summarize-entry` reads the page range a chunk names in its own text when its map entry
+# carries none (`legacy/scripts/summarizing/summarize.py`'s `re.search` fallback).
+regex = "1.13"
+# **The small pictures beside the assembled book** (task `00374`, the reader's remark 5: *"let us decide when the
+# conversion to webp will be implemented at which stage"*). The stage is assembly, and the run that assembles is this
+# one, so the encoder the publisher owns is reached from here rather than copied into the CLI — one encoder, one
+# measurement, and the two commands cannot drift about which quality the small copies are written at.
+publish = { path = "../publish" }
+# The same PNG codec the encoder reads, and it is a **test-only** dependency: the duplicate-picture rule is measured
+# on real PNG bytes in `assemble`'s tests, and `image` is already in the workspace through `crates/extract` and
+# `crates/publish`, so nothing new is resolved for it.
+[dev-dependencies]
+image = { version = "0.25", default-features = false, features = ["png"] }

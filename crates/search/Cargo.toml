@@ -1,0 +1,16 @@
+[package]
+name = "search"
+version.workspace = true
+edition.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+# The index is a file the chat stage reads and writes, so it has to serialise the way
+# `utils.build_bm25_index` writes it.
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[dev-dependencies]
+archive = { path = "../archive" }

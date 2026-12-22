@@ -1,0 +1,23 @@
+{
+  "name": "cruncher-ui",
+  "private": true,
+  "version": "0.1.0-alpha.1",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@iconify-icons/iconoven": "^2.0.1",
+    "@iconify/svelte": "^5.2.5",
+    "jspdf": "^4.2.1",
+    "katex": "^0.19.1",
+    "marked": "^15.0.0"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "playwright": "^1.66.0",
+    "svelte": "^5.60.2",
+    "vite": "^8.4.2"
+  }
+}

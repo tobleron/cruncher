@@ -1,0 +1,55 @@
+{
+  "archive_entry": "David_Icke_-_The_Biggest_Secret_Companion_Book_Instructions_How_To_Protect_7e4bc3acf0e58177",
+  "artifacts": {
+    "cksum": "1ca8754534d78847c2d2723943f179f03fecc86214438043eb1d371d5d553ec1",
+    "extraction.json": "fbbd5409fabba783fb7956511a32d2a80467545cd98b1146a52ef4ead090a4b9",
+    "hits.json": "0a91213806cee7a2b8039e49afe6d8c4fbac934c596ad3d96dee3ab9e24685f8",
+    "integrity.json": "a63aa7c6a1223fb7ce6c84b66e3ba9a541661e5553ef086681c9875db8fbf140",
+    "map.yaml": "d6b03b858f991452f3ca42f0d56bcea489166fb99073265177453e726c3fc156",
+    "search_index.json": "c1616eafdb1b541720ee1e6581729acbc009cf34687c74f356438e5cb86b80ad"
+  },
+  "captured_by": "scripts/processing/capture_oracle.py",
+  "chunk_count": 3,
+  "chunks": [
+    {
+      "file": "00000_Unstructured pages 1-1.md",
+      "sha256": "bfd7758fc4b1afbad047041b6ed262f2fe386651d19b3eb74d2f4cb3aa54caf4"
+    },
+    {
+      "file": "00001_Unstructured pages 2-2.md",
+      "sha256": "2bf0ecc4a519258c8a86710012ed4f6b77b0a848c4f77b451d4167903859e866"
+    },
+    {
+      "file": "00002_Unstructured pages 3-3.md",
+      "sha256": "82c2e38da931f202e8ef8e9dcd732cc4156a90267f999d76a60dd1c2199282a7"
+    }
+  ],
+  "page_count": 3,
+  "questions": [
+    "What is the table of contents of this book?",
+    "How many chapters does this book have and what are their page ranges?",
+    "Who or what rules the world?",
+    "What are the bloodlines and how do they pass on?",
+    "What is the dream world we believe to be real?",
+    "What happens in the time loop?",
+    "What is the biggest secret?",
+    "Who are the reptilians?",
+    "What is the planetary dark box?",
+    "What did Alice in Wonderland have to do with the World Trade Center?",
+    "What is the secret ritual of the O.T.O.?",
+    "How does mind control work?",
+    "What is infinite love?",
+    "What is the protocol of the learned elders of Zion?",
+    "What is the robots' rebellion about?",
+    "What does this book say about the Moon?",
+    "What is the Second Coming?",
+    "What does the author conclude?",
+    "What does the first chapter or first article of this book cover?",
+    "Summarise this book in one paragraph."
+  ],
+  "section_count": 0,
+  "source": "/Users/r2/Desktop/Cruncher/input/David Icke - The Biggest Secret Companion Book Instructions How To Protect.pdf",
+  "source_sha256": "7e4bc3acf0e58177b06c3e4be5593a9e33f8830360f80502699b27eae11b5735",
+  "summarize": false,
+  "top_n": 5
+}

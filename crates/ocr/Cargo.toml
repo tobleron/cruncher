@@ -1,0 +1,56 @@
+[package]
+name = "ocr"
+version.workspace = true
+edition.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+# The crate's own failure shapes, so a caller can tell a missing binary from a timeout
+# from a non-zero exit (`rust-best-practices` ch. 4) — the same reason `extract` carries it.
+thiserror = "2.0"
+
+# **The layout region travels on the extraction contract** (task `00322`). `PageText` is the wire and
+# `ocr::Element` rides on it, so the element carries `Serialize` rather than `crates/extract` keeping a
+# second copy of the same four numbers — one type, one shape, no drift between the two.
+serde = { version = "1.0", features = ["derive"] }
+
+# **The reading engine, in process** (task `00284`, path 2 — the decision is in that task's step 4).
+# `oar-ocr` 0.11.2 is Rust: 429 893 downloads, 230 stars, pushed 2026-12-14, Apache-2.0, and fourteen
+# named projects using it. It removes the C++ binary from the PATH, which is the independence the
+# reader asked for — *"whatever that makes us independant"* — and `AGENTS.md` → *Rust* permits it
+# because it *is* Rust rather than a stand-in for a Rust equivalent.
+#
+# **Two costs, measured and named.** (1) The native dependency moves rather than disappears:
+# `download-binaries`, part of the crate's **default** feature set, fetches an ONNX Runtime
+# distribution at build time — **1 m 24 s** cold for `oar-ocr` + `ort 2.0.0-rc.15` and their tree, so a
+# `--offline` build on a machine that has never built it fails, the same category as a fresh clone
+# having no Pdfium. (2) `auto-download` resolves the registered model names into `$OAR_HOME`
+# (default `~/.oar`), SHA-256 verified with a sidecar, so a **warm** cache reads with no network and a
+# cold one names the variable in `model::ModelError::MissingModels`.
+oar-ocr = { version = "0.11", features = ["auto-download"] }
+
+# **The pixels' type, and no decoder.** `oar-ocr`'s `predict` takes `Vec<image::RgbImage>`, and
+# `RgbImage` is exported unconditionally (`image-0.25.10/src/lib.rs:146`, no feature gate) — so
+# `default-features = false` buys the type and nothing else. The product hands the leg
+# **three channels to the pixel** already (`image::pixmap` drops the alpha channel, the reference
+# rendering with `alpha=False`), which is the layout `RgbImage::from_raw` is built from, so no
+# conversion happens and no encoder is bought.
+image = { version = "0.25", default-features = false }
+
+# **No pdfium.** The page is rendered by the caller (`crates/extract/src/engine/ocr.rs`) and
+# handed in as bytes, which is what keeps the recognition concern free of the PDF library and
+# makes it testable without one.
+#
+# **No image encoder in the product.** The Tesseract leg is still netpbm (a P6 header over the
+# pixels), which leptonica reads directly; the `png` decoder below is the fixture run's, not the
+# pipeline's (`crates/extract` measured the same trade for pdfium's `image` feature).
+
+[dev-dependencies]
+# **A decoder, and only for the fixture run** (`tests/fixture_run.rs`, task `00284` step 1). The
+# measurement above is over PNG pages `00255` rendered, so reading one back needs a decoder; the
+# product still hands the leg netpbm and carries no encoder. `png` alone, and `default-features`
+# off: the crate's other formats are not in the set and each is a compile cost. `0.25` is the
+# version `oar-ocr` already carries, and the same version the dependency above resolves to.
+image = { version = "0.25", default-features = false, features = ["png"] }

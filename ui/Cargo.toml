@@ -1,0 +1,23 @@
+# `ui/` is its own workspace root, not a member of the one at the repository root
+# (task 00244). Without this line cargo walks up, takes `ui/` as a member of `../Cargo.toml`, and
+# fails on that manifest's `crates/*` members before compiling anything. The line decides nothing
+# about where the code ends up — it only keeps `cargo build` / `cargo test` from `ui/` working, which
+# is what `ui/README.md` and `.github/workflows/ci.yml` run.
+[workspace]
+
+[package]
+name = "cruncher"
+version = "0.1.0-alpha.1"
+edition = "2021"
+
+[dependencies]
+axum = "0.8"
+tokio = { version = "1", features = ["full"] }
+reqwest = { version = "0.12", features = ["json", "stream"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tower-http = { version = "0.6", features = ["fs"] }
+# Cross-document search: the same BM25 retrieval the CLI's `--chat` ranks with
+# (task 00244). The route answers with the payload; the ranking is `crates/chat`'s.
+chat = { path = "../crates/chat" }
+uuid = { version = "1", features = ["v4"] }

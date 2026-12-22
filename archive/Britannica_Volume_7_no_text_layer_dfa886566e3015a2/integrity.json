@@ -1,0 +1,29 @@
+{
+  "algorithm": "sha256",
+  "scope": "cksum, original source, map.yaml, chunks/*.adoc, llm/*.md, and figures/*.png",
+  "files": {
+    "chunks/00000_untitled.adoc": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "chunks/00001_untitled.adoc": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "chunks/00002_untitled.adoc": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "chunks/00003_untitled.adoc": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "chunks/00004_untitled.adoc": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "chunks/00005_untitled.adoc": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "chunks/00006_untitled.adoc": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "chunks/00007_untitled.adoc": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "chunks/00008_untitled.adoc": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cksum": "7a5f0daa30d9545929138e9bb5c0dab17e4382958e609b38b74f3a52d676017d",
+    "confidence.tsv": "d0bdc58aabb573db363b1eb0cb88a7ae3649011fbc536b1f90315edff6132762",
+    "llm/00000_untitled.md": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "llm/00001_untitled.md": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "llm/00002_untitled.md": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "llm/00003_untitled.md": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "llm/00004_untitled.md": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "llm/00005_untitled.md": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "llm/00006_untitled.md": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "llm/00007_untitled.md": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "llm/00008_untitled.md": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "map.yaml": "438f9550d3ffa0378f6f6b6d96b262f88a0a70a1ed45ffbf3c7552777f298e30",
+    "original.pdf": "dfa886566e3015a2589c10ac693b8bfbe390cda6aee4cdf4fe0fe87390239d70",
+    "search_index.json": "2738d935da7d3aba19972c21c8928284273919a189d20988db8d3c0324ee28e7"
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "archive_entry": "David_Icke_-_The_Biggest_Secret_a061e5f6d990f357",
+  "artifacts": {
+    "cksum": "875aca72fcc2adc0973da6fff4d7e9d2b9350887a8647e22c3ad429eecc059a7",
+    "extraction.json": "609c83c19e38255a5eadd92790cc5c7bf0694195a29175cc1a8209acfcf3ae9f",
+    "hits.json": "4cfb16325148131f359a2f58f46b1fa9260b40ef994279f34edac2a955904fe9",
+    "integrity.json": "11a6a8391898434903e3e99c838fb87b68b951d1c5ac576d9a4017b18b40ed3c",
+    "map.yaml": "d6a2c3e7ecbcdbb69f9443374aa8d9650e4a182813ae542e7f7bb7065a064aa5",
+    "search_index.json": "ab491bb5fd20601b1ec44f81fa0f23405df6415174d95d78ed39de2ec7f6c5a6"
+  },
+  "captured_by": "scripts/processing/capture_oracle.py",
+  "chunk_count": 33,
+  "chunks": [
+    {
+      "file": "00000_The Biggest Secret-The book that will change the world_pdf.md",
+      "sha256": "b87d9d31d5937a5efa8774b7df98cb9a477593a2283121ae72da8d0e4abfd164"
+    },
+    {
+      "file": "00001_Contents.md",
+      "sha256": "d5b3a0f76de6636b9baa09e110d387cb78ee07dfc8844512ec798fd61dd1b4a4"
+    },
+    {
+      "file": "00002_A free world.md",
+      "sha256": "c5b2ccc9b5ce20541961355bbc2d58a67da759fa6c785ba4cd9054ecdc1a89fc"
+    },
+    {
+      "file": "00003_Days of decision.md",
+      "sha256": "6de0874d1ed4acdf70168832ec68f02be85f4a88a95b95a43e3714fd292bc2fb"
+    },
+    {
+      "file": "00004_WARNING.md",
+      "sha256": "e3885cf0b7b679a724e204b0dba812981eb2a35e9ac465679184620fe4f4dd05"
+    },
+    {
+      "file": "00005_The Martians have landed.md",
+      "sha256": "16d74e3824686427db11cdf3b6ee34a58aae4a06d3a5023b411287f989f9c7b0"
+    },
+    {
+      "file": "00006_Don_t mention the reptiles.md",
+      "sha256": "38d2a3712fb642ee4994236fc865e2e1ea333abb32602c2fdc9c550ff6363dad"
+    },
+    {
+      "file": "00007_Chapter 69 of the Book of Enoch we find that among the Watchers who revealed the.md",
+      "sha256": "be55c2345b4b34e3aacde562494017ccdbbefb93a4ec073ae6b76389802a05c2"
+    },
+    {
+      "file": "00008_The Babylonian Brotherhood.md",
+      "sha256": "3b6315e78835196adb2894586956ba6fb226d56183cfd48f0b7159e5dc0ea70c"
+    },
+    {
+      "file": "00009_The Suns of God.md",
+      "sha256": "33160628ad3fa93332a558d388abd04258285328d29c5fd37e42ab7affda3714"
+    },
+    {
+      "file": "00010_Conquered by the cross.md",
+      "sha256": "e596b2888b9f5a2a1ebab1dbb919a529a54805a5542c309d0643a0a23c9aae82"
+    },
+    {
+      "file": "00011_Rule Britannia.md",
+      "sha256": "5de338627613ea4e14a75b349740521e72867e167844b76ab4e674b400659bd6"
+    },
+    {
+      "file": "00012_Knights of the Sun.md",
+      "sha256": "94a44a3dd7d4a523722b101db22712c4dc9796cc8883d819669004b96018a0ca"
+    },
+    {
+      "file": "00013_Same face_ different mas.md",
+      "sha256": "51f1d322d3ad52830f1dad8ff7d9cc5d84a9bc0573154facf5107a3d8bf53577"
+    },
+    {
+      "file": "00014_Land of the _free.md",
+      "sha256": "c1094cc682890c1b1df5b79c43de88df777e31c50e6796a974d656e38d58ec29"
+    },
+    {
+      "file": "00015_Picture section.md",
+      "sha256": "d04c833bc448dd96816645d411b6b8bb74d77598275dcca2762e26720bdb4926"
+    },
+    {
+      "file": "00016_Money out of nothing.md",
+      "sha256": "5973ddfcc6a1fce8bfd156e4cf70ef9ea168a18a5e380b65521e9eac7ea52c62"
+    },
+    {
+      "file": "00017_Global Babylon.md",
+      "sha256": "66729c09118d4fdb609e98ae38fd74d58a77346219b43169a5ff194d5a0646d4"
+    },
+    {
+      "file": "00018_The Black Sun.md",
+      "sha256": "3e7e5d0f83ce51e795f0207ceeeeb39875e876ef55a60c7c5b7bd05c51b9afa6"
+    },
+    {
+      "file": "00019_The network today.md",
+      "sha256": "592f33b27e5dadcc1b469ee95c2704847440d1d67ff9efcb256ee0422cd8afab"
+    },
+    {
+      "file": "00020_Under the influence.md",
+      "sha256": "98cafe335a487b85b27baf02061e23b77be2d86561a7e5227c96358a4af6a305"
+    },
+    {
+      "file": "00021_Satan_s children.md",
+      "sha256": "7ce85148e64f2898baab95f2767e157f98b52e8960aa74ca9ab1b330be7cd7a0"
+    },
+    {
+      "file": "00022_Where have all the children gone.md",
+      "sha256": "a55d3b90456496cb65299e428a6329b1c443d32cb80d347d8ce8b80992491e74"
+    },
+    {
+      "file": "00023_The secret language.md",
+      "sha256": "c69413e7a56a33d0a582defb837046589a09fb92fd9c5657ad017789225fadbd"
+    },
+    {
+      "file": "00024_All the Queen_s forces and all the Queen_s men.md",
+      "sha256": "728fdcfd8f0deda76b2591366d5b69e6b9ca4639f95e037ad310531a6b8486da"
+    },
+    {
+      "file": "00025_The Goddess and the King.md",
+      "sha256": "2b0c954fc6761d410283d77b51e9ec8e767b765e870cb16aab26f3e044407a38"
+    },
+    {
+      "file": "00026_Casting the spell.md",
+      "sha256": "f7b9d7ef9fe8e24003df1816601cdbfe7d6dd335d28393dba4c0ecd09f74e06c"
+    },
+    {
+      "file": "00027_Breaking the spell.md",
+      "sha256": "f334dbb016f101d6408c4c1b88fa60a8316f91dd6a47ad8bca3a91d79b27a0fa"
+    },
+    {
+      "file": "00028_Bibliography.md",
+      "sha256": "05e95679be1810a93cae1625b116f7c05c01a83a331363a408c02dc4b32e93be"
+    },
+    {
+      "file": "00029_Index.md",
+      "sha256": "124a89e867afac1f9040c8ed5b004e5be469cf79970c70f18ead94493a9a4c73"
+    },
+    {
+      "file": "00030_Index of illustrations.md",
+      "sha256": "0fa62390d27022af01238471e8cbd90f6d86da588ad49c4a5e5fdba341a2a997"
+    },
+    {
+      "file": "00031_Revelations.md",
+      "sha256": "873f95c31fee2b593e7fb7c47bbbc280cb17e71be4ba9e0bc5be4b03f99c7b24"
+    },
+    {
+      "file": "00032_Back cover.md",
+      "sha256": "1dda8c1092a4b98915bdf1358f73c13c9c6a0b33a6bb7d43c51bdb9667cbe2b3"
+    }
+  ],
+  "page_count": 541,
+  "questions": [
+    "What is the table of contents of this book?",
+    "How many chapters does this book have and what are their page ranges?",
+    "Who or what rules the world?",
+    "What are the bloodlines and how do they pass on?",
+    "What is the dream world we believe to be real?",
+    "What happens in the time loop?",
+    "What is the biggest secret?",
+    "Who are the reptilians?",
+    "What is the planetary dark box?",
+    "What did Alice in Wonderland have to do with the World Trade Center?",
+    "What is the secret ritual of the O.T.O.?",
+    "How does mind control work?",
+    "What is infinite love?",
+    "What is the protocol of the learned elders of Zion?",
+    "What is the robots' rebellion about?",
+    "What does this book say about the Moon?",
+    "What is the Second Coming?",
+    "What does the author conclude?",
+    "What does the first chapter or first article of this book cover?",
+    "Summarise this book in one paragraph."
+  ],
+  "section_count": 0,
+  "source": "/Users/r2/Desktop/Cruncher/input/David Icke - The Biggest Secret.pdf",
+  "source_sha256": "a061e5f6d990f3576c9a4e76dabd5f041fe331ad254defb6c426a505026c3ae0",
+  "summarize": false,
+  "top_n": 5
+}

@@ -1,0 +1,831 @@
+[
+ {
+  "question": "What is the table of contents of this book?",
+  "results": [
+   {
+    "file": "chunk_019_The Merovingian Bloodline.md",
+    "chapter": "The Merovingian Bloodline",
+    "page_range": [
+     199,
+     201
+    ],
+    "score": 15.60621792171414,
+    "content_sha256": "44beae94d0ee5b95b4fa1111a8ff5f8739cc6ff6fde3b737c854fae937860462"
+   },
+   {
+    "file": "chunk_012_The Rothschild Bloodline.md",
+    "chapter": "The Rothschild Bloodline",
+    "page_range": [
+     114,
+     131
+    ],
+    "score": 12.401919974830738,
+    "content_sha256": "912f1e9d9cb4b0031b63b2adeefec791cda11729f1dd8ce98dadef6a2726b2af"
+   },
+   {
+    "file": "chunk_014_Bibliography.md",
+    "chapter": "Bibliography:",
+    "page_range": [
+     147,
+     163
+    ],
+    "score": 9.081567478785608,
+    "content_sha256": "01f299e6fc6a9b9c01c645ad2a74cb806466dd9ce4bc97aa2b2bfe1b3f5189bb"
+   },
+   {
+    "file": "chunk_002_Chapter 1_ THE ASTOR FAMILY.md",
+    "chapter": "Chapter 1",
+    "page_range": [
+     5,
+     16
+    ],
+    "score": 7.878317386558531,
+    "content_sha256": "65edfac2c0293befbb7d2ca0aa8da68c62fed75707f327c7d82dfb42d437a758"
+   }
+  ]
+ },
+ {
+  "question": "How many chapters does this book have and what are their page ranges?",
+  "results": [
+   {
+    "file": "chunk_016_NOTES.md",
+    "chapter": "NOTES",
+    "page_range": [
+     167,
+     177
+    ],
+    "score": 25.530676987660684,
+    "content_sha256": "c26a53317cae10711e2c9343cb3970ced282cbf2eae5d3c12f5bf79f61b7f319"
+   },
+   {
+    "file": "chunk_017_PART 2.md",
+    "chapter": "PART 2.",
+    "page_range": [
+     178,
+     181
+    ],
+    "score": 23.09346511167068,
+    "content_sha256": "5a69907c4d8efdf5c2ecef52b5e351e7041fa9aca341db27f2d1ae2d920c7700"
+   },
+   {
+    "file": "chunk_005_THE DuPONTS.md",
+    "chapter": "THE DuPONTS",
+    "page_range": [
+     48,
+     70
+    ],
+    "score": 18.678822017896877,
+    "content_sha256": "497d4024f34d51f17179f76136efdfbd59038ee500bb32d6b06cd78a98eb1ff8"
+   },
+   {
+    "file": "chunk_020_THE SKILL OF LYING.md",
+    "chapter": "THE SKILL OF LYING,",
+    "page_range": [
+     202,
+     269
+    ],
+    "score": 13.859879625256273,
+    "content_sha256": "bbcd0c28a5000cc56ffd620555da59dbc10115c51092606dac6d29f522916590"
+   },
+   {
+    "file": "chunk_007_The Li Family.md",
+    "chapter": "The Li Family",
+    "page_range": [
+     83,
+     96
+    ],
+    "score": 13.828379991260883,
+    "content_sha256": "3041765e5bdf4f59208c7ea982aa648593d20a76a41318b9da88c947fa55843c"
+   }
+  ]
+ },
+ {
+  "question": "Who or what rules the world?",
+  "results": [
+   {
+    "file": "chunk_012_The Rothschild Bloodline.md",
+    "chapter": "The Rothschild Bloodline",
+    "page_range": [
+     114,
+     131
+    ],
+    "score": 11.712083691690559,
+    "content_sha256": "d71bf505b67eb07f12e165ba7e8ec5f43533b37e4f0a1fc2a58fb969dd54f493"
+   },
+   {
+    "file": "chunk_003_Bloodlines of Illuminati.md",
+    "chapter": "Bloodlines of Illuminati",
+    "page_range": [
+     17,
+     26
+    ],
+    "score": 10.586770237377554,
+    "content_sha256": "d9db59b31bf2200603591e170a1e1194cdc1402b2ddf657d6dcceff0bf374806"
+   },
+   {
+    "file": "chunk_014_Bibliography.md",
+    "chapter": "Bibliography:",
+    "page_range": [
+     147,
+     163
+    ],
+    "score": 10.411487897382191,
+    "content_sha256": "69e9704bcc60670ffd4a85c980d5d28b65101193723a648224c46d72ef9d0b48"
+   },
+   {
+    "file": "chunk_020_THE SKILL OF LYING.md",
+    "chapter": "THE SKILL OF LYING,",
+    "page_range": [
+     202,
+     269
+    ],
+    "score": 9.25673549817788,
+    "content_sha256": "5acbd80ded26495097f0032fc1591fb53556be7c5e7cd839c2bbd476eb535876"
+   },
+   {
+    "file": "chunk_005_THE DuPONTS.md",
+    "chapter": "THE DuPONTS",
+    "page_range": [
+     48,
+     70
+    ],
+    "score": 8.401551477068654,
+    "content_sha256": "8a0693a978bd35f20edcea53f5352280a22420bfc834ca48858c74ea31401fb4"
+   }
+  ]
+ },
+ {
+  "question": "What are the bloodlines and how do they pass on?",
+  "results": [
+   {
+    "file": "chunk_003_Bloodlines of Illuminati.md",
+    "chapter": "Bloodlines of Illuminati",
+    "page_range": [
+     17,
+     26
+    ],
+    "score": 15.409830813843275,
+    "content_sha256": "49a76efc1fbd53a945d0603d70e0948d6def0a849c5e3a3c711ad317710b6c37"
+   },
+   {
+    "file": "chunk_007_The Li Family.md",
+    "chapter": "The Li Family",
+    "page_range": [
+     83,
+     96
+    ],
+    "score": 13.729928025663376,
+    "content_sha256": "ac1f11875dd8ac52966aa10b8a9ab4902e5c7a95d8ffee1aef8b7225f1006764"
+   },
+   {
+    "file": "chunk_004_THE COLLINS BLOODLINE.md",
+    "chapter": "THE COLLINS BLOODLINE",
+    "page_range": [
+     27,
+     47
+    ],
+    "score": 13.621747040732494,
+    "content_sha256": "350224641e06d5c1632656f299098380f3ce881673b438ceaa4c226e23cc687e"
+   },
+   {
+    "file": "chunk_016_NOTES.md",
+    "chapter": "NOTES",
+    "page_range": [
+     167,
+     177
+    ],
+    "score": 12.969624514334019,
+    "content_sha256": "e4ddccf5ca10ef0d3e4bd8fa2746e597f97dfad432b00203930d124d36324293"
+   },
+   {
+    "file": "chunk_005_THE DuPONTS.md",
+    "chapter": "THE DuPONTS",
+    "page_range": [
+     48,
+     70
+    ],
+    "score": 12.862962451984451,
+    "content_sha256": "1126af7b4f9a43ae38032fa23f2b4b4eb902104c80ca3fc8fda75ba2c9381a7b"
+   }
+  ]
+ },
+ {
+  "question": "What is the dream world we believe to be real?",
+  "results": [
+   {
+    "file": "chunk_017_PART 2.md",
+    "chapter": "PART 2.",
+    "page_range": [
+     178,
+     181
+    ],
+    "score": 26.82114945180052,
+    "content_sha256": "437cfd33f77a65f22d4b1152046a4a5186c407085c6b2ace093d05c8b37df508"
+   },
+   {
+    "file": "chunk_020_THE SKILL OF LYING.md",
+    "chapter": "THE SKILL OF LYING,",
+    "page_range": [
+     202,
+     269
+    ],
+    "score": 24.51525125404075,
+    "content_sha256": "9ee063454bcfe5f15923f7341bb84bebf8242cdb2e6f64ef8e1242019ca97ac2"
+   }
+  ]
+ },
+ {
+  "question": "What happens in the time loop?",
+  "results": [
+   {
+    "file": "chunk_003_Bloodlines of Illuminati.md",
+    "chapter": "Bloodlines of Illuminati",
+    "page_range": [
+     17,
+     26
+    ],
+    "score": 11.871593080442837,
+    "content_sha256": "63777fcad1414f67d53c89013c036e591ce3f188062f2907372c45fdf04daa6c"
+   },
+   {
+    "file": "chunk_004_THE COLLINS BLOODLINE.md",
+    "chapter": "THE COLLINS BLOODLINE",
+    "page_range": [
+     27,
+     47
+    ],
+    "score": 9.443534341933578,
+    "content_sha256": "fb74a0967bb28fe1642545acca0d38b590c67349ee0d8fd56b6eef71e64f94a6"
+   },
+   {
+    "file": "chunk_020_THE SKILL OF LYING.md",
+    "chapter": "THE SKILL OF LYING,",
+    "page_range": [
+     202,
+     269
+    ],
+    "score": 8.57452315966251,
+    "content_sha256": "e80425fc76e80836d18b80abea67e7b10cf747e7ed1dd1335ee6125cb3172dd2"
+   }
+  ]
+ },
+ {
+  "question": "What is the biggest secret?",
+  "results": [
+   {
+    "file": "chunk_022_McDonald Family.md",
+    "chapter": "McDonald Family",
+    "page_range": [
+     278,
+     284
+    ],
+    "score": 10.216251431769116,
+    "content_sha256": "a4035674f084fcfa097da26444ff8f0121da1329395d7e2b9c0668cd4420701f"
+   },
+   {
+    "file": "chunk_003_Bloodlines of Illuminati.md",
+    "chapter": "Bloodlines of Illuminati",
+    "page_range": [
+     17,
+     26
+    ],
+    "score": 9.12316696062495,
+    "content_sha256": "1db6af75b9585920c4046704818cdb3dfb48b506b818cd617ca6ea4af68146e5"
+   },
+   {
+    "file": "chunk_002_Chapter 1_ THE ASTOR FAMILY.md",
+    "chapter": "Chapter 1",
+    "page_range": [
+     5,
+     16
+    ],
+    "score": 9.028058507388732,
+    "content_sha256": "ed1c8d9ba3ed0dfdf7248a94217a133ffaeed5dae79c7b350fd09c742fbf5448"
+   },
+   {
+    "file": "chunk_012_The Rothschild Bloodline.md",
+    "chapter": "The Rothschild Bloodline",
+    "page_range": [
+     114,
+     131
+    ],
+    "score": 8.456883856212858,
+    "content_sha256": "864b774574031a42665548577452a60d75e5dafb030e7a0fbb879176e523b920"
+   },
+   {
+    "file": "chunk_005_THE DuPONTS.md",
+    "chapter": "THE DuPONTS",
+    "page_range": [
+     48,
+     70
+    ],
+    "score": 7.644209548977228,
+    "content_sha256": "3c4971212b96983b560dc3fe365306ec700b3350871013ca53aaa0796f194cb4"
+   }
+  ]
+ },
+ {
+  "question": "Who are the reptilians?",
+  "results": []
+ },
+ {
+  "question": "What is the planetary dark box?",
+  "results": [
+   {
+    "file": "chunk_021_The Reynolds Bloodline.md",
+    "chapter": "The Reynolds Bloodline",
+    "page_range": [
+     270,
+     277
+    ],
+    "score": 16.29012079708591,
+    "content_sha256": "52c47d4f2ad9bbac829913530b30b2377cf5257d22b22ca22f6b8d32c8c1a2ea"
+   },
+   {
+    "file": "chunk_020_THE SKILL OF LYING.md",
+    "chapter": "THE SKILL OF LYING,",
+    "page_range": [
+     202,
+     269
+    ],
+    "score": 14.433547744274602,
+    "content_sha256": "a0f638d9b448922301c7cd65fbe5d0fe409c7e7b5f82c2f6e0536710562ee8f0"
+   },
+   {
+    "file": "chunk_001_Front matter.md",
+    "chapter": "Front matter",
+    "page_range": [
+     1,
+     4
+    ],
+    "score": 8.935957594595893,
+    "content_sha256": "1286b37b3c310b9e3295bb4c2618486a890f7ad31ec624c0b496fa48a1ed7a66"
+   },
+   {
+    "file": "chunk_017_PART 2.md",
+    "chapter": "PART 2.",
+    "page_range": [
+     178,
+     181
+    ],
+    "score": 8.857939522385745,
+    "content_sha256": "aa28c3d9f5255d0fb780f6eec99d346506c2fcd97fcd7d765f76388698db6592"
+   },
+   {
+    "file": "chunk_005_THE DuPONTS.md",
+    "chapter": "THE DuPONTS",
+    "page_range": [
+     48,
+     70
+    ],
+    "score": 8.804585072030495,
+    "content_sha256": "9fbacc6118d6595f819f363e52636edcfdedf08933a611f1f3c0dd4da8e15326"
+   }
+  ]
+ },
+ {
+  "question": "What did Alice in Wonderland have to do with the World Trade Center?",
+  "results": [
+   {
+    "file": "chunk_020_THE SKILL OF LYING.md",
+    "chapter": "THE SKILL OF LYING,",
+    "page_range": [
+     202,
+     269
+    ],
+    "score": 36.138222175519346,
+    "content_sha256": "c97b755eade62aed302ae496ef43493f86e59a86c1def8b42addc343f2d5741f"
+   }
+  ]
+ },
+ {
+  "question": "What is the secret ritual of the O.T.O.?",
+  "results": [
+   {
+    "file": "chunk_015_The Russell Bloodline.md",
+    "chapter": "The Russell Bloodline",
+    "page_range": [
+     164,
+     166
+    ],
+    "score": 10.805071106897916,
+    "content_sha256": "5ede159cbb92269d23bd0c1c7c07731e6caf4d7a3cc1b49f917d94895588385b"
+   },
+   {
+    "file": "chunk_010_PREFACE.md",
+    "chapter": "PREFACE.",
+    "page_range": [
+     111,
+     112
+    ],
+    "score": 9.586381846336074,
+    "content_sha256": "9478a16ca30272a23375fce9f7fed54e70a79ae7dc5025200a837ef3b80fd7e3"
+   },
+   {
+    "file": "chunk_007_The Li Family.md",
+    "chapter": "The Li Family",
+    "page_range": [
+     83,
+     96
+    ],
+    "score": 8.951539052853033,
+    "content_sha256": "521a9c628a6f64e41f06b0e1d11095102562ff80faf1e6e5a21fed696764de3e"
+   },
+   {
+    "file": "chunk_008_THE ONASSIS BLOODLINE.md",
+    "chapter": "THE ONASSIS BLOODLINE",
+    "page_range": [
+     97,
+     104
+    ],
+    "score": 8.589259914086831,
+    "content_sha256": "f4d15ff3a33b0dbbfeb6bf6938a208cf17051da5f5f856ef2897fd354cbd5c20"
+   },
+   {
+    "file": "chunk_004_THE COLLINS BLOODLINE.md",
+    "chapter": "THE COLLINS BLOODLINE",
+    "page_range": [
+     27,
+     47
+    ],
+    "score": 8.491468086827084,
+    "content_sha256": "f2c812dfc34b170b912632df0359b71ce323d87acb84499d6104ba9f36432174"
+   }
+  ]
+ },
+ {
+  "question": "How does mind control work?",
+  "results": [
+   {
+    "file": "chunk_020_THE SKILL OF LYING.md",
+    "chapter": "THE SKILL OF LYING,",
+    "page_range": [
+     202,
+     269
+    ],
+    "score": 13.808801424032033,
+    "content_sha256": "4d2d8481500eed5b37a177e34b04521b57451f119f548aa621d974b87663dc35"
+   },
+   {
+    "file": "chunk_022_McDonald Family.md",
+    "chapter": "McDonald Family",
+    "page_range": [
+     278,
+     284
+    ],
+    "score": 12.87210424133821,
+    "content_sha256": "fd6e33ad81d99ff3ba1a90b2c1fc9f424ca7a939b25d480c09202838944295a3"
+   },
+   {
+    "file": "chunk_018_THE VAN DUYN BLOODLINE.md",
+    "chapter": "THE VAN DUYN BLOODLINE.",
+    "page_range": [
+     182,
+     198
+    ],
+    "score": 12.858189472583794,
+    "content_sha256": "0c88d98ae01a71d505b2d91f0b103f9b4edddc99cc54b54759c6d4c5e0de0f6b"
+   },
+   {
+    "file": "chunk_023_THE KRUPPS _ THE ILLUMINATI.md",
+    "chapter": "THE KRUPPS & THE ILLUMINATI",
+    "page_range": [
+     285,
+     292
+    ],
+    "score": 12.612594797114767,
+    "content_sha256": "7482d997c2ba03cc43401d6175e790ce20207b08d63bf0d7a0c8f1ce2ce6f171"
+   },
+   {
+    "file": "chunk_003_Bloodlines of Illuminati.md",
+    "chapter": "Bloodlines of Illuminati",
+    "page_range": [
+     17,
+     26
+    ],
+    "score": 12.592040633570933,
+    "content_sha256": "5e13bb8f82f42aebf33d534e0e1dbe199832bcc160bf761c95023784e63c0452"
+   }
+  ]
+ },
+ {
+  "question": "What is infinite love?",
+  "results": [
+   {
+    "file": "chunk_006_THE KENNEDY FAMILY.md",
+    "chapter": "THE KENNEDY FAMILY",
+    "page_range": [
+     71,
+     82
+    ],
+    "score": 5.759407836798394,
+    "content_sha256": "368e4980b6a2f7e23c390f90aac8676faf818716e3d6a4b558c8f111b04fc371"
+   },
+   {
+    "file": "chunk_001_Front matter.md",
+    "chapter": "Front matter",
+    "page_range": [
+     1,
+     4
+    ],
+    "score": 5.7145308755409445,
+    "content_sha256": "e4bd09d039e1a961350ae9766216c12e1484076a94fdc6dd8dc936bb2c7c834e"
+   },
+   {
+    "file": "chunk_020_THE SKILL OF LYING.md",
+    "chapter": "THE SKILL OF LYING,",
+    "page_range": [
+     202,
+     269
+    ],
+    "score": 4.8302542300478075,
+    "content_sha256": "e175b61dc9bb80081fd521a6dda086c99440a399b074118cba8af1201470f5f6"
+   },
+   {
+    "file": "chunk_013_Part I.md",
+    "chapter": "Part I",
+    "page_range": [
+     132,
+     146
+    ],
+    "score": 4.724142044770064,
+    "content_sha256": "13ec2132e798f11c5ed2a4ac688d77d312fa4b6c4c6f72ed5711afcb7de5e83d"
+   },
+   {
+    "file": "chunk_017_PART 2.md",
+    "chapter": "PART 2.",
+    "page_range": [
+     178,
+     181
+    ],
+    "score": 4.471156474738885,
+    "content_sha256": "aa28c3d9f5255d0fb780f6eec99d346506c2fcd97fcd7d765f76388698db6592"
+   }
+  ]
+ },
+ {
+  "question": "What is the protocol of the learned elders of Zion?",
+  "results": [
+   {
+    "file": "chunk_012_The Rothschild Bloodline.md",
+    "chapter": "The Rothschild Bloodline",
+    "page_range": [
+     114,
+     131
+    ],
+    "score": 21.022288996334872,
+    "content_sha256": "05bae18d733162e1b32874089e99303e3a974732d19e796e02cc150333608aa9"
+   },
+   {
+    "file": "chunk_006_THE KENNEDY FAMILY.md",
+    "chapter": "THE KENNEDY FAMILY",
+    "page_range": [
+     71,
+     82
+    ],
+    "score": 17.31662685568266,
+    "content_sha256": "8dbe46c304adf6d043459bca7a79c27657750de88ebef5db8154800a4a9df145"
+   },
+   {
+    "file": "chunk_017_PART 2.md",
+    "chapter": "PART 2.",
+    "page_range": [
+     178,
+     181
+    ],
+    "score": 13.57875959984749,
+    "content_sha256": "de77e51a696273d28dee02d0e4c3ceba9de8916ee72d302bc40ba068fd54ef2d"
+   },
+   {
+    "file": "chunk_007_The Li Family.md",
+    "chapter": "The Li Family",
+    "page_range": [
+     83,
+     96
+    ],
+    "score": 12.236931832353802,
+    "content_sha256": "f5d93e104d78840157bf3342e34774d3c5f573736a96def2109f2c6a90256bbe"
+   },
+   {
+    "file": "chunk_021_The Reynolds Bloodline.md",
+    "chapter": "The Reynolds Bloodline",
+    "page_range": [
+     270,
+     277
+    ],
+    "score": 11.56479133169031,
+    "content_sha256": "3b34d94b07715c2669b9ac7d782300ab53e3338290fe3955f7584bf009039a85"
+   }
+  ]
+ },
+ {
+  "question": "What is the robots' rebellion about?",
+  "results": [
+   {
+    "file": "chunk_013_Part I.md",
+    "chapter": "Part I",
+    "page_range": [
+     132,
+     146
+    ],
+    "score": 7.453027770002039,
+    "content_sha256": "3012644c428bcb47f3eb51b28874e1852e71adcf25749c3ea18df18aea35b113"
+   }
+  ]
+ },
+ {
+  "question": "What does this book say about the Moon?",
+  "results": [
+   {
+    "file": "chunk_009_The Rockefeller Bloodline.md",
+    "chapter": "The Rockefeller Bloodline",
+    "page_range": [
+     105,
+     110
+    ],
+    "score": 15.562702895167483,
+    "content_sha256": "bc927b0e989e8c16b108638e5442aed85a5d38133484e2dee22e6a84916b47cf"
+   },
+   {
+    "file": "chunk_004_THE COLLINS BLOODLINE.md",
+    "chapter": "THE COLLINS BLOODLINE",
+    "page_range": [
+     27,
+     47
+    ],
+    "score": 13.572868253699728,
+    "content_sha256": "58a1f54e19b285e788039a6b1dc54a35af0bef61f94bb176e4531591d42be33b"
+   },
+   {
+    "file": "chunk_020_THE SKILL OF LYING.md",
+    "chapter": "THE SKILL OF LYING,",
+    "page_range": [
+     202,
+     269
+    ],
+    "score": 10.025486840005605,
+    "content_sha256": "5acbd80ded26495097f0032fc1591fb53556be7c5e7cd839c2bbd476eb535876"
+   },
+   {
+    "file": "chunk_002_Chapter 1_ THE ASTOR FAMILY.md",
+    "chapter": "Chapter 1",
+    "page_range": [
+     5,
+     16
+    ],
+    "score": 7.940947094270783,
+    "content_sha256": "4a750a9689e7084c49738c72480e25a6d696d58710b6332c38eb10748098dddc"
+   }
+  ]
+ },
+ {
+  "question": "What is the Second Coming?",
+  "results": [
+   {
+    "file": "chunk_016_NOTES.md",
+    "chapter": "NOTES",
+    "page_range": [
+     167,
+     177
+    ],
+    "score": 8.721047374641024,
+    "content_sha256": "e395b5dd5538010b6822a30dce8cf0409daaa9bd5d3f8583b06817bee65fa473"
+   },
+   {
+    "file": "chunk_017_PART 2.md",
+    "chapter": "PART 2.",
+    "page_range": [
+     178,
+     181
+    ],
+    "score": 8.247152404255388,
+    "content_sha256": "28b7c79c76c8e27fdef7e06ad616bdd605b240f3272d74fc9f273183aea5d216"
+   },
+   {
+    "file": "chunk_005_THE DuPONTS.md",
+    "chapter": "THE DuPONTS",
+    "page_range": [
+     48,
+     70
+    ],
+    "score": 7.603554195279712,
+    "content_sha256": "c2f2c2ee87c6af07479e714a26dfa4281e6b7f4e933bd82604dee9f1a679fa19"
+   },
+   {
+    "file": "chunk_004_THE COLLINS BLOODLINE.md",
+    "chapter": "THE COLLINS BLOODLINE",
+    "page_range": [
+     27,
+     47
+    ],
+    "score": 6.974764005520878,
+    "content_sha256": "8ce74d17e0aa8866edf799170d6d628fead811dda0f6839317f5cca813b5859b"
+   },
+   {
+    "file": "chunk_008_THE ONASSIS BLOODLINE.md",
+    "chapter": "THE ONASSIS BLOODLINE",
+    "page_range": [
+     97,
+     104
+    ],
+    "score": 6.948469878578132,
+    "content_sha256": "2500d99b8cde0e7c6cdef2e3a880d18a1afc8059842a7a3ecf0b5a2e7c6ae744"
+   }
+  ]
+ },
+ {
+  "question": "What does the author conclude?",
+  "results": [
+   {
+    "file": "chunk_005_THE DuPONTS.md",
+    "chapter": "THE DuPONTS",
+    "page_range": [
+     48,
+     70
+    ],
+    "score": 13.00823746091548,
+    "content_sha256": "a0b479d2b8c7a97d0e2ddfa168475d53725e5ec9b9b237feef4dba46b81511f6"
+   },
+   {
+    "file": "chunk_013_Part I.md",
+    "chapter": "Part I",
+    "page_range": [
+     132,
+     146
+    ],
+    "score": 9.354002464375027,
+    "content_sha256": "9b699c28977efcdde5095c08323bcc93fccadec64f33070e8f01635634f86670"
+   }
+  ]
+ },
+ {
+  "question": "What does the first chapter or first article of this book cover?",
+  "results": [
+   {
+    "file": "chunk_002_Chapter 1_ THE ASTOR FAMILY.md",
+    "chapter": "Chapter 1",
+    "page_range": [
+     5,
+     16
+    ],
+    "score": 33.4111145759222,
+    "content_sha256": "7bb3c4c17bce41b8c29ec51e21d82935ff9794ae6507752de4ff3ed24fecf422"
+   }
+  ]
+ },
+ {
+  "question": "Summarise this book in one paragraph.",
+  "results": [
+   {
+    "file": "chunk_015_The Russell Bloodline.md",
+    "chapter": "The Russell Bloodline",
+    "page_range": [
+     164,
+     166
+    ],
+    "score": 11.43380830492108,
+    "content_sha256": "5969d08c9fcffb9e3cefc3dda47c6c01cfbc92dbf185f80e43cb587577e870ac"
+   },
+   {
+    "file": "chunk_018_THE VAN DUYN BLOODLINE.md",
+    "chapter": "THE VAN DUYN BLOODLINE.",
+    "page_range": [
+     182,
+     198
+    ],
+    "score": 10.464267542062311,
+    "content_sha256": "0c88d98ae01a71d505b2d91f0b103f9b4edddc99cc54b54759c6d4c5e0de0f6b"
+   },
+   {
+    "file": "chunk_004_THE COLLINS BLOODLINE.md",
+    "chapter": "THE COLLINS BLOODLINE",
+    "page_range": [
+     27,
+     47
+    ],
+    "score": 9.489074129900803,
+    "content_sha256": "8c078ddb9e698944c609d8d03f1fe2bb78920558a03e75fe3bafb723656e4006"
+   },
+   {
+    "file": "chunk_012_The Rothschild Bloodline.md",
+    "chapter": "The Rothschild Bloodline",
+    "page_range": [
+     114,
+     131
+    ],
+    "score": 8.389506915825454,
+    "content_sha256": "cb82d92954629b4cf1b876e791893dd01d40403c4913b8db59eef293ea1d3c7d"
+   },
+   {
+    "file": "chunk_005_THE DuPONTS.md",
+    "chapter": "THE DuPONTS",
+    "page_range": [
+     48,
+     70
+    ],
+    "score": 7.850034189926626,
+    "content_sha256": "47e65407f845ff3446f532c8ee6e9e78b79859dc3dc03ddbe6c30a67dd51e5a2"
+   }
+  ]
+ }
+]

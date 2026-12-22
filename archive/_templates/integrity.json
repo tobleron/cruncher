@@ -1,0 +1,11 @@
+{
+  "_comment": "Skeleton for an entry's integrity.json. scope and files are written by DataCruncher._write_integrity_manifest; the file list is checked against _archive_core_files, so search_index.json must be added in the same pass as the index itself or the entry reports an integrity error.",
+  "algorithm": "sha256",
+  "scope": "cksum, original source, map.yaml, and chunks/*.md",
+  "files": {
+    "cksum": "<sha256 of the cksum file>",
+    "map.yaml": "<sha256 of map.yaml>",
+    "original.pdf": "<sha256 of the archived source>",
+    "chunks/chunk_001_Title.md": "<sha256 of the chunk>"
+  }
+}

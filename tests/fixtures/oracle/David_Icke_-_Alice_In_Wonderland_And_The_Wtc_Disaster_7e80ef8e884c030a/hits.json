@@ -1,0 +1,458 @@
+[
+ {
+  "question": "What is the table of contents of this book?",
+  "results": []
+ },
+ {
+  "question": "How many chapters does this book have and what are their page ranges?",
+  "results": [
+   {
+    "file": "chunk_002_Come on_ what are we waiting for.md",
+    "chapter": "Come on, what are we waiting for?",
+    "page_range": [
+     7,
+     8
+    ],
+    "score": 11.715109126383835,
+    "content_sha256": "3b317ad1b1a0145c08f7bd2ba673a2bb2ecbe9a6bbd8b4358ba31e20efe818b1"
+   },
+   {
+    "file": "chunk_003_The Biggest Secret - an Interview with David Icke_ Articles by David Icke.md",
+    "chapter": "The Biggest Secret - an Interview with David Icke~ Articles by David Icke",
+    "page_range": [
+     9,
+     22
+    ],
+    "score": 11.494764782204577,
+    "content_sha256": "32852e5bab2ee0ca0528c7784942d97f57c47a10fd9a01a7c719b03b99534bb7"
+   },
+   {
+    "file": "chunk_001_Alice In Wonderland And The World Trade Center Disaster.md",
+    "chapter": "Alice In Wonderland And The World Trade Center Disaster",
+    "page_range": [
+     1,
+     6
+    ],
+    "score": 7.669756023531837,
+    "content_sha256": "7aba4ba9a3e0325e10d4f4b6cb1148a538769eaf8b89515ca9516a731ddfcff8"
+   },
+   {
+    "file": "chunk_004_Bridge of Love USA.md",
+    "chapter": "Bridge of Love USA",
+    "page_range": [
+     23,
+     26
+    ],
+    "score": 7.336709962362692,
+    "content_sha256": "6c6eb8e31a16ebaccfd13aad50320c5de36274fb496cba354fea743d24f8a2d0"
+   }
+  ]
+ },
+ {
+  "question": "Who or what rules the world?",
+  "results": [
+   {
+    "file": "chunk_001_Alice In Wonderland And The World Trade Center Disaster.md",
+    "chapter": "Alice In Wonderland And The World Trade Center Disaster",
+    "page_range": [
+     1,
+     6
+    ],
+    "score": 6.209991999648127,
+    "content_sha256": "478bc8ddd54ae9429219f434ba7c1df4af85afd286267227ee3861e78793477d"
+   },
+   {
+    "file": "chunk_003_The Biggest Secret - an Interview with David Icke_ Articles by David Icke.md",
+    "chapter": "The Biggest Secret - an Interview with David Icke~ Articles by David Icke",
+    "page_range": [
+     9,
+     22
+    ],
+    "score": 3.942650619654806,
+    "content_sha256": "3cce90d984f613ff39ccbe891db304eb8aead6bf9cb8fe6444699b17bbdb82c8"
+   },
+   {
+    "file": "chunk_002_Come on_ what are we waiting for.md",
+    "chapter": "Come on, what are we waiting for?",
+    "page_range": [
+     7,
+     8
+    ],
+    "score": 3.4116442892407735,
+    "content_sha256": "85f32f8fc9ec27254cafb41d877f6a4f6c355e1f4af3347c503d8c6e656a7218"
+   },
+   {
+    "file": "chunk_004_Bridge of Love USA.md",
+    "chapter": "Bridge of Love USA",
+    "page_range": [
+     23,
+     26
+    ],
+    "score": 3.369287302738765,
+    "content_sha256": "481059650737f893ebd836930693c5228e15bbd2d5b71f5d256297e71546b8b3"
+   }
+  ]
+ },
+ {
+  "question": "What are the bloodlines and how do they pass on?",
+  "results": [
+   {
+    "file": "chunk_003_The Biggest Secret - an Interview with David Icke_ Articles by David Icke.md",
+    "chapter": "The Biggest Secret - an Interview with David Icke~ Articles by David Icke",
+    "page_range": [
+     9,
+     22
+    ],
+    "score": 10.947874609923122,
+    "content_sha256": "d7983f9e8f80e448e70e4eb19d5332d0f7a34b0f7bfc661f380b0b80687be7f6"
+   }
+  ]
+ },
+ {
+  "question": "What is the dream world we believe to be real?",
+  "results": [
+   {
+    "file": "chunk_001_Alice In Wonderland And The World Trade Center Disaster.md",
+    "chapter": "Alice In Wonderland And The World Trade Center Disaster",
+    "page_range": [
+     1,
+     6
+    ],
+    "score": 10.287719752660252,
+    "content_sha256": "06f964f028459901822cb87c34824004814168af1513792e38c31c88130394d1"
+   },
+   {
+    "file": "chunk_003_The Biggest Secret - an Interview with David Icke_ Articles by David Icke.md",
+    "chapter": "The Biggest Secret - an Interview with David Icke~ Articles by David Icke",
+    "page_range": [
+     9,
+     22
+    ],
+    "score": 9.63903841413605,
+    "content_sha256": "4a2a3ea889782622ec7295765cc26ab8499e97423a0fe1de7fa030359c2a3c19"
+   },
+   {
+    "file": "chunk_004_Bridge of Love USA.md",
+    "chapter": "Bridge of Love USA",
+    "page_range": [
+     23,
+     26
+    ],
+    "score": 6.859818073772871,
+    "content_sha256": "481059650737f893ebd836930693c5228e15bbd2d5b71f5d256297e71546b8b3"
+   }
+  ]
+ },
+ {
+  "question": "What happens in the time loop?",
+  "results": [
+   {
+    "file": "chunk_001_Alice In Wonderland And The World Trade Center Disaster.md",
+    "chapter": "Alice In Wonderland And The World Trade Center Disaster",
+    "page_range": [
+     1,
+     6
+    ],
+    "score": 6.447901820385242,
+    "content_sha256": "2c0066b1793e40e4b181b306ef457a94c2a0869d4e42559b9d322a87b9c5339d"
+   },
+   {
+    "file": "chunk_003_The Biggest Secret - an Interview with David Icke_ Articles by David Icke.md",
+    "chapter": "The Biggest Secret - an Interview with David Icke~ Articles by David Icke",
+    "page_range": [
+     9,
+     22
+    ],
+    "score": 3.8310057221215597,
+    "content_sha256": "18dc4b65d1d6d35e401e62405cdfb4608721b94d3627b4a41d927e1557222876"
+   },
+   {
+    "file": "chunk_002_Come on_ what are we waiting for.md",
+    "chapter": "Come on, what are we waiting for?",
+    "page_range": [
+     7,
+     8
+    ],
+    "score": 3.4116442892407735,
+    "content_sha256": "7563eda0bdcbd4dcf4e8949557c7d0bf81fe84c51a5b8ef9c2e907b53ecfef20"
+   }
+  ]
+ },
+ {
+  "question": "What is the biggest secret?",
+  "results": [
+   {
+    "file": "chunk_003_The Biggest Secret - an Interview with David Icke_ Articles by David Icke.md",
+    "chapter": "The Biggest Secret - an Interview with David Icke~ Articles by David Icke",
+    "page_range": [
+     9,
+     22
+    ],
+    "score": 13.48491300970304,
+    "content_sha256": "18dc4b65d1d6d35e401e62405cdfb4608721b94d3627b4a41d927e1557222876"
+   }
+  ]
+ },
+ {
+  "question": "Who are the reptilians?",
+  "results": [
+   {
+    "file": "chunk_003_The Biggest Secret - an Interview with David Icke_ Articles by David Icke.md",
+    "chapter": "The Biggest Secret - an Interview with David Icke~ Articles by David Icke",
+    "page_range": [
+     9,
+     22
+    ],
+    "score": 1.8898129397356982,
+    "content_sha256": "e947b7e13a9ce89ea165176a230196f85514cc913eb90483a4ed35921c283712"
+   }
+  ]
+ },
+ {
+  "question": "What is the planetary dark box?",
+  "results": []
+ },
+ {
+  "question": "What did Alice in Wonderland have to do with the World Trade Center?",
+  "results": [
+   {
+    "file": "chunk_001_Alice In Wonderland And The World Trade Center Disaster.md",
+    "chapter": "Alice In Wonderland And The World Trade Center Disaster",
+    "page_range": [
+     1,
+     6
+    ],
+    "score": 24.06062997465837,
+    "content_sha256": "478bc8ddd54ae9429219f434ba7c1df4af85afd286267227ee3861e78793477d"
+   }
+  ]
+ },
+ {
+  "question": "What is the secret ritual of the O.T.O.?",
+  "results": [
+   {
+    "file": "chunk_003_The Biggest Secret - an Interview with David Icke_ Articles by David Icke.md",
+    "chapter": "The Biggest Secret - an Interview with David Icke~ Articles by David Icke",
+    "page_range": [
+     9,
+     22
+    ],
+    "score": 7.875379608140962,
+    "content_sha256": "d9432eb3a64d9248ba8f921387fca1fffcff64624e4f5d8aa7c2729aa05adfbe"
+   },
+   {
+    "file": "chunk_001_Alice In Wonderland And The World Trade Center Disaster.md",
+    "chapter": "Alice In Wonderland And The World Trade Center Disaster",
+    "page_range": [
+     1,
+     6
+    ],
+    "score": 3.97971051700061,
+    "content_sha256": "194735380958fe3fcb791d4e573711bbb53a81288cc997a1901789a185e2f88d"
+   }
+  ]
+ },
+ {
+  "question": "How does mind control work?",
+  "results": [
+   {
+    "file": "chunk_004_Bridge of Love USA.md",
+    "chapter": "Bridge of Love USA",
+    "page_range": [
+     23,
+     26
+    ],
+    "score": 9.860509637906784,
+    "content_sha256": "9adf0e1b122888a2884a5ed826c67bd1eedd15cfc3541676ee4e7b3551be63b7"
+   },
+   {
+    "file": "chunk_003_The Biggest Secret - an Interview with David Icke_ Articles by David Icke.md",
+    "chapter": "The Biggest Secret - an Interview with David Icke~ Articles by David Icke",
+    "page_range": [
+     9,
+     22
+    ],
+    "score": 8.286996629112622,
+    "content_sha256": "a2c544d2dd60c3ad2f9175ff4014568fef400c5c091b7395a27ac6c81505e2c9"
+   },
+   {
+    "file": "chunk_001_Alice In Wonderland And The World Trade Center Disaster.md",
+    "chapter": "Alice In Wonderland And The World Trade Center Disaster",
+    "page_range": [
+     1,
+     6
+    ],
+    "score": 7.784318498828311,
+    "content_sha256": "478bc8ddd54ae9429219f434ba7c1df4af85afd286267227ee3861e78793477d"
+   },
+   {
+    "file": "chunk_002_Come on_ what are we waiting for.md",
+    "chapter": "Come on, what are we waiting for?",
+    "page_range": [
+     7,
+     8
+    ],
+    "score": 6.4580177573577675,
+    "content_sha256": "f8fa689dd6b9555cb5564f6e9a94514388633b163ea7a480bdcab8fdbeb459e3"
+   }
+  ]
+ },
+ {
+  "question": "What is infinite love?",
+  "results": [
+   {
+    "file": "chunk_004_Bridge of Love USA.md",
+    "chapter": "Bridge of Love USA",
+    "page_range": [
+     23,
+     26
+    ],
+    "score": 11.985694590715173,
+    "content_sha256": "2bd150ba6410f13f7d3bed0160f38dca137b793e858b68cfbc3bb5f99f542e34"
+   }
+  ]
+ },
+ {
+  "question": "What is the protocol of the learned elders of Zion?",
+  "results": []
+ },
+ {
+  "question": "What is the robots' rebellion about?",
+  "results": []
+ },
+ {
+  "question": "What does this book say about the Moon?",
+  "results": [
+   {
+    "file": "chunk_003_The Biggest Secret - an Interview with David Icke_ Articles by David Icke.md",
+    "chapter": "The Biggest Secret - an Interview with David Icke~ Articles by David Icke",
+    "page_range": [
+     9,
+     22
+    ],
+    "score": 4.705943321387426,
+    "content_sha256": "74386dc7f4436be6d9752a1cb093e031908afa1adde1abd488aa40812feadde7"
+   }
+  ]
+ },
+ {
+  "question": "What is the Second Coming?",
+  "results": [
+   {
+    "file": "chunk_001_Alice In Wonderland And The World Trade Center Disaster.md",
+    "chapter": "Alice In Wonderland And The World Trade Center Disaster",
+    "page_range": [
+     1,
+     6
+    ],
+    "score": 4.8981052516930585,
+    "content_sha256": "25600d577fd4f8a2156c5a47357f35938c25e97e890c011c82a209b1c72c6c6f"
+   },
+   {
+    "file": "chunk_003_The Biggest Secret - an Interview with David Icke_ Articles by David Icke.md",
+    "chapter": "The Biggest Secret - an Interview with David Icke~ Articles by David Icke",
+    "page_range": [
+     9,
+     22
+    ],
+    "score": 3.6601781388568866,
+    "content_sha256": "82987b25a4c64b3edea12d09b76b797120951c3f2af18051e3c75d3501d06fad"
+   }
+  ]
+ },
+ {
+  "question": "What does the author conclude?",
+  "results": [
+   {
+    "file": "chunk_004_Bridge of Love USA.md",
+    "chapter": "Bridge of Love USA",
+    "page_range": [
+     23,
+     26
+    ],
+    "score": 3.4905307710341065,
+    "content_sha256": "45a9e823f720b5ac286ed0522eafed60f685465e192b50d2ec9470be0d05e9ce"
+   },
+   {
+    "file": "chunk_003_The Biggest Secret - an Interview with David Icke_ Articles by David Icke.md",
+    "chapter": "The Biggest Secret - an Interview with David Icke~ Articles by David Icke",
+    "page_range": [
+     9,
+     22
+    ],
+    "score": 2.348057173423351,
+    "content_sha256": "f845da33c4f84c7c7be43dff60477b5b3a7af85f325f6751ff3862f917fc409b"
+   }
+  ]
+ },
+ {
+  "question": "What does the first chapter or first article of this book cover?",
+  "results": [
+   {
+    "file": "chunk_001_Alice In Wonderland And The World Trade Center Disaster.md",
+    "chapter": "Alice In Wonderland And The World Trade Center Disaster",
+    "page_range": [
+     1,
+     6
+    ],
+    "score": 5.277317765858538,
+    "content_sha256": "478bc8ddd54ae9429219f434ba7c1df4af85afd286267227ee3861e78793477d"
+   },
+   {
+    "file": "chunk_004_Bridge of Love USA.md",
+    "chapter": "Bridge of Love USA",
+    "page_range": [
+     23,
+     26
+    ],
+    "score": 4.487825277043852,
+    "content_sha256": "45a9e823f720b5ac286ed0522eafed60f685465e192b50d2ec9470be0d05e9ce"
+   },
+   {
+    "file": "chunk_003_The Biggest Secret - an Interview with David Icke_ Articles by David Icke.md",
+    "chapter": "The Biggest Secret - an Interview with David Icke~ Articles by David Icke",
+    "page_range": [
+     9,
+     22
+    ],
+    "score": 4.401842395406082,
+    "content_sha256": "68c00c8045939c2dba061f29b2afd7e00b6acaac312b9c59920e7fb3dff826fb"
+   }
+  ]
+ },
+ {
+  "question": "Summarise this book in one paragraph.",
+  "results": [
+   {
+    "file": "chunk_003_The Biggest Secret - an Interview with David Icke_ Articles by David Icke.md",
+    "chapter": "The Biggest Secret - an Interview with David Icke~ Articles by David Icke",
+    "page_range": [
+     9,
+     22
+    ],
+    "score": 4.405525099457642,
+    "content_sha256": "d7983f9e8f80e448e70e4eb19d5332d0f7a34b0f7bfc661f380b0b80687be7f6"
+   },
+   {
+    "file": "chunk_002_Come on_ what are we waiting for.md",
+    "chapter": "Come on, what are we waiting for?",
+    "page_range": [
+     7,
+     8
+    ],
+    "score": 3.7907158769341924,
+    "content_sha256": "a4df751974bbfbd397a0ed688ecf41a3c17be1550dc74e285805f4c5dcf257aa"
+   },
+   {
+    "file": "chunk_001_Alice In Wonderland And The World Trade Center Disaster.md",
+    "chapter": "Alice In Wonderland And The World Trade Center Disaster",
+    "page_range": [
+     1,
+     6
+    ],
+    "score": 2.6866257584938507,
+    "content_sha256": "25600d577fd4f8a2156c5a47357f35938c25e97e890c011c82a209b1c72c6c6f"
+   }
+  ]
+ }
+]

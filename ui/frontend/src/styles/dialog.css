@@ -1,0 +1,134 @@
+/* Dialog — dialog.css
+ *
+ * The dialog frame — backdrop, centring, card. UI_Preferences.md §1.
+ *
+ * Split out of `styles.css` in task 00169 step 0, from the recurring 00001
+ * architecture audit: the file was 1200 lines across 11 concerns and every task
+ * cited it by absolute line number. Every rule below is verbatim from its original
+ * range — no selector moved and no declaration was edited — so the cascade is
+ * preserved by the import order in `main.js`.
+ */
+
+/* ---------- the dialog frame (task 00164, reused by 00167) ---------- */
+/* One frame for every modal card: backdrop, centring, focus trap, Escape/backdrop
+   cancel, focus return. `Dialog.svelte` owns the frame; consumers supply only the card
+   content. The backdrop **blurs** what is behind it (`UI_Preferences.md` §1) and dims it;
+   a click on the backdrop cancels, exactly as Escape does. The card rises on the signature
+   motion — `appear` at `--motion-enter` on `--motion-ease` — and the backdrop fades. */
+.dialog-backdrop {
+  position: fixed; inset: 0; z-index: 40;
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+  background: rgba(10, 10, 12, 0.32);
+  backdrop-filter: blur(var(--blur)) saturate(1.2);
+  animation: fade-in var(--motion-enter) var(--motion-ease);
+}
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+.dialog-card {
+  width: min(420px, 100%);
+  max-height: min(80vh, 620px);
+  overflow-y: auto; overscroll-behavior: contain;
+  background: var(--surface-raised);
+  border: 1px solid var(--edge-rest);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-surface);
+  padding: 14px 16px 12px;
+  display: flex; flex-direction: column; gap: 10px;
+  /* the signature entrance */
+  animation: appear var(--motion-enter) var(--motion-ease);
+}
+.dialog-card h2 { margin: 0; font-size: 13px; }
+
+/* Consumers size the card through their own slot class. The pair dialog is wider than
+   the menubar dialogs because it carries a figure and two pickers; the menubar cards
+   are narrower and content-sized (task 00167). */
+.menu-dialog { width: min(360px, 100%); }
+/* Task 00178 (reader: "it should be more compact dialog box it's too tall"). The frame caps every
+   card at `min(80vh, 620px)`, and the Library's list is **1 569 px** for 45 entries, so the card
+   sat at its ceiling — 69% of a 900 px viewport — with the rows past row 16 unreachable without
+   scrolling inside a small box. The cap is derived from the row pitch rather than picked, and
+   then **measured**: a row is 29 px with a 6 px gap, so ten whole rows are 10 × 29 + 9 × 6 =
+   **344 px** of list. A first attempt at 433 px left **34 px** of slack (measured: a 433 px card
+   shows a 378 px list area), which would have shown an eleventh row half-cut — so the cap is
+   **399 px**, giving a 344 px list area and exactly ten rows with nothing of the eleventh showing.
+   That is 44% of a 900 px viewport against the ceiling's 69%. The other cards keep the frame's
+   ceiling, because none of them outgrow it. */
+.menu-dialog.library { max-height: 399px; }
+/* Task 00179: the export card — a heading, two entries, one status line and Cancel. The
+   longest line in it is the status text ("Nothing to export yet — open a conversation with at
+   least one message."), which wraps at **320 px** in two lines; the entries are shorter than the
+   card's own text column, so nothing is set by them. Narrower than the Search card's 420 px,
+   which carries a field and a result list. */
+.menu-dialog.export { width: min(320px, 100%); }
+.menu-dialog.search { width: min(420px, 100%); }
+.menu-dialog.settings { width: min(360px, 100%); }
+.menu-dialog.theme { width: min(320px, 100%); }
+
+/* `ModeDialog` uses the shared frame with `slotClass="pair-dialog"`; only the chrome the
+   frame does not carry is restated here — the wider box and the figure's layout. */
+.pair-dialog { width: min(420px, 100%); }
+.pair-head { display: flex; align-items: center; gap: 8px; }
+.pair-head h2 { flex: 1; }
+
+/* The figure (task 00168, drawn from the Iconoven pack in task 00173, **one glyph** in task
+   00184): a monochrome animal for the mode. It inherits `currentColor` — the pack writes
+   `stroke="currentColor"` on its own group — so the drawing stays monochrome on every palette,
+   with no fixed colour anywhere in it. The size is the component's own `ANIMAL_PX`; the box
+   below centres it. The mark's 0.75 toning went with the mark, so the whole figure now reads at
+   full strength — measured, not assumed. */
+.pair-figure {
+  display: flex; align-items: center; justify-content: center;
+  margin: 0; padding: 12px 12px;
+  background: var(--surface-code);
+  border: 1px solid var(--edge-rest);
+  border-radius: var(--radius-md);
+  color: var(--fg-default);
+}
+.pair-animal { width: 64px; height: 64px; flex: none; }
+/* the ultra-concise line under it */
+.pair-desc { margin: 0; font-size: 12.5px; color: var(--fg-default); text-wrap: pretty; }
+.pair-caption { margin: 0; font-size: 11px; color: var(--fg-muted); font-family: var(--font-mono); }
+/* the substitution notice when an applied pair became unavailable (task 00168) */
+.pair-sub { margin: 0; font-size: 11.5px; color: var(--fg-muted); text-wrap: pretty; }
+
+/* two pickers, one per axis — the same control the composer used, now inside the dialog */
+.pair-fields { display: flex; flex-direction: column; gap: 8px; }
+.pair-fields .field { gap: 3px; }
+.pair-fields select {
+  font: inherit; font-size: 13px; color: var(--fg-default);
+  background-color: var(--surface-raised);
+  border: 1px solid var(--line-field);
+  border-radius: var(--radius-md);
+  padding: 6px 10px;
+}
+.pair-fields select:hover { border-color: var(--line-focus); }
+.pair-fields select:focus-visible { outline: 2px solid var(--line-focus); outline-offset: 1px; }
+
+/* the small icon button that reveals the resulting prompt (task 00164) */
+.prompt-reveal {
+  width: 26px; height: 26px; padding: 0; flex: none;
+  border: 1px solid var(--edge-rest);
+  border-radius: var(--radius-md);
+  background: transparent; color: var(--fg-muted);
+  display: flex; align-items: center; justify-content: center;
+}
+.prompt-reveal:hover { color: var(--fg-default); background: var(--surface-selected); }
+.prompt-reveal[aria-expanded='true'] { color: var(--fg-default); border-color: var(--line-focus); }
+.prompt-reveal:focus-visible { outline: 2px solid var(--line-focus); outline-offset: 1px; }
+
+.pair-prompt {
+  margin: 0; padding: 8px 10px;
+  background: var(--surface-code);
+  border: 1px solid var(--edge-rest);
+  border-radius: var(--radius-md);
+  font-family: var(--font-mono); font-size: 11.5px; line-height: 1.5;
+  color: var(--fg-default);
+  white-space: pre-wrap;
+  max-height: 180px; overflow-y: auto; overscroll-behavior: contain;
+  animation: appear var(--motion-enter) var(--motion-ease);
+}
+.pair-prompt[hidden] { display: none; }
+
+.pair-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: auto; }
+.pair-actions .panel-action { min-width: 84px; }

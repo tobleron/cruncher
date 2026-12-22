@@ -1,0 +1,149 @@
+chapter	defect	count	sample	kind
+chunks/00000_Who Really Rules The World_pdf.adoc	italics	0	the base model carries 2 of it	defect
+chunks/00000_Who Really Rules The World_pdf.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00000_Who Really Rules The World_pdf.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00000_Who Really Rules The World_pdf.adoc	bullets	0	the base model carries 8 of it	no_page_evidence
+chunks/00000_Who Really Rules The World_pdf.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00000_Who Really Rules The World_pdf.adoc	links	0	the base model carries 15 of it	no_page_evidence
+chunks/00001_Additional recommended free reading.adoc	sub_titles	0	the base model carries 8 of it	defect
+chunks/00001_Additional recommended free reading.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00001_Additional recommended free reading.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00001_Additional recommended free reading.adoc	bullets	0	the base model carries 8 of it	no_page_evidence
+chunks/00001_Additional recommended free reading.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00001_Additional recommended free reading.adoc	split_blocks	0	the base model carries 19 of it	no_page_evidence
+chunks/00002_David Icke - Children of the Matrix - The Biggest Secret - Reptilian Agenda - Freedom Road.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00002_David Icke - Children of the Matrix - The Biggest Secret - Reptilian Agenda - Freedom Road.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00002_David Icke - Children of the Matrix - The Biggest Secret - Reptilian Agenda - Freedom Road.adoc	bullets	0	the base model carries 8 of it	no_page_evidence
+chunks/00002_David Icke - Children of the Matrix - The Biggest Secret - Reptilian Agenda - Freedom Road.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00002_David Icke - Children of the Matrix - The Biggest Secret - Reptilian Agenda - Freedom Road.adoc	line_breaks	0	the base model carries 35 of it	no_page_evidence
+chunks/00003_David Icke - Children of the Matrix - The Biggest Secret - Reptilian Agenda - Freedom Road.adoc	titles	0	the base model carries 20 of it	defect
+chunks/00003_David Icke - Children of the Matrix - The Biggest Secret - Reptilian Agenda - Freedom Road.adoc	headings	0	the base model carries 28 of it	defect
+chunks/00003_David Icke - Children of the Matrix - The Biggest Secret - Reptilian Agenda - Freedom Road.adoc	prose_run_unheld	1	image::../figures/p00008-04.png[figure]	defect
+chunks/00003_David Icke - Children of the Matrix - The Biggest Secret - Reptilian Agenda - Freedom Road.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00003_David Icke - Children of the Matrix - The Biggest Secret - Reptilian Agenda - Freedom Road.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00003_David Icke - Children of the Matrix - The Biggest Secret - Reptilian Agenda - Freedom Road.adoc	bullets	0	the base model carries 8 of it	no_page_evidence
+chunks/00003_David Icke - Children of the Matrix - The Biggest Secret - Reptilian Agenda - Freedom Road.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00003_David Icke - Children of the Matrix - The Biggest Secret - Reptilian Agenda - Freedom Road.adoc	links	0	the base model carries 15 of it	no_page_evidence
+chunks/00004_- David Icke -.adoc	sub_titles	0	the base model carries 8 of it	defect
+chunks/00004_- David Icke -.adoc	italics	0	the base model carries 2 of it	defect
+chunks/00004_- David Icke -.adoc	images	0	the base model carries 2 of it	defect
+chunks/00004_- David Icke -.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00004_- David Icke -.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00004_- David Icke -.adoc	bullets	0	the base model carries 8 of it	no_page_evidence
+chunks/00004_- David Icke -.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00004_- David Icke -.adoc	split_blocks	0	the base model carries 19 of it	no_page_evidence
+chunks/00004_- David Icke -.adoc	links	0	the base model carries 15 of it	no_page_evidence
+chunks/00005_Welcome to David Icke_s WebSite _ www_davidicke_com.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00005_Welcome to David Icke_s WebSite _ www_davidicke_com.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00005_Welcome to David Icke_s WebSite _ www_davidicke_com.adoc	bullets	0	the base model carries 8 of it	no_page_evidence
+chunks/00005_Welcome to David Icke_s WebSite _ www_davidicke_com.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00005_Welcome to David Icke_s WebSite _ www_davidicke_com.adoc	links	0	the base model carries 15 of it	no_page_evidence
+chunks/00006_David Icke in Stoke on Trent_ England.adoc	prose_run_unheld	3	image::../figures/p00015-01.png[figure]	defect
+chunks/00006_David Icke in Stoke on Trent_ England.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00006_David Icke in Stoke on Trent_ England.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00006_David Icke in Stoke on Trent_ England.adoc	bullets	0	the base model carries 8 of it	no_page_evidence
+chunks/00006_David Icke in Stoke on Trent_ England.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00007_Welcome to the David Icke Site.adoc	sub_titles	0	the base model carries 8 of it	defect
+chunks/00007_Welcome to the David Icke Site.adoc	prose_run_unheld	4	image::../figures/p00016-01.png[figure]	defect
+chunks/00007_Welcome to the David Icke Site.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00007_Welcome to the David Icke Site.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00007_Welcome to the David Icke Site.adoc	bullets	0	the base model carries 8 of it	no_page_evidence
+chunks/00007_Welcome to the David Icke Site.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00008_Can You Help Bring David.adoc	sub_titles	0	the base model carries 8 of it	defect
+chunks/00008_Can You Help Bring David.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00008_Can You Help Bring David.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00008_Can You Help Bring David.adoc	bullets	0	the base model carries 8 of it	no_page_evidence
+chunks/00008_Can You Help Bring David.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00009_Enemy of Freedom.adoc	images	0	the base model carries 2 of it	defect
+chunks/00009_Enemy of Freedom.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00009_Enemy of Freedom.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00009_Enemy of Freedom.adoc	bullets	0	the base model carries 8 of it	no_page_evidence
+chunks/00009_Enemy of Freedom.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00009_Enemy of Freedom.adoc	split_blocks	0	the base model carries 19 of it	no_page_evidence
+chunks/00010_REPTILIANS_ WHY THEY ARE OBSESSED WITH BLOODLINE AND RITUAL _ Articles by David Icke.adoc	sub_titles	0	the base model carries 8 of it	defect
+chunks/00010_REPTILIANS_ WHY THEY ARE OBSESSED WITH BLOODLINE AND RITUAL _ Articles by David Icke.adoc	prose_run_unheld	1	image::../figures/p00028-01.png[figure]	defect
+chunks/00010_REPTILIANS_ WHY THEY ARE OBSESSED WITH BLOODLINE AND RITUAL _ Articles by David Icke.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00010_REPTILIANS_ WHY THEY ARE OBSESSED WITH BLOODLINE AND RITUAL _ Articles by David Icke.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00010_REPTILIANS_ WHY THEY ARE OBSESSED WITH BLOODLINE AND RITUAL _ Articles by David Icke.adoc	bullets	0	the base model carries 8 of it	no_page_evidence
+chunks/00010_REPTILIANS_ WHY THEY ARE OBSESSED WITH BLOODLINE AND RITUAL _ Articles by David Icke.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00011_David Icke Temple of Congress Symbolism Slide Show.adoc	images	0	the base model carries 2 of it	defect
+chunks/00011_David Icke Temple of Congress Symbolism Slide Show.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00011_David Icke Temple of Congress Symbolism Slide Show.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00011_David Icke Temple of Congress Symbolism Slide Show.adoc	bullets	0	the base model carries 8 of it	no_page_evidence
+chunks/00011_David Icke Temple of Congress Symbolism Slide Show.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00011_David Icke Temple of Congress Symbolism Slide Show.adoc	line_breaks	0	the base model carries 35 of it	no_page_evidence
+chunks/00011_David Icke Temple of Congress Symbolism Slide Show.adoc	split_blocks	0	the base model carries 19 of it	no_page_evidence
+chunks/00012_Welcome to the David Icke Site.adoc	italics	0	the base model carries 2 of it	defect
+chunks/00012_Welcome to the David Icke Site.adoc	captions	0	the base model carries 17 of it	defect
+chunks/00012_Welcome to the David Icke Site.adoc	double_space	1	Christianity's Traditions Perpetuation of Ganymede's Ordeals by Jove (J'ov'a)? RELIGION IS TRULY THE ANTI CHRIST ~ BIll Donahue ~ ...the governments of the world are either in battle or preparing for battle   the obvious alternative is to turn away from Presidents and politics, and Bibles and bullets to a voice of reason, calm, and salvation, out of the clutches of the violent systems of the world... Headlines April 2002 Headlines March 2002 Past Headlines Headlines Mirror & UnBlock Page Current Running Features - Research - Study *"All truth passes through 3 stages. First, it is ridiculed. Second, it is violently opposed. Third, it is accepted as being self-evident." -- Arthur Schopenhauer Search for*	defect
+chunks/00012_Welcome to the David Icke Site.adoc	prose_run_unheld	11	image::../figures/p00036-01.png[figure]	defect
+chunks/00012_Welcome to the David Icke Site.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00012_Welcome to the David Icke Site.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00012_Welcome to the David Icke Site.adoc	bullets	0	the base model carries 8 of it	no_page_evidence
+chunks/00012_Welcome to the David Icke Site.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00013_Hidden Mysteries Books.adoc	bold	0	the base model carries 5 of it	defect
+chunks/00013_Hidden Mysteries Books.adoc	capitals	0	the base model carries 1 of it	defect
+chunks/00013_Hidden Mysteries Books.adoc	images	0	the base model carries 2 of it	defect
+chunks/00013_Hidden Mysteries Books.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00013_Hidden Mysteries Books.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00013_Hidden Mysteries Books.adoc	bullets	0	the base model carries 8 of it	no_page_evidence
+chunks/00013_Hidden Mysteries Books.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00013_Hidden Mysteries Books.adoc	line_breaks	0	the base model carries 35 of it	no_page_evidence
+chunks/00013_Hidden Mysteries Books.adoc	split_blocks	0	the base model carries 19 of it	no_page_evidence
+chunks/00013_Hidden Mysteries Books.adoc	links	0	the base model carries 15 of it	no_page_evidence
+chunks/00014_Bibliography of.adoc	sub_titles	0	the base model carries 8 of it	defect
+chunks/00014_Bibliography of.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00014_Bibliography of.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00014_Bibliography of.adoc	bullets	0	the base model carries 8 of it	no_page_evidence
+chunks/00014_Bibliography of.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00015_Shopping Cart.adoc	sub_titles	0	the base model carries 8 of it	defect
+chunks/00015_Shopping Cart.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00015_Shopping Cart.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00015_Shopping Cart.adoc	bullets	0	the base model carries 8 of it	no_page_evidence
+chunks/00015_Shopping Cart.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00016_Hidden Mysteries Author Menu.adoc	sub_titles	0	the base model carries 8 of it	defect
+chunks/00016_Hidden Mysteries Author Menu.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00016_Hidden Mysteries Author Menu.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00016_Hidden Mysteries Author Menu.adoc	bullets	0	the base model carries 8 of it	no_page_evidence
+chunks/00016_Hidden Mysteries Author Menu.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00017_EVERYTHING IS UNDER CONTROL - Hidden Mysteries Books.adoc	mathematics	0	the base model carries 8 of it	defect
+chunks/00017_EVERYTHING IS UNDER CONTROL - Hidden Mysteries Books.adoc	captions	0	the base model carries 17 of it	defect
+chunks/00017_EVERYTHING IS UNDER CONTROL - Hidden Mysteries Books.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00017_EVERYTHING IS UNDER CONTROL - Hidden Mysteries Books.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00017_EVERYTHING IS UNDER CONTROL - Hidden Mysteries Books.adoc	bullets	0	the base model carries 8 of it	no_page_evidence
+chunks/00017_EVERYTHING IS UNDER CONTROL - Hidden Mysteries Books.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00017_EVERYTHING IS UNDER CONTROL - Hidden Mysteries Books.adoc	line_breaks	0	the base model carries 35 of it	no_page_evidence
+chunks/00018_Hidden Mysteries - TGS.adoc	sub_titles	0	the base model carries 8 of it	defect
+chunks/00018_Hidden Mysteries - TGS.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00018_Hidden Mysteries - TGS.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00018_Hidden Mysteries - TGS.adoc	bullets	0	the base model carries 8 of it	no_page_evidence
+chunks/00018_Hidden Mysteries - TGS.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00018_Hidden Mysteries - TGS.adoc	split_blocks	0	the base model carries 19 of it	no_page_evidence
+chunks/00018_Hidden Mysteries - TGS.adoc	links	0	the base model carries 15 of it	no_page_evidence
+chunks/00019_Reaching for Reality - Hidden Mysteries Books.adoc	sub_titles	0	the base model carries 8 of it	defect
+chunks/00019_Reaching for Reality - Hidden Mysteries Books.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00019_Reaching for Reality - Hidden Mysteries Books.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00019_Reaching for Reality - Hidden Mysteries Books.adoc	bullets	0	the base model carries 8 of it	no_page_evidence
+chunks/00019_Reaching for Reality - Hidden Mysteries Books.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00019_Reaching for Reality - Hidden Mysteries Books.adoc	line_breaks	0	the base model carries 35 of it	no_page_evidence
+chunks/00020_P_O_ Box 950 - 201 West Grande.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00020_P_O_ Box 950 - 201 West Grande.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00020_P_O_ Box 950 - 201 West Grande.adoc	bullets	0	the base model carries 8 of it	no_page_evidence
+chunks/00020_P_O_ Box 950 - 201 West Grande.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00020_P_O_ Box 950 - 201 West Grande.adoc	split_blocks	0	the base model carries 19 of it	no_page_evidence
+chunks/00021_The Illuminati Formula - Hidden Mysteries.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00021_The Illuminati Formula - Hidden Mysteries.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00021_The Illuminati Formula - Hidden Mysteries.adoc	bullets	0	the base model carries 8 of it	no_page_evidence
+chunks/00021_The Illuminati Formula - Hidden Mysteries.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00022_Witchcraft _ the Illuminati - Hidden Mysteries.adoc	bold	0	the base model carries 5 of it	defect
+chunks/00022_Witchcraft _ the Illuminati - Hidden Mysteries.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00022_Witchcraft _ the Illuminati - Hidden Mysteries.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00022_Witchcraft _ the Illuminati - Hidden Mysteries.adoc	bullets	0	the base model carries 8 of it	no_page_evidence
+chunks/00022_Witchcraft _ the Illuminati - Hidden Mysteries.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks/00022_Witchcraft _ the Illuminati - Hidden Mysteries.adoc	split_blocks	0	the base model carries 19 of it	no_page_evidence
+chunks/00022_Witchcraft _ the Illuminati - Hidden Mysteries.adoc	links	0	the base model carries 15 of it	no_page_evidence
+chunks/00023_Witchcraft _ the Illuminati.adoc	sub_titles	0	the base model carries 8 of it	defect
+chunks/00023_Witchcraft _ the Illuminati.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00023_Witchcraft _ the Illuminati.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00023_Witchcraft _ the Illuminati.adoc	bullets	0	the base model carries 8 of it	no_page_evidence
+chunks/00023_Witchcraft _ the Illuminati.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence

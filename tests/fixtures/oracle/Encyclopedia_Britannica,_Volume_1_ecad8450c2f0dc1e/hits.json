@@ -1,0 +1,668 @@
+[
+ {
+  "question": "What is the table of contents of this book?",
+  "results": [
+   {
+    "file": "chunk_612_EPUB source pages 625-625.md",
+    "chapter": "EPUB source pages 625-625",
+    "page_range": null,
+    "score": 39.98938901679597,
+    "content_sha256": "d4fe26f30e9aa636830797263ca1fb42d74ee8ffe6a6090ab602b971ebb8c0aa"
+   },
+   {
+    "file": "chunk_615_EPUB source pages 628-628.md",
+    "chapter": "EPUB source pages 628-628",
+    "page_range": null,
+    "score": 38.437379855106606,
+    "content_sha256": "1427fc411d9cc2c40ae4eaf8a6e95df6f988edf9d2b05542c8827407844cb045"
+   },
+   {
+    "file": "chunk_618_EPUB source pages 631-631.md",
+    "chapter": "EPUB source pages 631-631",
+    "page_range": null,
+    "score": 36.82604893605913,
+    "content_sha256": "222e0bd9214a0628a544d215fa86a2aa80ebd6cd0c56dd019b391d32e97501a4"
+   },
+   {
+    "file": "chunk_104_EPUB source pages 112-112.md",
+    "chapter": "EPUB source pages 112-112",
+    "page_range": null,
+    "score": 36.22886945679023,
+    "content_sha256": "db7d50d7d9566c56317d658699f15df02620198d904f21e9ef9e8418c8265496"
+   },
+   {
+    "file": "chunk_056_EPUB source pages 64-64.md",
+    "chapter": "EPUB source pages 64-64",
+    "page_range": null,
+    "score": 36.08340289581557,
+    "content_sha256": "9d25021b5c491b5c6e85987e2281f80c5b492168534adfc29dff1896a03a94f8"
+   }
+  ]
+ },
+ {
+  "question": "How many chapters does this book have and what are their page ranges?",
+  "results": [
+   {
+    "file": "chunk_642_EPUB source pages 656-656.md",
+    "chapter": "EPUB source pages 656-656",
+    "page_range": null,
+    "score": 101.37083924722394,
+    "content_sha256": "834cdaf9f83c3ef1504b32a69b34433114fa174b93cc032534a6b3f5b00025c5"
+   },
+   {
+    "file": "chunk_185_EPUB source pages 193-193.md",
+    "chapter": "EPUB source pages 193-193",
+    "page_range": null,
+    "score": 87.29574342429696,
+    "content_sha256": "4d363fd245676e8eb04ae3e9868a552972820b2848c382d5008026ac9e4a551a"
+   },
+   {
+    "file": "chunk_907_EPUB source pages 928-928.md",
+    "chapter": "EPUB source pages 928-928",
+    "page_range": null,
+    "score": 86.16630673362914,
+    "content_sha256": "3c31ea323edb859281bd71f0b33eba1277ec1ea12719d870a3e3827ae940ced4"
+   },
+   {
+    "file": "chunk_010_EPUB source pages 16-16.md",
+    "chapter": "EPUB source pages 16-16",
+    "page_range": null,
+    "score": 80.10128888848251,
+    "content_sha256": "2ea78788ea2fa669e2d59db1ca926d70402ecbb17fa70ca394ac4517fa14b97f"
+   },
+   {
+    "file": "chunk_019_EPUB source pages 27-27.md",
+    "chapter": "EPUB source pages 27-27",
+    "page_range": null,
+    "score": 78.40118287866248,
+    "content_sha256": "12fb4161e7a8009a1ea0552ada5084d0789f7df267c393e62f17b9356a5d62c7"
+   }
+  ]
+ },
+ {
+  "question": "Who or what rules the world?",
+  "results": [
+   {
+    "file": "chunk_326_EPUB source pages 338-338.md",
+    "chapter": "EPUB source pages 338-338",
+    "page_range": null,
+    "score": 36.901416967251926,
+    "content_sha256": "7c1ecd8bf8f400378e383d490ffd5b3f5fa3a3943e2b5fc0e8bb38727dba6e24"
+   },
+   {
+    "file": "chunk_378_EPUB source pages 391-391.md",
+    "chapter": "EPUB source pages 391-391",
+    "page_range": null,
+    "score": 32.034623207238866,
+    "content_sha256": "03f31e99f135c1518eff4793df7f04ad5c9bd26b00fbde25c582263243f4b670"
+   },
+   {
+    "file": "chunk_490_EPUB source pages 503-503.md",
+    "chapter": "EPUB source pages 503-503",
+    "page_range": null,
+    "score": 31.82383956489058,
+    "content_sha256": "54feaf2e5a8c77d1851acebcebdc1d760f239d0916bd20579d0ae7f9c4fdec39"
+   },
+   {
+    "file": "chunk_639_EPUB source pages 653-653.md",
+    "chapter": "EPUB source pages 653-653",
+    "page_range": null,
+    "score": 29.678926946062525,
+    "content_sha256": "cc6e30eb60fed5ac39d3df0ca3316cec6a12a838c0ceaf125c0df8cc588fd8d1"
+   },
+   {
+    "file": "chunk_808_EPUB source pages 827-827.md",
+    "chapter": "EPUB source pages 827-827",
+    "page_range": null,
+    "score": 29.366223460518274,
+    "content_sha256": "e1bea6a5a616daeef61160ab32ab02cbf6aa51427865a4959663f01c07845a99"
+   }
+  ]
+ },
+ {
+  "question": "What are the bloodlines and how do they pass on?",
+  "results": [
+   {
+    "file": "chunk_765_EPUB source pages 783-783.md",
+    "chapter": "EPUB source pages 783-783",
+    "page_range": null,
+    "score": 25.791405677392568,
+    "content_sha256": "0754293889bdd176d5e9b4c6f1582cf2d6c5cf1e44897e760145fc88357917cd"
+   },
+   {
+    "file": "chunk_766_EPUB source pages 784-784.md",
+    "chapter": "EPUB source pages 784-784",
+    "page_range": null,
+    "score": 25.57944716266796,
+    "content_sha256": "b40b5e64619093469a96c8fe5a3d13bd135aaa6e68da9f745db8b5eab10e5797"
+   },
+   {
+    "file": "chunk_386_EPUB source pages 399-399.md",
+    "chapter": "EPUB source pages 399-399",
+    "page_range": null,
+    "score": 25.36010377925745,
+    "content_sha256": "a2487f2408af3c07b01e7b55055308e7730a41b4862bce030899581548709370"
+   },
+   {
+    "file": "chunk_333_EPUB source pages 345-345.md",
+    "chapter": "EPUB source pages 345-345",
+    "page_range": null,
+    "score": 24.876340869614708,
+    "content_sha256": "b09cc1f9df1f8d2cc1f44a2c4dcb1f626c412a7abbabc24623202d520b9732fc"
+   },
+   {
+    "file": "chunk_770_EPUB source pages 788-788.md",
+    "chapter": "EPUB source pages 788-788",
+    "page_range": null,
+    "score": 23.700907686616,
+    "content_sha256": "845151a14c79ef40f0492eda5e581cdf32b4c5eee18fcfa1c1cc6b1bcdd5fcdd"
+   }
+  ]
+ },
+ {
+  "question": "What is the dream world we believe to be real?",
+  "results": [
+   {
+    "file": "chunk_953_EPUB source pages 976-976.md",
+    "chapter": "EPUB source pages 976-976",
+    "page_range": null,
+    "score": 82.43293049303455,
+    "content_sha256": "6f76da8c0c39365a88512693fb8ab0d04b0e9cce15786163e822f8c5954f73ab"
+   },
+   {
+    "file": "chunk_863_EPUB source pages 884-884.md",
+    "chapter": "EPUB source pages 884-884",
+    "page_range": null,
+    "score": 76.31027693235667,
+    "content_sha256": "aa51cf0615781380731c5645fcab24b47f473ee7396dd32cac0dae19082de87d"
+   },
+   {
+    "file": "chunk_583_EPUB source pages 596-596.md",
+    "chapter": "EPUB source pages 596-596",
+    "page_range": null,
+    "score": 71.26643243990694,
+    "content_sha256": "2e73d1aa3827013c935623ad4b1f16752f06ced4ccff9b029ef66f70a6179928"
+   },
+   {
+    "file": "chunk_360_EPUB source pages 373-373.md",
+    "chapter": "EPUB source pages 373-373",
+    "page_range": null,
+    "score": 70.28440761345001,
+    "content_sha256": "557769fa447b8ab3aec7b8f8cbc69e29c9841f0facaf0b0c4aaebc906ea248e7"
+   },
+   {
+    "file": "chunk_359_EPUB source pages 372-372.md",
+    "chapter": "EPUB source pages 372-372",
+    "page_range": null,
+    "score": 69.6636774142966,
+    "content_sha256": "070091719b83cc8ca308cb6105fde6dc658efa36b7d0bf2169c113aae276f42e"
+   }
+  ]
+ },
+ {
+  "question": "What happens in the time loop?",
+  "results": [
+   {
+    "file": "chunk_694_EPUB source pages 711-711.md",
+    "chapter": "EPUB source pages 711-711",
+    "page_range": null,
+    "score": 202.73436347964173,
+    "content_sha256": "46989d4886f0fb803579e633a232adedb4ea8b0b9d8d0a7632a50fbe8d378716"
+   },
+   {
+    "file": "chunk_693_EPUB source pages 710-710.md",
+    "chapter": "EPUB source pages 710-710",
+    "page_range": null,
+    "score": 175.575459313903,
+    "content_sha256": "eca90a35cef9dcd1b00615027db35c35f41333a8af48593a2d57abcda586a6b4"
+   },
+   {
+    "file": "chunk_689_EPUB source pages 706-706.md",
+    "chapter": "EPUB source pages 706-706",
+    "page_range": null,
+    "score": 152.63613772886532,
+    "content_sha256": "8d2cc3a698efd7585b3bd96ad161451b2c4e4eb6d3c5b2e9fff445f3ab0e67c5"
+   },
+   {
+    "file": "chunk_690_EPUB source pages 707-707.md",
+    "chapter": "EPUB source pages 707-707",
+    "page_range": null,
+    "score": 118.31447598767356,
+    "content_sha256": "034fb269ebf713f8d78c9a0d69903cefb3a29d219052606804b88b4ec8e7fb98"
+   }
+  ]
+ },
+ {
+  "question": "What is the biggest secret?",
+  "results": [
+   {
+    "file": "chunk_422_EPUB source pages 435-435.md",
+    "chapter": "EPUB source pages 435-435",
+    "page_range": null,
+    "score": 484.5568148223819,
+    "content_sha256": "27a10209d3d0bfee6790feaa57c2730092a0ea2ca1f76f279635969b9f155793"
+   }
+  ]
+ },
+ {
+  "question": "Who are the reptilians?",
+  "results": []
+ },
+ {
+  "question": "What is the planetary dark box?",
+  "results": [
+   {
+    "file": "chunk_470_EPUB source pages 483-483.md",
+    "chapter": "EPUB source pages 483-483",
+    "page_range": null,
+    "score": 550.6782362094903,
+    "content_sha256": "066f2deb8400d2352f1c2713a7e3a3e440e705a7cd49ea2e522dd8ef4a9065e9"
+   },
+   {
+    "file": "chunk_199_EPUB source pages 207-207.md",
+    "chapter": "EPUB source pages 207-207",
+    "page_range": null,
+    "score": 328.6845168252876,
+    "content_sha256": "ba6b1b89e316229525b320a10ffd05a190377f5a5e43eafcd6a65e53cd718b50"
+   }
+  ]
+ },
+ {
+  "question": "What did Alice in Wonderland have to do with the World Trade Center?",
+  "results": [
+   {
+    "file": "chunk_686_EPUB source pages 703-703.md",
+    "chapter": "EPUB source pages 703-703",
+    "page_range": null,
+    "score": 284.84607664688485,
+    "content_sha256": "07c0fa23b298e8610572a007f3e6e2a455e8ffea01384a40bc8a61a3bbda7360"
+   },
+   {
+    "file": "chunk_685_EPUB source pages 702-702.md",
+    "chapter": "EPUB source pages 702-702",
+    "page_range": null,
+    "score": 208.61643875318705,
+    "content_sha256": "922a85829498138f6b38228e9b44049d313f2d108633c6554ec52d5d8902547c"
+   },
+   {
+    "file": "chunk_017_EPUB source pages 25-25.md",
+    "chapter": "EPUB source pages 25-25",
+    "page_range": null,
+    "score": 194.36067967932948,
+    "content_sha256": "7d4fd2b200163b92c1ab2f2555f27c42812a0b3607622d061e90cb38dd52ddad"
+   },
+   {
+    "file": "chunk_864_EPUB source pages 885-885.md",
+    "chapter": "EPUB source pages 885-885",
+    "page_range": null,
+    "score": 150.48980430267883,
+    "content_sha256": "cbb8e4c954f3edb71133a836c694a71968b49b7fafe04ce474bd054ac1880a70"
+   }
+  ]
+ },
+ {
+  "question": "What is the secret ritual of the O.T.O.?",
+  "results": [
+   {
+    "file": "chunk_787_EPUB source pages 806-806.md",
+    "chapter": "EPUB source pages 806-806",
+    "page_range": null,
+    "score": 89.57615687896181,
+    "content_sha256": "8279e895c2433f7470ea9f51c9010ac55cded6cef4abf1948bfdfcadd1cb5d78"
+   },
+   {
+    "file": "chunk_088_EPUB source pages 96-96.md",
+    "chapter": "EPUB source pages 96-96",
+    "page_range": null,
+    "score": 68.46995535008641,
+    "content_sha256": "24b51f49f24acf8d9a98923f64f41f5d2731b9b0c8a39337ca1dc0a4643e745c"
+   },
+   {
+    "file": "chunk_505_EPUB source pages 518-518.md",
+    "chapter": "EPUB source pages 518-518",
+    "page_range": null,
+    "score": 65.12716153131457,
+    "content_sha256": "eac5773d693c25868b8128bce1854be8a8e96ecfca8f507158fb508dd3d8f135"
+   },
+   {
+    "file": "chunk_759_EPUB source pages 777-777.md",
+    "chapter": "EPUB source pages 777-777",
+    "page_range": null,
+    "score": 63.074265771584734,
+    "content_sha256": "5934cf94a4e28c980fea63cb47943c30f007aa995e9e29ef9f38a3dcb57921b7"
+   },
+   {
+    "file": "chunk_087_EPUB source pages 95-95.md",
+    "chapter": "EPUB source pages 95-95",
+    "page_range": null,
+    "score": 53.59394567442469,
+    "content_sha256": "385e1be45b3599f9198f0b5858c7ac2b35988704664d7b2714500564595d3ba3"
+   }
+  ]
+ },
+ {
+  "question": "How does mind control work?",
+  "results": [
+   {
+    "file": "chunk_309_EPUB source pages 321-321.md",
+    "chapter": "EPUB source pages 321-321",
+    "page_range": null,
+    "score": 27.616822037489076,
+    "content_sha256": "f94f9bbec880860b58e01681f1099852d51bc905a2ad29b77c3866b53e6c4eb1"
+   },
+   {
+    "file": "chunk_222_EPUB source pages 230-230.md",
+    "chapter": "EPUB source pages 230-230",
+    "page_range": null,
+    "score": 27.527381057568068,
+    "content_sha256": "32809aefb2ee49905eda8d3b6221993279a32d2b293a09690354b8cd6cae6713"
+   },
+   {
+    "file": "chunk_865_EPUB source pages 886-886.md",
+    "chapter": "EPUB source pages 886-886",
+    "page_range": null,
+    "score": 25.304177391472862,
+    "content_sha256": "1d6606ad34b53464d4829d07e166d03841262630252479e563a71bed374aff6d"
+   },
+   {
+    "file": "chunk_359_EPUB source pages 372-372.md",
+    "chapter": "EPUB source pages 372-372",
+    "page_range": null,
+    "score": 24.397973889585867,
+    "content_sha256": "070091719b83cc8ca308cb6105fde6dc658efa36b7d0bf2169c113aae276f42e"
+   },
+   {
+    "file": "chunk_260_EPUB source pages 268-268.md",
+    "chapter": "EPUB source pages 268-268",
+    "page_range": null,
+    "score": 24.326686938480584,
+    "content_sha256": "957e6c94c4efa844aed7f7a92f1f5deff1b109728e2ef2124f4541e6b6b87f77"
+   }
+  ]
+ },
+ {
+  "question": "What is infinite love?",
+  "results": [
+   {
+    "file": "chunk_079_EPUB source pages 87-87.md",
+    "chapter": "EPUB source pages 87-87",
+    "page_range": null,
+    "score": 68.5131383672152,
+    "content_sha256": "b7d3c0475de84519cef4c9a1bbe2f89dfd50ad597f975f8f16ef02e03f04b091"
+   },
+   {
+    "file": "chunk_645_EPUB source pages 659-659.md",
+    "chapter": "EPUB source pages 659-659",
+    "page_range": null,
+    "score": 67.13735618705722,
+    "content_sha256": "132c32729439276c028955089596911e1fe5f9adb94fa5d004bd69c0add8be74"
+   },
+   {
+    "file": "chunk_324_EPUB source pages 336-336.md",
+    "chapter": "EPUB source pages 336-336",
+    "page_range": null,
+    "score": 66.33422147141182,
+    "content_sha256": "b2fb9325c3b786f3484c1d01df8fb5d99a05cd1e3c85e9c914efbd02541e4677"
+   },
+   {
+    "file": "chunk_943_EPUB source pages 966-966.md",
+    "chapter": "EPUB source pages 966-966",
+    "page_range": null,
+    "score": 66.23759083509734,
+    "content_sha256": "3426124ce47506d9651d30613551b02056a5794e0f25527d0a8cf9132a9a89b7"
+   },
+   {
+    "file": "chunk_663_EPUB source pages 678-678.md",
+    "chapter": "EPUB source pages 678-678",
+    "page_range": null,
+    "score": 55.04036951073986,
+    "content_sha256": "42e1d38d66e6b33ee7ee3d75c9758aeb728fa6645778ff4d056d3cbce4c230c5"
+   }
+  ]
+ },
+ {
+  "question": "What is the protocol of the learned elders of Zion?",
+  "results": [
+   {
+    "file": "chunk_933_EPUB source pages 956-956.md",
+    "chapter": "EPUB source pages 956-956",
+    "page_range": null,
+    "score": 498.6120989484886,
+    "content_sha256": "a6d75de749bc3183a41244e031d16a74a4b7e44b71402cd63b1406e54a2536e7"
+   },
+   {
+    "file": "chunk_474_EPUB source pages 487-487.md",
+    "chapter": "EPUB source pages 487-487",
+    "page_range": null,
+    "score": 249.63313889821507,
+    "content_sha256": "ff76011ce4914ac8499b34983af6a3a1599477731fd5e512085bbf6a21a92b83"
+   }
+  ]
+ },
+ {
+  "question": "What is the robots' rebellion about?",
+  "results": [
+   {
+    "file": "chunk_164_EPUB source pages 172-172.md",
+    "chapter": "EPUB source pages 172-172",
+    "page_range": null,
+    "score": 42.786986432539656,
+    "content_sha256": "e38304fce2b40fcdeec3e19a1b2b5cc9173cbd7ef0b71aab046153417426b3d5"
+   },
+   {
+    "file": "chunk_074_EPUB source pages 82-82.md",
+    "chapter": "EPUB source pages 82-82",
+    "page_range": null,
+    "score": 42.70105300645764,
+    "content_sha256": "3ebae447fcd5502598a6695e176d7cf7d058b6e83099d325b845c6d749979c52"
+   },
+   {
+    "file": "chunk_058_EPUB source pages 66-66.md",
+    "chapter": "EPUB source pages 66-66",
+    "page_range": null,
+    "score": 42.66432997100503,
+    "content_sha256": "c7a62cda4b1fde7fb4e1db7971f2482a1b5d59f121c78521f661de28a11d0c8e"
+   },
+   {
+    "file": "chunk_478_EPUB source pages 491-491.md",
+    "chapter": "EPUB source pages 491-491",
+    "page_range": null,
+    "score": 42.505924000710095,
+    "content_sha256": "e51b6d4113bfa8969c8f3068f05fdaddcc2f9d63c015312a6a9e2248bd2f026e"
+   },
+   {
+    "file": "chunk_871_EPUB source pages 892-892.md",
+    "chapter": "EPUB source pages 892-892",
+    "page_range": null,
+    "score": 42.192614868604466,
+    "content_sha256": "a67590c1ce90f523d499774c30c0181057e8972ffee058e4cd6875f195fdb602"
+   }
+  ]
+ },
+ {
+  "question": "What does this book say about the Moon?",
+  "results": [
+   {
+    "file": "chunk_470_EPUB source pages 483-483.md",
+    "chapter": "EPUB source pages 483-483",
+    "page_range": null,
+    "score": 83.71655810850633,
+    "content_sha256": "066f2deb8400d2352f1c2713a7e3a3e440e705a7cd49ea2e522dd8ef4a9065e9"
+   },
+   {
+    "file": "chunk_138_EPUB source pages 146-146.md",
+    "chapter": "EPUB source pages 146-146",
+    "page_range": null,
+    "score": 76.20020709327375,
+    "content_sha256": "ea200e38f8390c59641d2932dead1ce6042c21fa6c829106956c14b32e4c7e56"
+   },
+   {
+    "file": "chunk_518_EPUB source pages 531-531.md",
+    "chapter": "EPUB source pages 531-531",
+    "page_range": null,
+    "score": 65.8538672633857,
+    "content_sha256": "7d34587367a9b8dec28c0779120b92fbb41798e741b1e68ff9d8c1a3a2eb66bc"
+   },
+   {
+    "file": "chunk_200_EPUB source pages 208-208.md",
+    "chapter": "EPUB source pages 208-208",
+    "page_range": null,
+    "score": 65.79669185599057,
+    "content_sha256": "c471b6dc664f925a397b2e5db8854cbe49beadb45982f8e6f7dc53f703e6cdfa"
+   },
+   {
+    "file": "chunk_975_EPUB source pages 998-998.md",
+    "chapter": "EPUB source pages 998-998",
+    "page_range": null,
+    "score": 56.95197437103249,
+    "content_sha256": "85305d7815c4efea225baecf6bad252f7a4998f4d46b34ae062323c5953aec40"
+   }
+  ]
+ },
+ {
+  "question": "What is the Second Coming?",
+  "results": [
+   {
+    "file": "chunk_257_EPUB source pages 265-265.md",
+    "chapter": "EPUB source pages 265-265",
+    "page_range": null,
+    "score": 30.737123553557897,
+    "content_sha256": "f6aa69d60676521d0ad0d25eef9598fa2a5cf15c0c8369d7049836c17062dc27"
+   },
+   {
+    "file": "chunk_626_EPUB source pages 639-639.md",
+    "chapter": "EPUB source pages 639-639",
+    "page_range": null,
+    "score": 25.779898790488108,
+    "content_sha256": "2c858aa2d7f9f589fdb434bffe7d8306ae11ba657fcbffb6c60fb85dd3976abb"
+   },
+   {
+    "file": "chunk_225_EPUB source pages 233-233.md",
+    "chapter": "EPUB source pages 233-233",
+    "page_range": null,
+    "score": 23.483579102348045,
+    "content_sha256": "cfc50c695c2ee109604d2281c9cdb9d376dee7cdd01a5083ee27d0259f0e0b9a"
+   },
+   {
+    "file": "chunk_476_EPUB source pages 489-489.md",
+    "chapter": "EPUB source pages 489-489",
+    "page_range": null,
+    "score": 21.90323416417837,
+    "content_sha256": "4dad5ae46119a7d594cb5751d2890b34b1b9b98f26e792bfbc1c748955c5835c"
+   },
+   {
+    "file": "chunk_293_EPUB source pages 305-305.md",
+    "chapter": "EPUB source pages 305-305",
+    "page_range": null,
+    "score": 19.74594957837472,
+    "content_sha256": "4e2f2a803d35eccc67ba1ec25196ed613b89912f4af7ff94073dc5292d015f7b"
+   }
+  ]
+ },
+ {
+  "question": "What does the author conclude?",
+  "results": [
+   {
+    "file": "chunk_373_EPUB source pages 386-386.md",
+    "chapter": "EPUB source pages 386-386",
+    "page_range": null,
+    "score": 70.22343242055537,
+    "content_sha256": "f4904cc654df5ab7a36bea7bd1d263ceea2e91dfa1a434fe37f7944cca25b29d"
+   },
+   {
+    "file": "chunk_652_EPUB source pages 666-666.md",
+    "chapter": "EPUB source pages 666-666",
+    "page_range": null,
+    "score": 63.79328687388019,
+    "content_sha256": "9470dcc9267ea5442f92b1515d97daa4192c44a5bceb2687d5624056b45f6dbe"
+   },
+   {
+    "file": "chunk_643_EPUB source pages 657-657.md",
+    "chapter": "EPUB source pages 657-657",
+    "page_range": null,
+    "score": 61.924581377705444,
+    "content_sha256": "84004fb20dd0c8695eae81f5295ab76e0c37b5ba0be666a9e50b324d9605994c"
+   },
+   {
+    "file": "chunk_093_EPUB source pages 101-101.md",
+    "chapter": "EPUB source pages 101-101",
+    "page_range": null,
+    "score": 58.48623798206668,
+    "content_sha256": "c241956a3af600d0b08b6c26a401f079dbada8f4693368fce8f1bf2b61654130"
+   },
+   {
+    "file": "chunk_708_EPUB source pages 726-726.md",
+    "chapter": "EPUB source pages 726-726",
+    "page_range": null,
+    "score": 57.84823478591626,
+    "content_sha256": "9d0c3081230020b147b4d95cc710cfe1471aefc9558382c64d29211f54d2da1c"
+   }
+  ]
+ },
+ {
+  "question": "What does the first chapter or first article of this book cover?",
+  "results": [
+   {
+    "file": "chunk_636_EPUB source pages 650-650.md",
+    "chapter": "EPUB source pages 650-650",
+    "page_range": null,
+    "score": 34.993578705666835,
+    "content_sha256": "9256ca0e073bbb91dd5662a5e74086ad8f2c39ed651ca0af5e8043100c92daa0"
+   },
+   {
+    "file": "chunk_403_EPUB source pages 416-416.md",
+    "chapter": "EPUB source pages 416-416",
+    "page_range": null,
+    "score": 32.770230558334276,
+    "content_sha256": "0e496efae5badb6e17be5ca605e6f1e5287a2e58a35878f57436f5382c3fc552"
+   },
+   {
+    "file": "chunk_407_EPUB source pages 420-420.md",
+    "chapter": "EPUB source pages 420-420",
+    "page_range": null,
+    "score": 32.0738693936809,
+    "content_sha256": "fd15acb214c301d5ef7eefe4a389645b77d44cdfb0b6a0f24cfecb8a98052ec5"
+   },
+   {
+    "file": "chunk_874_EPUB source pages 895-895.md",
+    "chapter": "EPUB source pages 895-895",
+    "page_range": null,
+    "score": 31.24500507756525,
+    "content_sha256": "53ca3d59ccd4788dbaf0c79fa65af223bcdda0b82958859061b39ca92e9dc7bb"
+   },
+   {
+    "file": "chunk_258_EPUB source pages 266-266.md",
+    "chapter": "EPUB source pages 266-266",
+    "page_range": null,
+    "score": 31.02542765903157,
+    "content_sha256": "fc188b6ee73ccea38e76c9781e95b930e5dd70c5e0298efccbf5c44cb298d4bb"
+   }
+  ]
+ },
+ {
+  "question": "Summarise this book in one paragraph.",
+  "results": [
+   {
+    "file": "chunk_210_EPUB source pages 218-218.md",
+    "chapter": "EPUB source pages 218-218",
+    "page_range": null,
+    "score": 350.94589314832757,
+    "content_sha256": "3f01b63a94f009577c118fadf9c6833c5c2f3445b1e304dffd60eb3d25b331aa"
+   },
+   {
+    "file": "chunk_626_EPUB source pages 639-639.md",
+    "chapter": "EPUB source pages 639-639",
+    "page_range": null,
+    "score": 266.47123341080436,
+    "content_sha256": "2c858aa2d7f9f589fdb434bffe7d8306ae11ba657fcbffb6c60fb85dd3976abb"
+   },
+   {
+    "file": "chunk_259_EPUB source pages 267-267.md",
+    "chapter": "EPUB source pages 267-267",
+    "page_range": null,
+    "score": 240.283812667369,
+    "content_sha256": "8b74e6543694c9c7a313d9ac0a58c01c0cab0ad01a72aee51382c0f30ba6e5ec"
+   }
+  ]
+ }
+]

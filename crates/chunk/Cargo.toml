@@ -1,0 +1,30 @@
+[package]
+name = "chunk"
+version.workspace = true
+edition.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+# The structure pass consumes the extraction contract; the chunker consumes both.
+extract = { path = "../extract" }
+thiserror = "2.0"
+# The `map.yaml` facts arrive as JSON from the extraction service (task 00244, Phase 7) and are
+# written out by `map.rs`'s own emitter, which quotes scalars the way PyYAML resolves them.
+serde_json = "1.0"
+# `shape.rs` reads the PDF's own artefacts off a chunk's text (task `00283`) — the running heads, the
+# hyphenation breaks and the figure markers. The same version the other four crates carry, and the one
+# `crates/extract`'s figure leg took under `00279`, so no new dependency enters the workspace.
+regex = "1.13"
+# **`redraw.rs` reads the vector form before it is written** (task `00289`) — the parse proves the document is XML
+# whose root is an `<svg>`, and the attribute walk is what catches the model's `/* … */` inside `d=` path data,
+# which XML allows and SVG path data does not read. The version is the one already in the workspace lock, reached
+# transitively, so nothing new enters the tree.
+roxmltree = "0.21"
+
+[dev-dependencies]
+archive = { path = "../archive" }
+asciidoc-parser = "0.31.3"
+# The parity test parses the capture's own JSON documents.
+serde = { version = "1.0", features = ["derive"] }

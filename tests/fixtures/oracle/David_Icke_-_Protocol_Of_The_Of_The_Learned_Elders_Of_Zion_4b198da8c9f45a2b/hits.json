@@ -1,0 +1,629 @@
+[
+ {
+  "question": "What is the table of contents of this book?",
+  "results": [
+   {
+    "file": "chunk_001_Front matter.md",
+    "chapter": "Front matter",
+    "page_range": [
+     1,
+     10
+    ],
+    "score": 13.109319552498999,
+    "content_sha256": "7f8416182fc68d1c91e9ad068f0d1b08bca853cbea70e1a56acc1313974e3cea"
+   },
+   {
+    "file": "chunk_004_PROTOCOL NO_ 3 The Symbolic Snake and its significance_ The instability of.md",
+    "chapter": "PROTOCOL NO. 3 The Symbolic Snake and its significance. The instability of",
+    "page_range": [
+     16,
+     19
+    ],
+    "score": 7.594979186474804,
+    "content_sha256": "78a9d6aa1c8a6ef1bca49a7e8f2469f95b3163826013e2b99a1d54e4865cf68f"
+   }
+  ]
+ },
+ {
+  "question": "How many chapters does this book have and what are their page ranges?",
+  "results": [
+   {
+    "file": "chunk_022_PROTOCOL NO_ 22 The secret of what is coming_ The evil of many centuries as.md",
+    "chapter": "PROTOCOL NO. 22 The secret of what is coming. The evil of many centuries as",
+    "page_range": [
+     57,
+     57
+    ],
+    "score": 12.615800018203963,
+    "content_sha256": "3eb615f99a8b8387b1e2bdb574f4ce36c2e2e84453260903438eb63b47d2b578"
+   },
+   {
+    "file": "chunk_001_Front matter.md",
+    "chapter": "Front matter",
+    "page_range": [
+     1,
+     10
+    ],
+    "score": 12.199050111791816,
+    "content_sha256": "db731325d065d15f918243700993336d2398d74804dfc3ce7fcfce8f7bfed669"
+   },
+   {
+    "file": "chunk_021_PROTOCOL NO_ 21 Internal loans_ Debit and taxes_ Conversions_ Bankruptcy.md",
+    "chapter": "PROTOCOL NO. 21 Internal loans. Debit and taxes. Conversions. Bankruptcy.",
+    "page_range": [
+     55,
+     56
+    ],
+    "score": 11.49194096667209,
+    "content_sha256": "48802dc99ea398c834c78f749d53a67746238d268e34804bdcd3827d5cd22f7b"
+   },
+   {
+    "file": "chunk_002_PROTOCOL NO_ 1 Right lies in Might_ Freedom -- an idea only_ Liberalism.md",
+    "chapter": "PROTOCOL NO. 1 Right lies in Might. Freedom -- an idea only. Liberalism.",
+    "page_range": [
+     11,
+     14
+    ],
+    "score": 11.443351169582444,
+    "content_sha256": "dc0a3c0ba6495e511f1af654b317b928e1cd205380902906907969f5738cf1c6"
+   },
+   {
+    "file": "chunk_014_PROTOCOL NO_ 14 The religion of the future_ Future conditions of serfdom.md",
+    "chapter": "PROTOCOL NO. 14 The religion of the future. Future conditions of serfdom.",
+    "page_range": [
+     39,
+     39
+    ],
+    "score": 11.276759859799814,
+    "content_sha256": "5c044d7b4b0a3c557d7cf7337b00021e28bc227ffb3984fda783f3d5a569a1a7"
+   }
+  ]
+ },
+ {
+  "question": "Who or what rules the world?",
+  "results": [
+   {
+    "file": "chunk_016_PROTOCOL NO_ 16 Emasculation of the universities_ Substitute for classicism.md",
+    "chapter": "PROTOCOL NO. 16 Emasculation of the universities. Substitute for classicism.",
+    "page_range": [
+     45,
+     46
+    ],
+    "score": 11.69454340344564,
+    "content_sha256": "91203033975294ec509a9d342d66f0482de63aafbecc201e7e4135a6206c98ea"
+   },
+   {
+    "file": "chunk_015_PROTOCOL NO_ 15 One-day coup d_etat _revolution_ over all the world.md",
+    "chapter": "PROTOCOL NO. 15 One-day coup d'etat (revolution) over all the world.",
+    "page_range": [
+     40,
+     44
+    ],
+    "score": 9.865188573428902,
+    "content_sha256": "225bc50e5d9faa1b792b816af0cf72ff7c85e91936b844034cd3eb908b5d7e53"
+   },
+   {
+    "file": "chunk_001_Front matter.md",
+    "chapter": "Front matter",
+    "page_range": [
+     1,
+     10
+    ],
+    "score": 7.868308124808315,
+    "content_sha256": "400b2fe7e76b3bf54f149d2926edc66e58d041bf6505230a9fe238bb7ef1bfb2"
+   },
+   {
+    "file": "chunk_024_PROTOCOL NO_ 24 Confirming the roots of King David ____ Training of the.md",
+    "chapter": "PROTOCOL NO. 24 Confirming the roots of King David (?). Training of the",
+    "page_range": [
+     59,
+     78
+    ],
+    "score": 7.515022569086295,
+    "content_sha256": "585411c577713e02fc103ae603f097b9f7a891b7cdca588eeb92d98a1ce4b93e"
+   },
+   {
+    "file": "chunk_003_PROTOCOL NO_ 2 Economic Wars--the foundation of the Jewish predominance.md",
+    "chapter": "PROTOCOL NO. 2 Economic Wars--the foundation of the Jewish predominance.",
+    "page_range": [
+     15,
+     15
+    ],
+    "score": 6.317558506810118,
+    "content_sha256": "e1ed94583cc43d03ef51af1e5ddf4feb80b13457492696cb9a16a9892c05f324"
+   }
+  ]
+ },
+ {
+  "question": "What are the bloodlines and how do they pass on?",
+  "results": [
+   {
+    "file": "chunk_009_PROTOCOL NO_ 8 Ambiguous employment of juridical rights_ Assistants of the.md",
+    "chapter": "PROTOCOL NO. 8 Ambiguous employment of juridical rights. Assistants of the",
+    "page_range": [
+     26,
+     27
+    ],
+    "score": 9.618199497341365,
+    "content_sha256": "ffc74ddcf9936c1b7010f49a8601ede44cd154313a9cf03eaf29e4ffa1c5d77b"
+   },
+   {
+    "file": "chunk_016_PROTOCOL NO_ 16 Emasculation of the universities_ Substitute for classicism.md",
+    "chapter": "PROTOCOL NO. 16 Emasculation of the universities. Substitute for classicism.",
+    "page_range": [
+     45,
+     46
+    ],
+    "score": 9.186822664236875,
+    "content_sha256": "c9c5f109eb4b1b492368cbf82c940f212131b4b96f80923f89fe14c24acc1d0b"
+   },
+   {
+    "file": "chunk_006_PROTOCOL NO_ 5 Creation of an intensified centralization of government.md",
+    "chapter": "PROTOCOL NO. 5 Creation of an intensified centralization of government.",
+    "page_range": [
+     21,
+     23
+    ],
+    "score": 8.84209024117981,
+    "content_sha256": "0bda347273f7b45869dcf6d0ea2a14299bb7b0964fdae3641d49e4b8109cc847"
+   },
+   {
+    "file": "chunk_018_PROTOCOL NO_ 18.md",
+    "chapter": "PROTOCOL NO. 18",
+    "page_range": [
+     48,
+     49
+    ],
+    "score": 8.58888580208283,
+    "content_sha256": "726998051a9f7a93cd6dca32ccf0a40ad459a9de615b39d2f3685c729a411232"
+   },
+   {
+    "file": "chunk_015_PROTOCOL NO_ 15 One-day coup d_etat _revolution_ over all the world.md",
+    "chapter": "PROTOCOL NO. 15 One-day coup d'etat (revolution) over all the world.",
+    "page_range": [
+     40,
+     44
+    ],
+    "score": 7.804953458539009,
+    "content_sha256": "f505d19ab59f6ec7c7b1a8a59a56151ee0b53ed473176dd3d63fe6be3f89b768"
+   }
+  ]
+ },
+ {
+  "question": "What is the dream world we believe to be real?",
+  "results": [
+   {
+    "file": "chunk_024_PROTOCOL NO_ 24 Confirming the roots of King David ____ Training of the.md",
+    "chapter": "PROTOCOL NO. 24 Confirming the roots of King David (?). Training of the",
+    "page_range": [
+     59,
+     78
+    ],
+    "score": 27.30294661339027,
+    "content_sha256": "dd2b67050e4b0606dbaa247db055431783c09260ef9001094a648acd43893d75"
+   }
+  ]
+ },
+ {
+  "question": "What happens in the time loop?",
+  "results": [
+   {
+    "file": "chunk_011_PROTOCOL NO_ 11 Programme of the new constitution_ Certain details of the.md",
+    "chapter": "PROTOCOL NO. 11 Programme of the new constitution. Certain details of the",
+    "page_range": [
+     32,
+     33
+    ],
+    "score": 19.219174159266835,
+    "content_sha256": "a977eb4a3ee36204fd3adcfee946f8eaeb94a823fd19cd492fb7987249c3433f"
+   }
+  ]
+ },
+ {
+  "question": "What is the biggest secret?",
+  "results": [
+   {
+    "file": "chunk_022_PROTOCOL NO_ 22 The secret of what is coming_ The evil of many centuries as.md",
+    "chapter": "PROTOCOL NO. 22 The secret of what is coming. The evil of many centuries as",
+    "page_range": [
+     57,
+     57
+    ],
+    "score": 7.081121387422277,
+    "content_sha256": "7a853d6cd96384d7797783de726d5189abb6fcc69a57f2305d6679af2dd46f5c"
+   },
+   {
+    "file": "chunk_018_PROTOCOL NO_ 18.md",
+    "chapter": "PROTOCOL NO. 18",
+    "page_range": [
+     48,
+     49
+    ],
+    "score": 4.946858980671196,
+    "content_sha256": "378d27a093c2b0b45ee55cde5de51efd06d7077d0e0e33780aa9a902631d2412"
+   },
+   {
+    "file": "chunk_001_Front matter.md",
+    "chapter": "Front matter",
+    "page_range": [
+     1,
+     10
+    ],
+    "score": 4.569297866218237,
+    "content_sha256": "6c7e231a9df2baaa9bf2d0a889917b1fc3be44801eea3eaccea21982b852a4e2"
+   },
+   {
+    "file": "chunk_005_PROTOCOL NO_ 4 Stages of a Republic_ Gentile Masonry_ Freedom and Faith.md",
+    "chapter": "PROTOCOL NO. 4 Stages of a Republic. Gentile Masonry. Freedom and Faith.",
+    "page_range": [
+     20,
+     20
+    ],
+    "score": 4.375648894801112,
+    "content_sha256": "f197100a30182a1083598a2f86108f7ba5160aee6f199ad8394b9b77b2f0a706"
+   },
+   {
+    "file": "chunk_013_PROTOCOL NO_ 13 The need for daily bread_ Questions of the Political.md",
+    "chapter": "PROTOCOL NO. 13 The need for daily bread. Questions of the Political.",
+    "page_range": [
+     37,
+     38
+    ],
+    "score": 4.37163136891476,
+    "content_sha256": "76023eb3688b992a0221e45028d631aa0b00674dc46fa2518e846b2a0e1c4824"
+   }
+  ]
+ },
+ {
+  "question": "Who are the reptilians?",
+  "results": []
+ },
+ {
+  "question": "What is the planetary dark box?",
+  "results": [
+   {
+    "file": "chunk_010_PROTOCOL NO_ 10 The outside appearances in the political_ The _genius_ of.md",
+    "chapter": "PROTOCOL NO. 10 The outside appearances in the political. The \"genius\" of",
+    "page_range": [
+     28,
+     31
+    ],
+    "score": 11.308816867767575,
+    "content_sha256": "e29df7c4b983c59a18e3bfa4fcfd861650a089f1c6ea25109220476080831e81"
+   }
+  ]
+ },
+ {
+  "question": "What did Alice in Wonderland have to do with the World Trade Center?",
+  "results": [
+   {
+    "file": "chunk_007_PROTOCOL NO_ 6 Monopolies_ upon them depend the fortunes of the goyim.md",
+    "chapter": "PROTOCOL NO. 6 Monopolies; upon them depend the fortunes of the goyim.",
+    "page_range": [
+     24,
+     24
+    ],
+    "score": 13.817792191715114,
+    "content_sha256": "f78e1316ea9dd04b9a5b6d9de9eaf8913c326a0ef982efa0bcd2a0a7095cbc83"
+   },
+   {
+    "file": "chunk_006_PROTOCOL NO_ 5 Creation of an intensified centralization of government.md",
+    "chapter": "PROTOCOL NO. 5 Creation of an intensified centralization of government.",
+    "page_range": [
+     21,
+     23
+    ],
+    "score": 12.90616153948309,
+    "content_sha256": "e4bffc34ac753989e4df168380160acc47a13df6d85a0660c850253e1e2d09dc"
+   },
+   {
+    "file": "chunk_001_Front matter.md",
+    "chapter": "Front matter",
+    "page_range": [
+     1,
+     10
+    ],
+    "score": 8.685512460548512,
+    "content_sha256": "b418350612706a50ffeed0fcce8a5debed3ca9cb7164d8fab883a8d71170fc52"
+   },
+   {
+    "file": "chunk_024_PROTOCOL NO_ 24 Confirming the roots of King David ____ Training of the.md",
+    "chapter": "PROTOCOL NO. 24 Confirming the roots of King David (?). Training of the",
+    "page_range": [
+     59,
+     78
+    ],
+    "score": 8.32785893713903,
+    "content_sha256": "a28f2705739ac13816c661d197dfb0a3b9930bab6ba95515f4918eb22e537579"
+   }
+  ]
+ },
+ {
+  "question": "What is the secret ritual of the O.T.O.?",
+  "results": [
+   {
+    "file": "chunk_024_PROTOCOL NO_ 24 Confirming the roots of King David ____ Training of the.md",
+    "chapter": "PROTOCOL NO. 24 Confirming the roots of King David (?). Training of the",
+    "page_range": [
+     59,
+     78
+    ],
+    "score": 11.2204601554177,
+    "content_sha256": "50a9d921e8090ec3333d1f706c66d7b3d403cd560c0d2fdf4f680b743cde4dd5"
+   },
+   {
+    "file": "chunk_022_PROTOCOL NO_ 22 The secret of what is coming_ The evil of many centuries as.md",
+    "chapter": "PROTOCOL NO. 22 The secret of what is coming. The evil of many centuries as",
+    "page_range": [
+     57,
+     57
+    ],
+    "score": 7.081121387422277,
+    "content_sha256": "7a853d6cd96384d7797783de726d5189abb6fcc69a57f2305d6679af2dd46f5c"
+   }
+  ]
+ },
+ {
+  "question": "How does mind control work?",
+  "results": [
+   {
+    "file": "chunk_024_PROTOCOL NO_ 24 Confirming the roots of King David ____ Training of the.md",
+    "chapter": "PROTOCOL NO. 24 Confirming the roots of King David (?). Training of the",
+    "page_range": [
+     59,
+     78
+    ],
+    "score": 13.706005362627694,
+    "content_sha256": "938d442061f77421ea14bb51770711336e35bcd7100b94b85a678c5860dda727"
+   },
+   {
+    "file": "chunk_012_PROTOCOL NO_ 12 Masonic interpretation of the word _freedom__ Future of the.md",
+    "chapter": "PROTOCOL NO. 12 Masonic interpretation of the word \"freedom.\" Future of the",
+    "page_range": [
+     34,
+     36
+    ],
+    "score": 12.039679689714287,
+    "content_sha256": "4a28627cc06c88c81d6dc4463c060e8508d622c6dc7f04c87aa5ec8f6b45b75c"
+   },
+   {
+    "file": "chunk_001_Front matter.md",
+    "chapter": "Front matter",
+    "page_range": [
+     1,
+     10
+    ],
+    "score": 12.008502561033783,
+    "content_sha256": "ada4581903e0915839dc0f3f09d4243774dd384739acfb44de6bc13759d45d0d"
+   },
+   {
+    "file": "chunk_020_PROTOCOL NO_ 20 FINANCIAL PROGRAMME_ Progressive tax_ Stamp progressive.md",
+    "chapter": "PROTOCOL NO. 20 FINANCIAL PROGRAMME. Progressive tax. Stamp progressive",
+    "page_range": [
+     51,
+     54
+    ],
+    "score": 10.587762740414558,
+    "content_sha256": "7744bacb5e71589f72f34e97d6d9af7a7635b32a71a428bc437e39ae3ad72963"
+   },
+   {
+    "file": "chunk_003_PROTOCOL NO_ 2 Economic Wars--the foundation of the Jewish predominance.md",
+    "chapter": "PROTOCOL NO. 2 Economic Wars--the foundation of the Jewish predominance.",
+    "page_range": [
+     15,
+     15
+    ],
+    "score": 9.129891003390105,
+    "content_sha256": "03629365ac9e3e034610b88e791f7fa188eb0ae22cc1d5ec3124701c02127048"
+   }
+  ]
+ },
+ {
+  "question": "What is infinite love?",
+  "results": [
+   {
+    "file": "chunk_018_PROTOCOL NO_ 18.md",
+    "chapter": "PROTOCOL NO. 18",
+    "page_range": [
+     48,
+     49
+    ],
+    "score": 10.74405199208816,
+    "content_sha256": "726998051a9f7a93cd6dca32ccf0a40ad459a9de615b39d2f3685c729a411232"
+   }
+  ]
+ },
+ {
+  "question": "What is the protocol of the learned elders of Zion?",
+  "results": [
+   {
+    "file": "chunk_003_PROTOCOL NO_ 2 Economic Wars--the foundation of the Jewish predominance.md",
+    "chapter": "PROTOCOL NO. 2 Economic Wars--the foundation of the Jewish predominance.",
+    "page_range": [
+     15,
+     15
+    ],
+    "score": 15.834270086571959,
+    "content_sha256": "6d4d074337fadd776120c2c5737afb212aebf34148036a1bca76c8f9ad022ba3"
+   },
+   {
+    "file": "chunk_024_PROTOCOL NO_ 24 Confirming the roots of King David ____ Training of the.md",
+    "chapter": "PROTOCOL NO. 24 Confirming the roots of King David (?). Training of the",
+    "page_range": [
+     59,
+     78
+    ],
+    "score": 15.378472358663995,
+    "content_sha256": "86cdc8517ecaaee60cca189414ce1c3f513d6df7d3c1f73e93f2029ae3418204"
+   },
+   {
+    "file": "chunk_014_PROTOCOL NO_ 14 The religion of the future_ Future conditions of serfdom.md",
+    "chapter": "PROTOCOL NO. 14 The religion of the future. Future conditions of serfdom.",
+    "page_range": [
+     39,
+     39
+    ],
+    "score": 15.098212824267492,
+    "content_sha256": "cada912d21096430bacfb670557754d3cd0a27bd7052bfdc0fce823d11a62030"
+   },
+   {
+    "file": "chunk_001_Front matter.md",
+    "chapter": "Front matter",
+    "page_range": [
+     1,
+     10
+    ],
+    "score": 14.638531370167861,
+    "content_sha256": "4a2036c340b0950a4fa737c252f57eee128fed7e3976eb20b32ecfc2da0c1f49"
+   },
+   {
+    "file": "chunk_008_PROTOCOL NO_ 7 Object of the intensification of armaments_ Ferments.md",
+    "chapter": "PROTOCOL NO. 7 Object of the intensification of armaments. Ferments,",
+    "page_range": [
+     25,
+     25
+    ],
+    "score": 14.559488325054325,
+    "content_sha256": "d93f5469e3c1a90fbe2c1143464d62ac491600812632c6eab917285146ca980d"
+   }
+  ]
+ },
+ {
+  "question": "What is the robots' rebellion about?",
+  "results": []
+ },
+ {
+  "question": "What does this book say about the Moon?",
+  "results": [
+   {
+    "file": "chunk_010_PROTOCOL NO_ 10 The outside appearances in the political_ The _genius_ of.md",
+    "chapter": "PROTOCOL NO. 10 The outside appearances in the political. The \"genius\" of",
+    "page_range": [
+     28,
+     31
+    ],
+    "score": 5.786080162730864,
+    "content_sha256": "df6fc8151f35a9e64d19ee9189fdbc3e623545ff87f28e1484e5e97f16215a41"
+   },
+   {
+    "file": "chunk_021_PROTOCOL NO_ 21 Internal loans_ Debit and taxes_ Conversions_ Bankruptcy.md",
+    "chapter": "PROTOCOL NO. 21 Internal loans. Debit and taxes. Conversions. Bankruptcy.",
+    "page_range": [
+     55,
+     56
+    ],
+    "score": 5.7853231483350775,
+    "content_sha256": "8a41267ac00ebdf7e37a3428f775e16a5cd241ada2404f700cd5b8304caaabe4"
+   },
+   {
+    "file": "chunk_019_PROTOCOL NO_ 19 The right of presenting petitions and projects_ Sedition.md",
+    "chapter": "PROTOCOL NO. 19 The right of presenting petitions and projects. Sedition.",
+    "page_range": [
+     50,
+     50
+    ],
+    "score": 4.629039468362324,
+    "content_sha256": "669b916963dbb0a31a551d362935f6c9b31a03acb0ffad287c14651179f9d4aa"
+   },
+   {
+    "file": "chunk_014_PROTOCOL NO_ 14 The religion of the future_ Future conditions of serfdom.md",
+    "chapter": "PROTOCOL NO. 14 The religion of the future. Future conditions of serfdom.",
+    "page_range": [
+     39,
+     39
+    ],
+    "score": 4.552289074727881,
+    "content_sha256": "502fbffeecaa91b5d1c6695189c261a2e562a95d1077cc9aa84c2151f783e7f3"
+   },
+   {
+    "file": "chunk_024_PROTOCOL NO_ 24 Confirming the roots of King David ____ Training of the.md",
+    "chapter": "PROTOCOL NO. 24 Confirming the roots of King David (?). Training of the",
+    "page_range": [
+     59,
+     78
+    ],
+    "score": 4.144204857147937,
+    "content_sha256": "427ff903370a21521a277fbe878f782ec405b21665bd6c74bb7ee78c6df61c64"
+   }
+  ]
+ },
+ {
+  "question": "What is the Second Coming?",
+  "results": [
+   {
+    "file": "chunk_022_PROTOCOL NO_ 22 The secret of what is coming_ The evil of many centuries as.md",
+    "chapter": "PROTOCOL NO. 22 The secret of what is coming. The evil of many centuries as",
+    "page_range": [
+     57,
+     57
+    ],
+    "score": 16.74764500251831,
+    "content_sha256": "7a853d6cd96384d7797783de726d5189abb6fcc69a57f2305d6679af2dd46f5c"
+   }
+  ]
+ },
+ {
+  "question": "What does the author conclude?",
+  "results": []
+ },
+ {
+  "question": "What does the first chapter or first article of this book cover?",
+  "results": [
+   {
+    "file": "chunk_023_PROTOCOL NO_ 23 Reduction of the manufacture of articles of luxury_ Small.md",
+    "chapter": "PROTOCOL NO. 23 Reduction of the manufacture of articles of luxury. Small",
+    "page_range": [
+     58,
+     58
+    ],
+    "score": 10.746116801193788,
+    "content_sha256": "8ae48d44177d4c764433f34a72fbe862a4f8c04d4854de97a9fba18e3d23f4ef"
+   },
+   {
+    "file": "chunk_021_PROTOCOL NO_ 21 Internal loans_ Debit and taxes_ Conversions_ Bankruptcy.md",
+    "chapter": "PROTOCOL NO. 21 Internal loans. Debit and taxes. Conversions. Bankruptcy.",
+    "page_range": [
+     55,
+     56
+    ],
+    "score": 8.000363584029571,
+    "content_sha256": "8a41267ac00ebdf7e37a3428f775e16a5cd241ada2404f700cd5b8304caaabe4"
+   },
+   {
+    "file": "chunk_010_PROTOCOL NO_ 10 The outside appearances in the political_ The _genius_ of.md",
+    "chapter": "PROTOCOL NO. 10 The outside appearances in the political. The \"genius\" of",
+    "page_range": [
+     28,
+     31
+    ],
+    "score": 6.524317423712063,
+    "content_sha256": "9f95f721fbf4a51aa6e11ad4ff293969896bbf6978de97ec3c3bd5b36fdd2eec"
+   },
+   {
+    "file": "chunk_020_PROTOCOL NO_ 20 FINANCIAL PROGRAMME_ Progressive tax_ Stamp progressive.md",
+    "chapter": "PROTOCOL NO. 20 FINANCIAL PROGRAMME. Progressive tax. Stamp progressive",
+    "page_range": [
+     51,
+     54
+    ],
+    "score": 6.468695645073044,
+    "content_sha256": "7744bacb5e71589f72f34e97d6d9af7a7635b32a71a428bc437e39ae3ad72963"
+   }
+  ]
+ },
+ {
+  "question": "Summarise this book in one paragraph.",
+  "results": [
+   {
+    "file": "chunk_024_PROTOCOL NO_ 24 Confirming the roots of King David ____ Training of the.md",
+    "chapter": "PROTOCOL NO. 24 Confirming the roots of King David (?). Training of the",
+    "page_range": [
+     59,
+     78
+    ],
+    "score": 12.056984332640308,
+    "content_sha256": "5d58619fb8c25e419e6c445e0fcf156feb62c3f5bd4aef52aad6f2e6d4f632bf"
+   }
+  ]
+ }
+]

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper-clip sounds — task 00190</title>
+<style>
+  :root { color-scheme: light dark; --line: rgba(128,128,128,.35); }
+  body { font: 14px/1.5 ui-sans-serif, system-ui, -apple-system, sans-serif; margin: 0; padding: 24px; }
+  h1 { font-size: 16px; margin: 0 0 4px; }
+  p.note { color: #888; font-size: 12px; margin: 0 0 18px; max-width: 62ch; }
+  table { border-collapse: collapse; width: 100%; max-width: 720px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); font-size: 13px; }
+  th { font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: #888; }
+  td.num { font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  button { font: inherit; font-size: 13px; padding: 5px 12px; border: 1px solid var(--line);
+           border-radius: 8px; background: transparent; color: inherit; cursor: pointer; }
+  button:hover { background: rgba(128,128,128,.14); }
+  button[data-playing="1"] { border-color: currentColor; }
+  .foot { margin-top: 18px; font-size: 12px; color: #888; max-width: 62ch; }
+  .foot code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+</style>
+</head>
+<body>
+<h1>Paper-clip sounds</h1>
+<p class="note">Every sound is synthesised in <code>scripts/sounds/make_clip_sounds.py</code>, so none carries a
+licence and the numbers reproduce from one seed. Ticks are bounded at 120 ms, bends at 600 ms.</p>
+<table>
+  <thead><tr><th>#</th><th>Sound</th><th>Kind</th><th>Length</th><th>Play</th><th>Choose</th></tr></thead>
+  <tbody>
+    <tr>
+      <td class="num">clip-01</td>
+      <td>tick</td>
+      <td class="num">26.0 ms</td>
+      <td><button type="button" data-play="clip-01">Play</button></td>
+      <td><label><input type="radio" name="choice" value="clip-01"> take this one</label></td>
+    </tr>
+
+    <tr>
+      <td class="num">clip-02</td>
+      <td>tick</td>
+      <td class="num">48.0 ms</td>
+      <td><button type="button" data-play="clip-02">Play</button></td>
+      <td><label><input type="radio" name="choice" value="clip-02"> take this one</label></td>
+    </tr>
+
+    <tr>
+      <td class="num">clip-03</td>
+      <td>tick</td>
+      <td class="num">96.0 ms</td>
+      <td><button type="button" data-play="clip-03">Play</button></td>
+      <td><label><input type="radio" name="choice" value="clip-03"> take this one</label></td>
+    </tr>
+
+    <tr>
+      <td class="num">clip-04</td>
+      <td>tick</td>
+      <td class="num">62.0 ms</td>
+      <td><button type="button" data-play="clip-04">Play</button></td>
+      <td><label><input type="radio" name="choice" value="clip-04"> take this one</label></td>
+    </tr>
+
+    <tr>
+      <td class="num">clip-05</td>
+      <td>tick</td>
+      <td class="num">34.0 ms</td>
+      <td><button type="button" data-play="clip-05">Play</button></td>
+      <td><label><input type="radio" name="choice" value="clip-05"> take this one</label></td>
+    </tr>
+
+    <tr>
+      <td class="num">clip-06</td>
+      <td>bend</td>
+      <td class="num">300.0 ms</td>
+      <td><button type="button" data-play="clip-06">Play</button></td>
+      <td><label><input type="radio" name="choice" value="clip-06"> take this one</label></td>
+    </tr>
+
+    <tr>
+      <td class="num">clip-07</td>
+      <td>bend</td>
+      <td class="num">460.0 ms</td>
+      <td><button type="button" data-play="clip-07">Play</button></td>
+      <td><label><input type="radio" name="choice" value="clip-07"> take this one</label></td>
+    </tr>
+
+    <tr>
+      <td class="num">clip-08</td>
+      <td>bend</td>
+      <td class="num">580.0 ms</td>
+      <td><button type="button" data-play="clip-08">Play</button></td>
+      <td><label><input type="radio" name="choice" value="clip-08"> take this one</label></td>
+    </tr>
+
+  </tbody>
+</table>
+<p class="foot">The choice is written to <code>localStorage.clipChoice</code> in this page and read back on the
+next open; it is recorded in <code>ui/static/sounds/README.md</code> so it survives the session. Play uses one
+shared <code>AudioContext</code>, decoded once per file.<br>
+Chosen: <strong id="chosen">none yet</strong></p>
+<script>
+const SOUNDS = [{"number": "clip-01", "file": "clip-01.wav", "kind": "tick", "lengthMs": 26.0}, {"number": "clip-02", "file": "clip-02.wav", "kind": "tick", "lengthMs": 48.0}, {"number": "clip-03", "file": "clip-03.wav", "kind": "tick", "lengthMs": 96.0}, {"number": "clip-04", "file": "clip-04.wav", "kind": "tick", "lengthMs": 62.0}, {"number": "clip-05", "file": "clip-05.wav", "kind": "tick", "lengthMs": 34.0}, {"number": "clip-06", "file": "clip-06.wav", "kind": "bend", "lengthMs": 300.0}, {"number": "clip-07", "file": "clip-07.wav", "kind": "bend", "lengthMs": 460.0}, {"number": "clip-08", "file": "clip-08.wav", "kind": "bend", "lengthMs": 580.0}];
+const cache = new Map();
+let ctx = null;
+
+function audio() {
+  if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+  if (ctx.state === 'suspended') ctx.resume();
+  return ctx;
+}
+
+async function play(name, btn) {
+  const ac = audio();
+  let buf = cache.get(name);
+  if (!buf) {
+    const res = await fetch(name);
+    buf = await ac.decodeAudioData(await res.arrayBuffer());
+    cache.set(name, buf);
+  }
+  const src = ac.createBufferSource();
+  src.buffer = buf;
+  src.connect(ac.destination);
+  src.start();
+  btn.dataset.playing = '1';
+  src.onended = () => { delete btn.dataset.playing; };
+}
+
+function choose(name) {
+  localStorage.clipChoice = name;
+  document.querySelector('#chosen').textContent = name;
+  for (const r of document.querySelectorAll('input[type=radio]')) r.checked = r.value === name;
+}
+
+for (const s of SOUNDS) {
+  const btn = document.querySelector(`[data-play="${s.number}"]`);
+  btn.addEventListener('click', () => play(s.file, btn));
+  const radio = document.querySelector(`input[value="${s.number}"]`);
+  radio.addEventListener('change', () => choose(s.number));
+  play;
+}
+
+const saved = localStorage.clipChoice;
+if (saved) choose(saved);
+</script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+/* MenuBar — menubar.css
+ *
+ * The icon group at the right end of the chrome, the export card's entries, the settings form
+ * and the theme panel.
+ *
+ * Split out of `styles.css` in task 00169 step 0, from the recurring 00001
+ * architecture audit: the file was 1200 lines across 11 concerns and every task
+ * cited it by absolute line number. Every rule below is verbatim from its original
+ * range — no selector moved and no declaration was edited — so the cascade is
+ * preserved by the import order in `main.js`.
+ */
+
+/* Task 00170 (reader): the bar "should not stick to the top" and should have "the same
+   spacing with the top as the side bars" and rounded top-left/top-right corners, so it
+   stops reading as browser chrome pinned above the app.
+
+   Three decisions, all measured in the task file:
+
+   * **The gap is `--edge-inset`** — the 10 px `.right-pair` already keeps around the two
+     right bars — applied on `.main-col` (`styles/layout.css`), so the bar's top edge and
+     the panels' top edges land on the same line. Not a second invented value.
+   * **The chrome is the panel family**, not the band: `--surface-glass` + blur +
+     `--edge-rest` + `--radius-lg` + `--shadow-surface`, the same five declarations
+     `.right-pair > *` carries. "Blending with the rest of the design" means the bar
+     belongs to the surfaces the reader already sees, and a raised band with a hairline
+     was the one thing in the layout no other surface shared.
+   * **The bottom edge keeps its hairline**, as part of a full outline rather than a
+     bottom-only border. The bar's bottom edge is the boundary between the bar's surface
+     and the tab strip below it, and the strip's own desk hairline (`UI_Preferences.md` §3)
+     is 35 px lower — two lines bounding the strip, not two lines fighting.
+
+   The corners are rounded **on top only**: the bottom edge meets the strip, which is part
+   of the same column, so rounding it would put a seam where there is none.
+
+   Task 00179 retires both of those facts. The bar is no longer a panel of its own and there is
+   no strip below it: `.chrome` in `styles/layout.css` is the one panel, the strip is its left
+   half, and the bottom edge now faces the chat window, so all four corners are rounded. The
+   panel's five declarations moved there unchanged — `--surface-glass` + blur + `--edge-rest` +
+   `--radius-lg` + `--shadow-surface` and the `--edge-inset` left inset — and the `.menubar`
+   element itself is gone with them. */
+
+/* The dropdown panel went with the File menu (task 00179): every control opens a centred
+   card now, so `.menu-panel` and its `.file` / `.right` / `.compact` variants have no user.
+   What survives is the entry list — `.menu-list`, `.menu-entry`, `.menu-note` — which the
+   export card reuses verbatim (task 00158's reasoning still holds: two plain text entries read
+   better as a list than as filled buttons). */
+
+/* The focus ring, kept from the rule that named `.menu-btn` too (task 00179 removed that
+   button; the other three selectors are unchanged). */
+.panel-input:focus-visible, .panel-action:focus-visible, .menu-entry:focus-visible {
+  outline: 2px solid var(--line-focus); outline-offset: 1px;
+}
+
+/* Task 00158: the entries are a program menu's list — plain text, no filled buttons, the hover
+   surface instead of a border or a fill. Task 00179 moved them from the dropdown into the export
+   **card**; the reasoning is the same, so the rules are unchanged and the card reuses them. */
+.menu-list {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-direction: column; gap: 1px;
+}
+.menu-entry {
+  display: block; width: 100%; text-align: left;
+  border: none; background: transparent; color: var(--fg-default);
+  font: inherit; font-size: 12.5px; font-weight: 500;
+  padding: 6px 10px; border-radius: var(--radius-md); cursor: pointer;
+}
+.menu-entry:hover:not(:disabled) { background: var(--surface-selected); }
+.menu-entry:disabled { color: var(--fg-muted); cursor: default; }
+/* the one line under the entries: export feedback, or why they are disabled */
+.menu-note {
+  margin: 4px 6px 2px; padding-top: 4px;
+  border-top: 1px solid var(--edge-rest);
+  font-size: 11.5px; color: var(--fg-muted); text-wrap: pretty;
+}
+
+/* Task 00157's one-rounded-corner panel went with the File dropdown (task 00179); the card
+   carries `--radius-lg` like every other card. */
+.panel-hint { color: var(--fg-muted); font-size: 12px; margin: 4px 0; text-wrap: pretty; }
+.panel-empty { color: var(--fg-muted); font-size: 12.5px; margin: 6px 0; }
+.panel-error { color: #c0392b; font-size: 12.5px; margin: 6px 0; }
+.panel-list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+/* Task 00178: the Library's rows are `<button>`s, not `<li>`s, so the row's own chrome has to
+   survive the button reset — `font: inherit` and `text-align: left` because a button does not
+   take either from its parent, `width: 100%` so the row fills the card rather than shrinking to
+   its text. The Search dialog's rows are still `<li>` and keep the plain treatment. */
+/* Task 00178: the rows sit on the **card**, not on `--surface-muted`, and both lines take
+   `--fg-default` — the 00162/00172 remedy. `--fg-muted` on `--surface-muted` measured
+   **3.93 – 6.17**, below AA on eight of the 17 palettes (light 4.34, gruvbox 4.26, nord 4.20,
+   solarized 4.43, dracula 4.44, oneDark 4.07, ayuDark 4.45, zenburn 3.93), which is the same
+   defect 00162 had and 00172 re-found. The hierarchy is carried by size and weight instead:
+   the document's name is 12.5px, the chunk count 11px. */
+.panel-row {
+  display: flex; align-items: center; gap: 8px;
+  width: 100%; padding: 6px 8px;
+  font: inherit; text-align: left; cursor: pointer;
+  background: transparent; color: var(--fg-default);
+  border: 1px solid var(--edge-rest); border-radius: var(--radius-md);
+}
+.panel-row:hover { background: var(--surface-selected); border-color: var(--line-focus); }
+.panel-row:focus-visible { outline: 2px solid var(--line-focus); outline-offset: 1px; }
+.row-title { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; }
+/* `--fg-default`, not `--fg-muted`: the row sits on the card and the pair is graded (00178). */
+.row-meta { color: var(--fg-default); font-size: 11px; font-weight: 400; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.row-badge { font-size: 10.5px; padding: 1px 6px; border-radius: var(--radius-md); background: var(--surface-selected); color: var(--fg-muted); }
+/* Task 00245: a row with an action on it holds two buttons side by side, so the row is an `<li>` and
+   `.panel-row` becomes one of its items rather than the whole width. The outline and the hover stay
+   with the open button — it is the row's own chrome — and the trigger is the quieter of the pair, an
+   outline against the filled `.panel-action` (§2: similar forms behave similarly). It carries the
+   row's 11 px rather than a control's 12.5 px, because it sits in the row's line and reads as part of
+   it; `--fg-default` on the card is the 00162/00172 grading above. */
+.row-cell { display: flex; align-items: center; gap: 8px; }
+.row-cell > .panel-row { flex: 1; min-width: 0; }
+.panel-row-action {
+  flex: none; padding: 6px 10px;
+  font: inherit; font-size: 11px; font-weight: 500; cursor: pointer;
+  background: transparent; color: var(--fg-default);
+  border: 1px solid var(--edge-rest); border-radius: var(--radius-md);
+}
+.panel-row-action:hover { background: var(--surface-selected); border-color: var(--line-focus); }
+.panel-row-action:focus-visible { outline: 2px solid var(--line-focus); outline-offset: 1px; }
+/* .panel-file went with the File panel's old shape; the entries are .menu-entry (task 00158). */
+.panel-action { border: 1px solid var(--edge-rest); background: var(--action-primary); color: var(--fg-on-action); border-radius: var(--radius-md); padding: 6px 12px; font-size: 12.5px; font-weight: 550; cursor: pointer; }
+.panel-action:hover:not(:disabled) { background: var(--action-primary-hover); }
+.panel-action:disabled { opacity: 0.45; cursor: default; }
+.panel-actions { display: flex; gap: 8px; }
+/* The pair dialog's Cancel: an outline next to the filled Apply, so the primary action is
+   the one that commits (task 00164). */
+.panel-action.ghost { background: transparent; color: var(--fg-default); }
+.panel-action.ghost:hover { background: var(--surface-selected); }
+.panel-search { display: flex; gap: 8px; }
+.panel-input { flex: 1; border: 1px solid var(--line-field); border-radius: var(--radius-md); background: transparent; color: var(--fg-default); padding: 6px 10px; font-size: 13px; }
+.panel-status { font-size: 12px; color: var(--fg-muted); margin: 8px 0 0; }
+
+/* ---------- the icon group + settings form (task 0142) ---------- */
+/* Task 00164 put Search, Library, Settings, the UI layout and the palette here; task 00179
+   adds Export at the very right, which is where the reader asked for it, and retires the File
+   text button that used to hold the left end.
+
+   **The separator.** The reader asked for "a separator between the right icons and the tabs".
+   It is a **vertical hairline on the group's own left edge**, `--edge-rest` — the same token the
+   panel's outline and the desk line use (§2: similar forms behave similarly) — stretched over the
+   panel's full content height by `align-self: stretch`, so it lands on the desk line instead of
+   stopping short of it. A gap alone would have been invisible between two surfaces of the same
+   colour, which is why the line is a line.
+
+   **The air on both sides is 24 px**, and it is not a new number: the strip keeps its own 24 px
+   right padding (§3 — the content column's inset, `styles/tabs.css`) and this side takes the same
+   24 px, so the line sits in equal air on either side of it. The 16 px on the right is the bar's
+   own edge inset, unchanged from task 0122. */
+.menu-right {
+  align-self: stretch;
+  display: flex; align-items: center; gap: 4px;
+  padding: 6px 16px 0 24px;
+  border-left: 1px solid var(--edge-rest);
+}
+/* `.menu-icon`, not `.icon-btn`: that class already belongs to the message
+   action buttons further down the file. */
+.menu-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 30px; height: 28px; padding: 0;
+  border: none; background: transparent; color: var(--fg-muted);
+  border-radius: var(--radius-md); cursor: pointer;
+}
+.menu-icon:hover { background: var(--surface-selected); color: var(--fg-default); }
+.menu-icon.open { background: var(--surface-selected); color: var(--fg-default); }
+.menu-icon:focus-visible { outline: 2px solid var(--line-focus); outline-offset: 1px; }
+
+.settings-form { display: flex; flex-direction: column; gap: 10px; min-width: 320px; }
+.field { display: flex; flex-direction: column; gap: 4px; }
+/* the compound's `.field-label` class half went with task 00232: no markup uses it, so
+   the live half is the descendant selector on its own */
+.field label { font-size: 11.5px; font-weight: 600; color: var(--fg-muted); letter-spacing: 0.02em; }
+.field select, .field input {
+  border: 1px solid var(--line-field);
+  border-radius: var(--radius-md);
+  /* explicit so a themed palette cannot leave native controls unreadable */
+  background-color: var(--surface-raised);
+  color: var(--fg-default);
+  font: inherit; padding: 6px 10px; font-size: 13px;
+}
+/* `--fg-default`, not `--fg-muted` (task 00162): the read-only value measured 3.93–4.45
+   on eight of the 17 palettes — `--fg-muted` on `--surface-muted` — under the 4.5 text
+   floor. The muted *surface* is what says "read only"; the text carries the value, so it
+   takes the readable pair. Same call 00154 made for the pick-box legend. */
+.field input[readonly] { color: var(--fg-default); background-color: var(--surface-muted); }
+/* the darkness slider keeps the palette's accent as its thumb colour */
+.field input[type='range'] { padding: 0; background-color: transparent; border: none; accent-color: var(--action-primary); }
+.field select:focus-visible, .field input:focus-visible { outline: 2px solid var(--line-focus); outline-offset: 1px; }
+.field-split { display: flex; gap: 10px; }
+.field-split .field { flex: 1; }
+.field-hint { margin: 0; font-size: 11px; color: var(--fg-muted); }
+/* task 00203: editable endpoint + probe icon share one row in the Settings card */
+.endpoint-row { display: flex; gap: 8px; align-items: stretch; }
+.endpoint-row input { flex: 1; min-width: 0; }
+.probe-btn { flex: none; display: flex; align-items: center; justify-content: center; padding: 0 10px; }
+/* the darkness read-out is a status, so it is centred under the slider (task 00152) */
+.darkness-hint { text-align: center; font-variant-numeric: tabular-nums; }
+.settings-status { margin: 0; font-size: 11.5px; color: var(--fg-muted); font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+.theme-swatches { display: flex; align-items: center; gap: 6px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--edge-rest); }
+.swatch { width: 18px; height: 18px; border-radius: var(--radius-md); border: 1px solid var(--edge-rest); flex: none; }
+/* palette labels are long against a 320px panel: truncate instead of widening it */
+.theme-name { font-size: 11.5px; color: var(--fg-muted); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

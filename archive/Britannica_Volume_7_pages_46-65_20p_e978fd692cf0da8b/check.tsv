@@ -1,0 +1,6 @@
+chapter	defect	count	sample	kind
+chunks/00000_Continued Fractions.adoc	images	0	the base model carries 2 of it	defect
+chunks/00000_Continued Fractions.adoc	captions	0	the base model carries 17 of it	defect
+chunks/00000_Continued Fractions.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks/00000_Continued Fractions.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks/00000_Continued Fractions.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence

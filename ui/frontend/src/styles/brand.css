@@ -1,0 +1,99 @@
+/* BrandMark — brand.css
+ *
+ * Task 00219: the app's wordmark at the top of the **Jobs bar**.
+ *
+ * Three things live here and nowhere else: **the two band sizes** (which the layout mode picks),
+ * **the colour binding** (which palette token paints which half of the art) and **the reserved
+ * space** itself. The art is `ui/logo2.svg`, imported as text by `components/BrandMark.svelte`.
+ */
+
+/* ---------- the two sizes ----------
+ *
+ * The reader (2026-12-13): *"the CRUNCHER will have 2 sizes, one when the jobs bar is compact and
+ * one when even split with study notes (will have more width and therefore larger name)."*
+ *
+ * The **layout mode is what sets the bar's width**, so the mode is the switch and the CSS below is
+ * the whole of the difference — the component renders one shape either way (§4's rule, task 00172):
+ *
+ *   `split`, `notesNarrow`  → the compact bar, **205 px**  → band **24 px**
+ *   `even`, `notesWide`     → the wider bar,  **273 px**   → band **32 px**
+ *
+ * The two numbers are not picked against each other: **24 / 205 = 11.7 %** and **32 / 273 = 11.7 %**, so both
+ * sizes spend the same share of their own bar on the mark. The mark's width follows the same share —
+ * 24 px renders the artwork **116.7 px** wide inside the compact bar's **185 px** of usable width
+ * (63 %), and 32 px renders it **155.7 px** inside the wider bar's **253 px** (62 %).
+ */
+.brand-mark { --brand-band: 24px; }
+.app[data-ui-mode='even'] .brand-mark,
+.app[data-ui-mode='notesWide'] .brand-mark { --brand-band: 32px; }
+
+/* ---------- the colour binding ----------
+ *
+ * The reader asked for the mark to be "tied to the theme coloring to be homogenous with theme
+ * switching", so the two variables the artwork reads are the palette's own tokens rather than
+ * hand-picked hexes:
+ *
+ *   `--cruncher-foreground` ← `--fg-default`     the palette's body text colour
+ *   `--cruncher-accent`     ← `--action-primary` the palette's accent
+ *
+ * Every palette block restates both (`themes.css`, 22 blocks, plus the light and dark bases), so the
+ * mark follows whichever palette is on without a rule per palette. The fallbacks stay in the artwork
+ * for a page that renders it without this stylesheet.
+ *
+ * One consequence, measured rather than assumed: **light and dark are monochrome palettes** —
+ * `--action-primary` is `#17171a` in light and `#e5e5e7` in dark, next to `--fg-default` `#0a0a0b` /
+ * `#f4f4f5` — so on those two the accent letter lands within a hair of the rest of the word. That is
+ * what those palettes are, and the other 22 carry a real accent.
+ */
+.brand-mark {
+  --cruncher-foreground: var(--fg-default);
+  --cruncher-accent: var(--action-primary);
+}
+.brand-mark .main { fill: var(--cruncher-foreground); }
+.brand-mark .accent { fill: var(--cruncher-accent); }
+
+/* ---------- the reserved space ----------
+ *
+ * The band is a fixed height and `flex: none`, so the space is **preserved**: it is taken out of the
+ * bar once, up front, and the job card and the sidebar below it keep whatever geometry they had.
+ * Nothing about the mark depends on the viewport, which is why the size is a number and not a
+ * percentage of the window.
+ */
+/* The reader (2026-12-13): *"Center CRUNCHER to the middle"* — the wordmark sits centred in the
+   band rather than against the panel's left inset, so the bar's head reads as a masthead and not as
+   a label pinned to one edge. **Centred means the artwork**, so the release beside it is taken out
+   of the centring: parked at the band's right inset, it cannot pull the wordmark off the middle.
+   (Centring the pair instead left the wordmark 26 px left of centre — measured, and not what was
+   asked for.) */
+.brand-mark {
+  position: relative;
+  flex: none;
+  height: var(--brand-band);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.brand-mark svg {
+  height: 100%;
+  width: auto;
+  display: block;
+}
+
+/* ---------- the release beside the mark ----------
+ *
+ * Task 00220 (reader: *"add a version number to it 0.1"*). The number sits in the same row as the
+ * wordmark and is centred with it, at the scale the job board's own counter already uses
+ * (`.jobs-count`, 10.5 px, `--font-mono`, `--fg-muted`) — the panel's quieter metadata, not a second
+ * heading. It reads `VERSION` at the repository root, `MAJOR.MINOR` of it; the `title` carries the
+ * full `MAJOR.MINOR.PATCH`.
+ */
+.brand-version {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--fg-muted);
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,20 @@
+{
+  "algorithm": "sha256",
+  "scope": "cksum, original source, map.yaml, chunks/*.adoc, llm/*.md, and figures/*.png",
+  "files": {
+    "chunks/00000_Continued Fractions.adoc": "bff069b7315f8f97e7aa97919213b30dcda5ab3d41343e3e858b634a40f5fd68",
+    "cksum": "e161559f8029be695f4d81fe78216501c94ed2e5443260c2088fc648905e8e64",
+    "confidence.tsv": "4172463d01e363cff2703d444d7368abdd80999eeb2ee62492a9c4972c52c698",
+    "llm/00000_Continued Fractions _ The General Continued Fraction.md": "d770dd0c43430eddceffe67c4b4faf28fed95fac419f223c9581eb1d2bad6a47",
+    "llm/00001_Continued Fractions _ Continuants.md": "f22f9236f593f104e584f0b30e037f9b8bbd828c35332b266c9915a91903ca07",
+    "llm/00002_Continued Fractions _ II.md": "1623924a544daf6b45864dffe5fc7d07a5d9622c2d8ea54e856c09004b04e4cf",
+    "llm/00003_Continued Fractions _ P_ F.md": "8dfcf18fb8c0effcae6879666e7da8b08cda04f63f3dfff41736015bf4334314",
+    "llm/00004_Continued Fractions _ ART.md": "985171ac2fbdac032ad913af36899bbb6cc11fc050980a89111db54fd975f9b1",
+    "llm/00005_Continued Fractions _ Mistake.md": "ce2dd447f8b4cc1e971ced2cbaf328eab10f3005237cc3691c53aa9f289ab826",
+    "llm/00006_Continued Fractions _ M_ J.md": "638a969d8067ab08392f1639b38b07d56d54d72bb53b967a3d742be1b57cea64",
+    "llm/00007_Continued Fractions _ III.md": "87fd476c0a301467158e9599fefa33682765e5d7fbb596c21b844f1c62b055bf",
+    "map.yaml": "4f7abe54508f17c66398ef9c28976e61aa76fded1a0b250b099967ebac40d9e0",
+    "original.pdf": "e978fd692cf0da8ba5500d45654bd57f7fcbce1453285f967368fa38cfe2b39a",
+    "search_index.json": "e67ab6f8012087cd336cb37dbcec87ffc3812848c987df2f09e44f1098b70c36"
+  }
+}
