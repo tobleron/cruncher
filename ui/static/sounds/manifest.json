@@ -1,0 +1,90 @@
+{
+ "rate": 44100,
+ "channels": 1,
+ "sampleWidth": 2,
+ "seed": 20261212,
+ "tickBoundMs": 120,
+ "bendBoundMs": 600,
+ "sounds": [
+  {
+   "number": "clip-01",
+   "kind": "tick",
+   "route": "synth",
+   "file": "clip-01.wav",
+   "lengthMs": 26.0,
+   "boundMs": 120,
+   "samples": 1146,
+   "bytes": 2336
+  },
+  {
+   "number": "clip-02",
+   "kind": "tick",
+   "route": "synth",
+   "file": "clip-02.wav",
+   "lengthMs": 48.0,
+   "boundMs": 120,
+   "samples": 2116,
+   "bytes": 4276
+  },
+  {
+   "number": "clip-03",
+   "kind": "tick",
+   "route": "synth",
+   "file": "clip-03.wav",
+   "lengthMs": 96.0,
+   "boundMs": 120,
+   "samples": 4233,
+   "bytes": 8510
+  },
+  {
+   "number": "clip-04",
+   "kind": "tick",
+   "route": "synth",
+   "file": "clip-04.wav",
+   "lengthMs": 62.0,
+   "boundMs": 120,
+   "samples": 2734,
+   "bytes": 5512
+  },
+  {
+   "number": "clip-05",
+   "kind": "tick",
+   "route": "synth",
+   "file": "clip-05.wav",
+   "lengthMs": 34.0,
+   "boundMs": 120,
+   "samples": 1499,
+   "bytes": 3042
+  },
+  {
+   "number": "clip-06",
+   "kind": "bend",
+   "route": "synth",
+   "file": "clip-06.wav",
+   "lengthMs": 300.0,
+   "boundMs": 600,
+   "samples": 13230,
+   "bytes": 26504
+  },
+  {
+   "number": "clip-07",
+   "kind": "bend",
+   "route": "synth",
+   "file": "clip-07.wav",
+   "lengthMs": 460.0,
+   "boundMs": 600,
+   "samples": 20286,
+   "bytes": 40616
+  },
+  {
+   "number": "clip-08",
+   "kind": "bend",
+   "route": "synth",
+   "file": "clip-08.wav",
+   "lengthMs": 580.0,
+   "boundMs": 600,
+   "samples": 25578,
+   "bytes": 51200
+  }
+ ]
+}

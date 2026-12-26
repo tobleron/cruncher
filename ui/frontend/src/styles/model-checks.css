@@ -1,0 +1,45 @@
+/* Model checks — model-checks.css
+ *
+ * Task 00250: the self-test card (`components/ProbeDialog.svelte`), reached from the tool rail.
+ *
+ * One file for one card, and nothing about the frame: `Dialog.svelte` owns the backdrop, the
+ * centring, the focus trap and Escape (§1), and `.panel-action` is the button style every card
+ * already uses (`menubar.css`). What is restated here is only the list a verdict row needs —
+ * a mark, a label, the measured number against its limit, and the sentence that says why.
+ *
+ * The card is wider than the others because it carries four rows of prose, not because it holds a
+ * form: 420 px is the Search card's width, and this one holds the same amount of reading.
+ */
+.menu-dialog.model-checks { width: min(420px, 100%); max-height: 399px; overflow: auto; }
+
+.check-summary { margin: 0 0 10px; font-size: 12.5px; color: var(--fg-muted); text-wrap: pretty; }
+.check-summary.pass { color: var(--fg-default); font-weight: 550; }
+
+.check-list { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+
+.check-row {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  border: 1px solid var(--edge-rest);
+  border-radius: var(--radius-md);
+  padding: 8px 10px;
+  background: var(--surface-raised);
+}
+.check-row.ok { border-color: var(--edge-rest); }
+.check-row:not(.ok) { border-color: var(--line-focus); }
+
+/* The mark is a glyph, not a colour alone — a failed row is readable without colour vision (§2:
+   signals keep their own rhythm, and a state must not be carried by hue only). */
+.check-mark { flex: none; width: 16px; text-align: center; font-weight: 700; font-size: 13px; }
+.check-row.ok .check-mark { color: var(--fg-default); }
+.check-row:not(.ok) .check-mark { color: var(--fg-muted); }
+
+.check-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.check-label { font-size: 12.5px; font-weight: 550; color: var(--fg-default); }
+.check-measured { font-size: 11.5px; color: var(--fg-muted); font-family: var(--font-mono); }
+.check-measured em { font-style: normal; opacity: 0.7; }
+.check-detail { font-size: 11.5px; color: var(--fg-muted); text-wrap: pretty; }
+
+.check-actions { display: flex; justify-content: flex-end; margin-top: auto; }
+.check-actions .panel-action { min-width: 96px; }

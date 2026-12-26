@@ -1,0 +1,1 @@
+<!-- _Picture_leg.md: revision 3 — the picture leg ran over 1 of this entry's pictures, by the route at revision 3. A second assembly by the same route leaves them alone; a different one runs the leg again. The route itself is written down in docs/GLOSSARY.md under picture leg. -->

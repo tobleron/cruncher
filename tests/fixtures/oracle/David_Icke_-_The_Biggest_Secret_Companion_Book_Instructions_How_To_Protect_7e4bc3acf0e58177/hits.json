@@ -1,0 +1,282 @@
+[
+ {
+  "question": "What is the table of contents of this book?",
+  "results": [
+   {
+    "file": "chunk_001_Unstructured pages 1-1.md",
+    "chapter": "Unstructured pages 1-1",
+    "page_range": [
+     1,
+     1
+    ],
+    "score": 2.2946788338468833,
+    "content_sha256": "96ab6cd5ec4559e6684f4a8e7c4f3ca6deb3482909e8e09ec574c3e89393871e"
+   }
+  ]
+ },
+ {
+  "question": "How many chapters does this book have and what are their page ranges?",
+  "results": [
+   {
+    "file": "chunk_003_Unstructured pages 3-3.md",
+    "chapter": "Unstructured pages 3-3",
+    "page_range": [
+     3,
+     3
+    ],
+    "score": 7.565494284952672,
+    "content_sha256": "7cb5da196cae83361f073e2abe433e9afb9c09537cd5172c6262a97b1f5247ff"
+   }
+  ]
+ },
+ {
+  "question": "Who or what rules the world?",
+  "results": []
+ },
+ {
+  "question": "What are the bloodlines and how do they pass on?",
+  "results": [
+   {
+    "file": "chunk_001_Unstructured pages 1-1.md",
+    "chapter": "Unstructured pages 1-1",
+    "page_range": [
+     1,
+     1
+    ],
+    "score": 2.2946788338468833,
+    "content_sha256": "68ba316a0db3ae59e5688ef75419240a97e5ff46daad4908c2e05a13fafa379d"
+   }
+  ]
+ },
+ {
+  "question": "What is the dream world we believe to be real?",
+  "results": [
+   {
+    "file": "chunk_003_Unstructured pages 3-3.md",
+    "chapter": "Unstructured pages 3-3",
+    "page_range": [
+     3,
+     3
+    ],
+    "score": 5.453073294374428,
+    "content_sha256": "37423d80d062addb439b37f88806aca8094b2ae1b074c8242b3acc0b161b449c"
+   }
+  ]
+ },
+ {
+  "question": "What happens in the time loop?",
+  "results": []
+ },
+ {
+  "question": "What is the biggest secret?",
+  "results": [
+   {
+    "file": "chunk_003_Unstructured pages 3-3.md",
+    "chapter": "Unstructured pages 3-3",
+    "page_range": [
+     3,
+     3
+    ],
+    "score": 4.966387271756374,
+    "content_sha256": "9fc3edbf334eaf4211037fdaf7800dc3d67707c2f04c0caa060054256754be78"
+   },
+   {
+    "file": "chunk_002_Unstructured pages 2-2.md",
+    "chapter": "Unstructured pages 2-2",
+    "page_range": [
+     2,
+     2
+    ],
+    "score": 3.522513157039829,
+    "content_sha256": "2bf0ecc4a519258c8a86710012ed4f6b77b0a848c4f77b451d4167903859e866"
+   },
+   {
+    "file": "chunk_001_Unstructured pages 1-1.md",
+    "chapter": "Unstructured pages 1-1",
+    "page_range": [
+     1,
+     1
+    ],
+    "score": 3.2125503673856364,
+    "content_sha256": "bfd7758fc4b1afbad047041b6ed262f2fe386651d19b3eb74d2f4cb3aa54caf4"
+   }
+  ]
+ },
+ {
+  "question": "Who are the reptilians?",
+  "results": []
+ },
+ {
+  "question": "What is the planetary dark box?",
+  "results": []
+ },
+ {
+  "question": "What did Alice in Wonderland have to do with the World Trade Center?",
+  "results": [
+   {
+    "file": "chunk_002_Unstructured pages 2-2.md",
+    "chapter": "Unstructured pages 2-2",
+    "page_range": [
+     2,
+     2
+    ],
+    "score": 2.8702459813776815,
+    "content_sha256": "6cb481086c2593ed4bfac52c7366e3e880330d2befb1477d3d5354b3f402ce7d"
+   },
+   {
+    "file": "chunk_003_Unstructured pages 3-3.md",
+    "chapter": "Unstructured pages 3-3",
+    "page_range": [
+     3,
+     3
+    ],
+    "score": 2.181229317749771,
+    "content_sha256": "37423d80d062addb439b37f88806aca8094b2ae1b074c8242b3acc0b161b449c"
+   }
+  ]
+ },
+ {
+  "question": "What is the secret ritual of the O.T.O.?",
+  "results": [
+   {
+    "file": "chunk_003_Unstructured pages 3-3.md",
+    "chapter": "Unstructured pages 3-3",
+    "page_range": [
+     3,
+     3
+    ],
+    "score": 3.057811618725324,
+    "content_sha256": "9fc3edbf334eaf4211037fdaf7800dc3d67707c2f04c0caa060054256754be78"
+   },
+   {
+    "file": "chunk_002_Unstructured pages 2-2.md",
+    "chapter": "Unstructured pages 2-2",
+    "page_range": [
+     2,
+     2
+    ],
+    "score": 1.7612565785199146,
+    "content_sha256": "2bf0ecc4a519258c8a86710012ed4f6b77b0a848c4f77b451d4167903859e866"
+   },
+   {
+    "file": "chunk_001_Unstructured pages 1-1.md",
+    "chapter": "Unstructured pages 1-1",
+    "page_range": [
+     1,
+     1
+    ],
+    "score": 1.6062751836928182,
+    "content_sha256": "bfd7758fc4b1afbad047041b6ed262f2fe386651d19b3eb74d2f4cb3aa54caf4"
+   }
+  ]
+ },
+ {
+  "question": "How does mind control work?",
+  "results": [
+   {
+    "file": "chunk_002_Unstructured pages 2-2.md",
+    "chapter": "Unstructured pages 2-2",
+    "page_range": [
+     2,
+     2
+    ],
+    "score": 5.027546060162492,
+    "content_sha256": "4b24af4d6dab9662608e99198c5e90a643caea63e5a74b144046b69df06a3fba"
+   },
+   {
+    "file": "chunk_003_Unstructured pages 3-3.md",
+    "chapter": "Unstructured pages 3-3",
+    "page_range": [
+     3,
+     3
+    ],
+    "score": 2.657728320015687,
+    "content_sha256": "37423d80d062addb439b37f88806aca8094b2ae1b074c8242b3acc0b161b449c"
+   }
+  ]
+ },
+ {
+  "question": "What is infinite love?",
+  "results": []
+ },
+ {
+  "question": "What is the protocol of the learned elders of Zion?",
+  "results": []
+ },
+ {
+  "question": "What is the robots' rebellion about?",
+  "results": []
+ },
+ {
+  "question": "What does this book say about the Moon?",
+  "results": []
+ },
+ {
+  "question": "What is the Second Coming?",
+  "results": []
+ },
+ {
+  "question": "What does the author conclude?",
+  "results": []
+ },
+ {
+  "question": "What does the first chapter or first article of this book cover?",
+  "results": [
+   {
+    "file": "chunk_003_Unstructured pages 3-3.md",
+    "chapter": "Unstructured pages 3-3",
+    "page_range": [
+     3,
+     3
+    ],
+    "score": 3.494641849971799,
+    "content_sha256": "ea954efa52d502912d888c88f7777c31e85145683e38135418b1b2f1c2f41e22"
+   },
+   {
+    "file": "chunk_002_Unstructured pages 2-2.md",
+    "chapter": "Unstructured pages 2-2",
+    "page_range": [
+     2,
+     2
+    ],
+    "score": 2.0128646611656165,
+    "content_sha256": "6cb481086c2593ed4bfac52c7366e3e880330d2befb1477d3d5354b3f402ce7d"
+   }
+  ]
+ },
+ {
+  "question": "Summarise this book in one paragraph.",
+  "results": [
+   {
+    "file": "chunk_001_Unstructured pages 1-1.md",
+    "chapter": "Unstructured pages 1-1",
+    "page_range": [
+     1,
+     1
+    ],
+    "score": 3.0574667268215654,
+    "content_sha256": "cfea627772c473a175e578bab1b0d286913f0b75985bda456beb57dd0fcd00d7"
+   },
+   {
+    "file": "chunk_003_Unstructured pages 3-3.md",
+    "chapter": "Unstructured pages 3-3",
+    "page_range": [
+     3,
+     3
+    ],
+    "score": 2.657728320015687,
+    "content_sha256": "2dfcccc6e56075704fdea42cadac705f55b9287f5e7373bd220177530a88fb2f"
+   },
+   {
+    "file": "chunk_002_Unstructured pages 2-2.md",
+    "chapter": "Unstructured pages 2-2",
+    "page_range": [
+     2,
+     2
+    ],
+    "score": 1.7612565785199146,
+    "content_sha256": "3f434c3bb954e65974e7793e0c91e50b0cd99f20a57dc4b1be723232347d2a13"
+   }
+  ]
+ }
+]

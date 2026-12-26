@@ -1,0 +1,171 @@
+/* App — base.css
+ *
+ * Tokens, fonts, reset. `:root` carries the motion signature and the colour tokens; `themes.css` is imported after this so a `[data-theme]` block wins.
+ *
+ * Split out of `styles.css` in task 00169 step 0, from the recurring 00001
+ * architecture audit: the file was 1200 lines across 11 concerns and every task
+ * cited it by absolute line number. Every rule below is verbatim from its original
+ * range — no selector moved and no declaration was edited — so the cascade is
+ * preserved by the import order in `main.js`.
+ */
+
+/*
+ * Look and feel ported from llama.cpp's ui/ (Llama UI tokens): Llama Sans/Mono,
+ * one radius scale from 0.625rem, paper-white surfaces on a faint grey page in
+ * light mode, frosted glass panels, near-black primary actions, denser shadows
+ * in dark mode (.dark on <html>).
+ */
+
+@font-face {
+  font-family: 'Llama Sans';
+  src: url('/fonts/LlamaSans.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Llama Mono';
+  src: url('/fonts/LlamaMono.woff2') format('woff2');
+  font-display: swap;
+}
+
+:root {
+  --radius: 0.625rem;
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 6px);
+  --radius-3xl: calc(var(--radius) + 14px);
+
+  /* The space the layout keeps **around a surface** (task 00170): above the menu bar,
+     around the two right bars, and between them. One token, three uses, so the number
+     the reader asked for — "the same spacing as the side bars" — cannot drift apart
+     between the bar and the panels. */
+  --edge-inset: 10px;
+
+  /* The lane a scroll slider is given (task 00185). Chromium on macOS draws an **overlay** slider —
+     zero layout width, painting over whatever is beneath it — and no property forces a classic one in it:
+     measured across six variants, `::-webkit-scrollbar { width: 20px }`, `scrollbar-width: thin` and
+     `scrollbar-gutter: stable` all still leave `offsetWidth - clientWidth` at the border width alone. So
+     the lane is **reserved in the scroll container's padding** and the slider is drawn in it, which is the
+     one arrangement that holds for both models. One token, because the lane and the block tools' 24 px
+     gutter have to be reasoned about together.
+
+     Task 00204 (reader: *"the scroll bar … is too close to the body of the content I need it to be far
+     right closer to the wall"*): the lane is the content column's own inset — **24 px**, the number the
+     block tools already live in — and it is **not** the lever that puts air between the text and the
+     slider. Measured, `.chat-column` is `margin: 0 auto` with a 780 px ceiling that the split window
+     never reaches (692 px of container), so the column fills the container and widening the lane moves
+     the text and the band together: the gap stayed **24 px** at `--scroll-w: 24`. The air is the
+     column's own right padding (`styles/chat.css`); this token is the band the slider is drawn in. */
+  --scroll-w: 24px;
+
+  --font-sans: 'Llama Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Llama Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* light: paper surfaces on a faint grey page */
+  --surface-page: #f6f6f7;
+  --surface-raised: #ffffff;
+  --surface-muted: #efefef;
+  --surface-code: #f0f0f1;
+  --surface-glass: rgba(255, 255, 255, 0.8);
+  --surface-selected: #ececee;
+  --fg-default: #0a0a0b;
+  /* #6f6f76, not #73737a: the tab labels sit on the page colour now (task 00151),
+     and #73737a measured 4.36:1 there — a hair under AA. This clears it at 4.59. */
+  --fg-muted: #6f6f76;
+  /* Task 00171: the hint **inside a field** — a placeholder, which is a suggestion the reader
+     has not typed yet, so it sits one step below the muted text beside it. Derived from
+     `--fg-muted` rather than hand-picked: `var()` resolves against the element's own value,
+     so one declaration serves every palette in the catalogue and a palette's muted text keeps its own hue
+     (the same rule `themes.css` states for its derived surfaces).
+     **85% is measured, not chosen.** Swept at 60 / 70 / 78 / 85 / 90 / 100 across the
+     17 palettes that existed then (task 00182 took the catalogue to 24) and composited through the field's own backdrop: 78% put ten palettes under AA
+     and dropped the light one to 3.22, 90% barely dims at all. 85% measures **3.68 – 5.90**,
+     three palettes under 4.5 and none under the 3:1 floor — dimmer than the muted labels
+     beside it, still readable. */
+  --fg-hint: color-mix(in srgb, var(--fg-muted) 85%, transparent);
+  /* Task 00197 (reader: *"it should just look like a link with a slight difference in color but not
+     the bright blue that the usual links appear on web browser, but something that is in harmony with
+     the theme"*): a link colour, **derived** from the palette's own accent the same way `--fg-hint` is
+     derived from its muted text — one declaration, every palette, no hand-picked hue and no browser blue.
+
+     **30 % is measured, not chosen.** The accent's share was swept at 20 / 30 / 40 / 50 / 60 / 70 / 80
+     against a note bubble's own `--surface-muted`, composited through the card's backdrop layers, over all
+     24 palettes (`/tmp/dc_probe_link_sweep.mjs`): 20 % **4.90 – 16.89**, **30 % 4.65 – 16.78, nothing under
+     AA**, 40 % **4.42 – 16.65** (one palette under), 50 % 4.20, 60 % 4.02, 70 % **3.81** (two under —
+     solarized and zenburn, the two dimmest accents in the catalogue), 80 % 3.61. 30 % is the most accent
+     that clears AA everywhere, so it is the most hue the app can afford.
+
+     **The cost is on the record.** Two palettes carry a neutral accent — light `#17171a` and dark
+     `#e5e5e7` — which is close to their own text colour, so on those the link differs from the note's text by
+     almost nothing in hue. There the link reading is carried by the **underline**, not by colour, and §8 says
+     so. */
+  --fg-link: color-mix(in srgb, var(--action-primary) 30%, var(--fg-default));
+  --line-default: #d7d7da;
+  --line-field: #e5e5e8;
+  --line-focus: #a3a3a8;
+  --edge-rest: #e4e5e8;
+  --edge-ambient: #edeef0;
+  --action-primary: #17171a;
+  --action-primary-hover: #2c2c31;
+  --fg-on-action: #fafafa;
+  --shadow-surface: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.05), 0 12px 28px rgba(0, 0, 0, 0.06);
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.04), 0 2px 6px rgba(0, 0, 0, 0.05);
+  --blur: 18px;
+
+  /* ---- the app's one motion signature (task 00164) ----
+     Every appearance, departure and expansion uses the same curve and the same two
+     durations, so the whole app moves with one recognisable rhythm. The curve is a slow
+     out: it leaves quickly and settles without a bounce, which reads as the app's own
+     accent rather than a default. Two durations, not one — arriving takes longer than
+     leaving, because a reader wants to see what arrived. `lib/motion.js` names these
+     tokens; nothing else in the file hard-codes an easing. */
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-enter: 180ms;
+  --motion-exit: 140ms;
+  --motion-slide: 10px;
+
+  /* ---- travel (task 00202) ----
+     A journey is longer than an appearance: the two durations above are for things that
+     appear, and the browser's own smooth scroll (measured at 1 114 ms for a 4 615 px
+     trip) is not a token at all. This one is the app's travel duration, and `lib/
+     scrollTravel.js` spends it as a **pace** — one window height of scroll per
+     `--motion-scroll`, floored at `--motion-enter` and capped at twice this — so a
+     three-screen trip runs about a second and a six-screen trip does not run for six. */
+  --motion-scroll: 900ms;
+
+  color-scheme: light;
+}
+
+.dark {
+  --surface-page: #0c0c0e;
+  --surface-raised: #17171a;
+  --surface-muted: #232327;
+  --surface-code: #1d1d21;
+  --surface-glass: rgba(38, 38, 43, 0.75);
+  --surface-selected: #2c2c31;
+  --fg-default: #f4f4f5;
+  --fg-muted: #a2a2a8;
+  --line-default: rgba(255, 255, 255, 0.14);
+  --line-field: rgba(255, 255, 255, 0.14);
+  --line-focus: #8a8a90;
+  --edge-rest: rgba(255, 255, 255, 0.06);
+  --edge-ambient: rgba(255, 255, 255, 0.04);
+  --action-primary: #e5e5e7;
+  --action-primary-hover: #f4f4f5;
+  --fg-on-action: #17171a;
+  /* dark shadows read denser against a dark page */
+  --shadow-surface: 0 1px 2px rgba(0, 0, 0, 0.2), 0 4px 12px rgba(0, 0, 0, 0.25), 0 12px 28px rgba(0, 0, 0, 0.3);
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.2), 0 2px 6px rgba(0, 0, 0, 0.22);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--surface-page);
+  color: var(--fg-default);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+button { font: inherit; cursor: pointer; }
+code, pre, kbd { font-family: var(--font-mono); }

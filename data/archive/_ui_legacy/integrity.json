@@ -1,0 +1,7 @@
+{
+  "algorithm": "sha256",
+  "scope": "cksum, original source, map.yaml, chunks_adoc/*.adoc, chunks_md/*.md, and figures/*.png",
+  "files": {
+
+  }
+}

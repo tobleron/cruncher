@@ -1,0 +1,6 @@
+chapter	line	shape	flags	page	excerpt	prints	confirms	read	seconds	note
+chunks_adoc/00000_untitled.adoc	5	figure-without-caption	1	1	image::../figures/p00001-00.webp[figure, 500, 522]	none	none		0.0	the flagged line is not on the page
+chunks_adoc/00000_untitled.adoc	12	sentence-cut	22	2	Lord, said David, since you do not need us,	none	none		0.0	HTTP 500 at http://localhost:8080/v1
+chunks_adoc/00002_untitled.adoc	6	glued-word	3	6	On the DeathbedGo, rest your head on a pillow, leave	none	none		0.0	HTTP 500 at http://localhost:8080/v1
+chunks_adoc/00006_untitled.adoc	32	lowercase-open	4	11	but still you call it "death", that which provides you sustenance and work.	none	none		0.0	HTTP 500 at http://localhost:8080/v1
+chunks_adoc/00015_untitled.adoc	44	block-unterminated	2	27	== R. A. Nicholson	none	none		0.0	HTTP 500 at http://localhost:8080/v1

@@ -1,0 +1,13 @@
+{
+  "algorithm": "sha256",
+  "scope": "cksum, original source, map.yaml, and chunks/*.md",
+  "files": {
+    "chunks/chunk_001_Unstructured pages 1-1.md": "bfd7758fc4b1afbad047041b6ed262f2fe386651d19b3eb74d2f4cb3aa54caf4",
+    "chunks/chunk_002_Unstructured pages 2-2.md": "2bf0ecc4a519258c8a86710012ed4f6b77b0a848c4f77b451d4167903859e866",
+    "chunks/chunk_003_Unstructured pages 3-3.md": "82c2e38da931f202e8ef8e9dcd732cc4156a90267f999d76a60dd1c2199282a7",
+    "cksum": "1ca8754534d78847c2d2723943f179f03fecc86214438043eb1d371d5d553ec1",
+    "map.yaml": "d6b03b858f991452f3ca42f0d56bcea489166fb99073265177453e726c3fc156",
+    "original.pdf": "7e4bc3acf0e58177b06c3e4be5593a9e33f8830360f80502699b27eae11b5735",
+    "search_index.json": "c1616eafdb1b541720ee1e6581729acbc009cf34687c74f356438e5cb86b80ad"
+  }
+}

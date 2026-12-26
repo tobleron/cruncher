@@ -1,0 +1,33 @@
+{
+  "algorithm": "sha256",
+  "scope": "cksum, original source, map.yaml, and chunks/*.md",
+  "files": {
+    "chunks/chunk_001_Front matter.md": "33a390512c64026076f5f7a8e36a5c103379462fc7cbbe297e379808878602fd",
+    "chunks/chunk_002_Chapter 1_ THE ASTOR FAMILY.md": "b1208756acc57d1a2e3d43ac3155ec00e88cc65b3d7d6484bc512f41d2f46903",
+    "chunks/chunk_003_Bloodlines of Illuminati.md": "5f19af568673fb68785fd2b6afd281b45687c7c38d28365073eb80050d482bdd",
+    "chunks/chunk_004_THE COLLINS BLOODLINE.md": "10599aafdc39778ee293d03a7a34c0884941375efe934d0dccd58a92f9b4a637",
+    "chunks/chunk_005_THE DuPONTS.md": "f4f704ce9797515d83e86c58c165952cd165d3a0ecc3cf41adfbdd32883b917f",
+    "chunks/chunk_006_THE KENNEDY FAMILY.md": "c842404604087f972c8ec4ef59decae7203ab83fa5f24f7aeb0f625a16a53b16",
+    "chunks/chunk_007_The Li Family.md": "20c1a5d1f5eff1a64347769f3249c68abcb1a491c627bf9172dda8e593de4ce9",
+    "chunks/chunk_008_THE ONASSIS BLOODLINE.md": "ef3b7b20fda149e8a370ef0e7a8e983c9a240446fcce50645557cba4a0cf6634",
+    "chunks/chunk_009_The Rockefeller Bloodline.md": "c0184f3a27faa847669d1365fb040f94c101686a5411855958c6b677ff100037",
+    "chunks/chunk_010_PREFACE.md": "2b7a6b194aa66be2637a77e6f3ccf90725b1dd34df31d36b400957555aa9cfaf",
+    "chunks/chunk_011_BIBLIOGRAPHY _ SOURCES.md": "a063831e4c612fccd93c0ee712c53922d85f28f87e17bdac09464756c4b180f5",
+    "chunks/chunk_012_The Rothschild Bloodline.md": "0eb3ff7c730cd60308b127e0613e8ac0d9b3b8d3e29ac367b9ec6bf2b166a49e",
+    "chunks/chunk_013_Part I.md": "13f14a58d104cdeedb1b45e5ce5b00ae2c05624bab40aee74e2efcebbf0958c1",
+    "chunks/chunk_014_Bibliography.md": "2f80d0f7fa46e94da214a2931773cbc963431c9e1ddf848411df0aaa9003a1fd",
+    "chunks/chunk_015_The Russell Bloodline.md": "02f5d7d1b76c27b1006ebac2a21419fd2465991d984cf0f39cb9ed953d5c9ed3",
+    "chunks/chunk_016_NOTES.md": "557c8639271bdfea7f62ce34eb7360b6ef74d448c49533edd257a8759cdc0329",
+    "chunks/chunk_017_PART 2.md": "4d2e809aa95e7c6302cb2fd7469b53ad187e876e431bd109c6a84a0285b3fac7",
+    "chunks/chunk_018_THE VAN DUYN BLOODLINE.md": "412b11d3df4512b3e5efea0f7899d947ebe684d7c35653d2f0cbbe3405c743f3",
+    "chunks/chunk_019_The Merovingian Bloodline.md": "8943e4f650fa3697541008df1b307d6ca95a2b813b1dcd9e36257a143c21afde",
+    "chunks/chunk_020_THE SKILL OF LYING.md": "c4d709c987779a0cd54d0eaaf6fa43032687610e2434d057a27f39574121b6a4",
+    "chunks/chunk_021_The Reynolds Bloodline.md": "b29c6819bf737850a31698944059fc1cc2e36cdc5fc929b2a90654cd24519fc3",
+    "chunks/chunk_022_McDonald Family.md": "69e644ec7514d80883cb160f423a2f799f66844370f496746722074e86eb9724",
+    "chunks/chunk_023_THE KRUPPS _ THE ILLUMINATI.md": "f5e5214147d43f523115840133e76b42dc7fa6720485a42bbd1b511095bb7a3b",
+    "cksum": "e413116e9fd64c59d9211bcc68343cbdb92dc2f300dd7b655198835625f16741",
+    "map.yaml": "9376abc065278ffadcd325a91a56d792fee62a00f148f349949d0a6ce97887f8",
+    "original.pdf": "8f4f366e2eec0cb1d7cc81ad9fc120211e55bcab20e9661d356ff6ea4aebffbc",
+    "search_index.json": "9511258828283fdc186ebd6d44bb893ba82aac6be2313aaca77f907f33892c52"
+  }
+}

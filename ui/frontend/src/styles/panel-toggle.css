@@ -1,0 +1,39 @@
+/* PanelToggle — panel-toggle.css
+ *
+ * Task 00220, caveat 1: the handle for the off-canvas right pair.
+ *
+ * One concern, one file. The button itself is `.menu-icon` (`styles/menubar.css`) — the hit target,
+ * the colours and the focus ring are the chrome's, not re-invented here — so this file carries only
+ * **where the handle exists**, which is exactly the span the drawer exists in.
+ *
+ * The breakpoint is the pair's own: `styles/reduced-motion.css` slides `.right-pair` off-canvas below
+ * 760 px. A handle that outlived that rule would sit in the chrome above a pair that is already on
+ * screen, doing nothing; one that stopped short of it would leave the pair unreachable at the widths
+ * it covers. So the two numbers are the same number, and this file is where the second is written.
+ */
+/* Hidden by default. `align-items` / `gap` / `padding` are set once and stay, because the media
+   query below only turns the box on — declaring `display: flex` here as well would put the handle in
+   the chrome at every width and undo the rule that is the point of this file. */
+.panel-toggle {
+  display: none;
+  align-self: stretch;
+  align-items: center; gap: 4px;
+  /* the chrome's own right inset, so the handle lands where `.menu-right` puts the magnifier */
+  padding: 6px 16px 0 4px;
+}
+
+/* The way back out of the drawer. While the pair is open it covers the whole viewport — measured at
+   420 × 800, `.right-pair` spans 0 → 420 on a 420 px window — so the handle that opened it is under it
+   and cannot be pressed again. The scrim is the tap that closes it, and it sits **under** the pair
+   (`z-index: 9` against the pair's 10) so the panels are never dimmed by it. Above 760 px the pair is
+   on screen and there is nothing to close, so the scrim is not in the tree's way at all. */
+.drawer-scrim { display: none; }
+
+@media (max-width: 760px) {
+  .panel-toggle { display: flex; }
+  .drawer-scrim {
+    display: block;
+    position: fixed; inset: 0; z-index: 9;
+    background: var(--surface-glass);
+  }
+}

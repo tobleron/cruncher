@@ -1,0 +1,321 @@
+page	element	gate_a	gate_b	figure	labelled	source	marked	mark	agrees	seconds	note
+1	titles	true	true	0.7034		none	false			0.0	no place was named
+1	sub_titles	true	false	0.9251		none	false			0.0	no place was named
+1	headings	true	false	0.9031		none	false			0.0	no place was named
+1	bold	true	false	0.9439		none	false			0.0	no place was named
+1	italics	true	false	0.9899		none	false			0.0	no place was named
+1	underline	true	true			none	false			0.0	no place was named
+1	line_through	true	true			none	false			0.0	no place was named
+1	superscript	true	false	0.9914		none	false			0.0	no place was named
+1	bullets	true	true	0.3584		none	false			0.0	no place was named
+1	numbered_points	true	true			none	false			0.0	no place was named
+1	symbols	true	false	0.9946		none	false			0.0	no place was named
+1	question_marks	true	false	0.9966		none	false			0.0	no place was named
+1	mathematics	true	true	0.5789		none	false			0.0	no place was named
+1	line_breaks	true	false	1.0000		none	false			0.0	no place was named
+1	split_blocks	true	false	0.9643		none	false			0.0	no place was named
+1	indentation	true	true			none	false			0.0	no place was named
+1	capitals	true	false	0.9957		none	false			0.0	no place was named
+1	links	true	true	0.7012		none	false			0.0	no place was named
+1	images	true	true	0.0938		none	false			0.0	no place was named
+1	captions	true	true	0.8909		none	false			0.0	no place was named
+29	titles	true	true	0.7034		none	false			0.0	no place was named
+29	sub_titles	false	false	0.9251	0.9496	region	false			0.0	
+29	headings	false	false	0.9031	0.9496	region	false			0.0	
+29	bold	true	false	0.9439		none	false			0.0	no place was named
+29	italics	true	false	0.9899		none	false			0.0	no place was named
+29	underline	true	true			none	false			0.0	no place was named
+29	line_through	true	true			none	false			0.0	no place was named
+29	superscript	true	false	0.9914		none	false			0.0	no place was named
+29	bullets	true	true	0.3584		none	false			0.0	no place was named
+29	numbered_points	true	true			none	false			0.0	no place was named
+29	symbols	true	false	0.9946		none	false			0.0	no place was named
+29	question_marks	true	false	0.9966		none	false			0.0	no place was named
+29	mathematics	false	true	0.5789	0.3282	region	false	Body text containing an explicit volume formula equation.	yes	26.2	
+29	line_breaks	true	false	1.0000		none	false			0.0	no place was named
+29	split_blocks	true	false	0.9643		none	false			0.0	no place was named
+29	indentation	true	true			none	false			0.0	no place was named
+29	capitals	true	false	0.9957		none	false			0.0	no place was named
+29	links	true	true	0.7012		none	false			0.0	no place was named
+29	images	true	true	0.0938		none	false			0.0	no place was named
+29	captions	true	true	0.8909		none	false			0.0	no place was named
+36	titles	true	true	0.7034		none	false			0.0	no place was named
+36	sub_titles	false	false	0.9251	0.9674	region	false			0.0	
+36	headings	false	false	0.9031	0.9674	region	false			0.0	
+36	bold	true	false	0.9439		none	false			0.0	no place was named
+36	italics	true	false	0.9899		none	false			0.0	no place was named
+36	underline	true	true			none	false			0.0	no place was named
+36	line_through	true	true			none	false			0.0	no place was named
+36	superscript	true	false	0.9914		none	false			0.0	no place was named
+36	bullets	true	true	0.3584		none	false			0.0	no place was named
+36	numbered_points	true	true			none	false			0.0	no place was named
+36	symbols	true	false	0.9946		none	false			0.0	no place was named
+36	question_marks	true	false	0.9966		none	false			0.0	no place was named
+36	mathematics	true	true	0.5789		none	false			0.0	no place was named
+36	line_breaks	true	false	1.0000		none	false			0.0	no place was named
+36	split_blocks	true	false	0.9643		none	false			0.0	no place was named
+36	indentation	true	true			none	false			0.0	no place was named
+36	capitals	true	false	0.9957		none	false			0.0	no place was named
+36	links	true	true	0.7012		none	false			0.0	no place was named
+36	images	true	true	0.0938		none	false			0.0	no place was named
+36	captions	true	true	0.8909		none	false			0.0	no place was named
+39	titles	true	true	0.7034		none	false			0.0	no place was named
+39	sub_titles	false	false	0.9251	0.9646	region	false			0.0	
+39	headings	false	false	0.9031	0.9646	region	false			0.0	
+39	bold	true	false	0.9439		none	false			0.0	no place was named
+39	italics	true	false	0.9899		none	false			0.0	no place was named
+39	underline	true	true			none	false			0.0	no place was named
+39	line_through	true	true			none	false			0.0	no place was named
+39	superscript	true	false	0.9914		none	false			0.0	no place was named
+39	bullets	true	true	0.3584		none	false			0.0	no place was named
+39	numbered_points	true	true			none	false			0.0	no place was named
+39	symbols	true	false	0.9946		none	false			0.0	no place was named
+39	question_marks	true	false	0.9966		none	false			0.0	no place was named
+39	mathematics	true	true	0.5789		none	false			0.0	no place was named
+39	line_breaks	true	false	1.0000		none	false			0.0	no place was named
+39	split_blocks	true	false	0.9643		none	false			0.0	no place was named
+39	indentation	true	true			none	false			0.0	no place was named
+39	capitals	true	false	0.9957		none	false			0.0	no place was named
+39	links	true	true	0.7012		none	false			0.0	no place was named
+39	images	true	true	0.0938		none	false			0.0	no place was named
+39	captions	true	true	0.8909		none	false			0.0	no place was named
+43	titles	true	true	0.7034		none	false			0.0	no place was named
+43	sub_titles	false	false	0.9251	0.9787	region	false			0.0	
+43	headings	false	false	0.9031	0.9787	region	false			0.0	
+43	bold	true	false	0.9439		fallback	true	Inline mathematical formulas representing physics concepts.	yes	36.4	
+43	italics	true	false	0.9899		none	false			0.0	no place was named
+43	underline	true	true			none	false			0.0	no place was named
+43	line_through	true	true			none	false			0.0	no place was named
+43	superscript	true	false	0.9914		none	false			0.0	no place was named
+43	bullets	true	true	0.3584		none	false			0.0	no place was named
+43	numbered_points	true	true			none	false			0.0	no place was named
+43	symbols	true	false	0.9946		none	false			0.0	no place was named
+43	question_marks	true	false	0.9966		none	false			0.0	no place was named
+43	mathematics	false	true	0.5789	0.9767	region	false	An equation defining acceleration ($a = \frac{\Delta v}{\Delta t}$).	yes	23.0	
+43	line_breaks	true	false	1.0000		none	false			0.0	no place was named
+43	split_blocks	true	false	0.9643		none	false			0.0	no place was named
+43	indentation	true	true			none	false			0.0	no place was named
+43	capitals	true	false	0.9957		none	false			0.0	no place was named
+43	links	true	true	0.7012		none	false			0.0	no place was named
+43	images	true	true	0.0938		none	false			0.0	no place was named
+43	captions	false	true	0.8909	0.9808	region	false	A descriptive caption identifying the source of a photograph.	yes	22.8	
+45	titles	true	true	0.7034		none	false			0.0	no place was named
+45	sub_titles	false	false	0.9251	0.9710	region	false			0.0	
+45	headings	false	false	0.9031	0.9710	region	false			0.0	
+45	bold	true	false	0.9439		fallback	true	Body text	yes	25.7	
+45	italics	true	false	0.9899		none	false			0.0	no place was named
+45	underline	true	true			none	false			0.0	no place was named
+45	line_through	true	true			none	false			0.0	no place was named
+45	superscript	true	false	0.9914		none	false			0.0	no place was named
+45	bullets	true	true	0.3584		none	false			0.0	no place was named
+45	numbered_points	true	true			none	false			0.0	no place was named
+45	symbols	true	false	0.9946		none	false			0.0	no place was named
+45	question_marks	true	false	0.9966		none	false			0.0	no place was named
+45	mathematics	true	true	0.5789		none	false			0.0	no place was named
+45	line_breaks	true	false	1.0000		none	false			0.0	no place was named
+45	split_blocks	true	false	0.9643		none	false			0.0	no place was named
+45	indentation	true	true			none	false			0.0	no place was named
+45	capitals	true	false	0.9957		none	false			0.0	no place was named
+45	links	true	true	0.7012		none	false			0.0	no place was named
+45	images	true	true	0.0938		none	false			0.0	no place was named
+45	captions	true	true	0.8909		none	false			0.0	no place was named
+46	titles	true	true	0.7034		none	false			0.0	no place was named
+46	sub_titles	true	false	0.9251		none	false			0.0	no place was named
+46	headings	true	false	0.9031		none	false			0.0	no place was named
+46	bold	true	false	0.9439		fallback	true	Heading	yes	39.7	
+46	italics	true	false	0.9899		none	false			0.0	no place was named
+46	underline	true	true			none	false			0.0	no place was named
+46	line_through	true	true			none	false			0.0	no place was named
+46	superscript	true	false	0.9914		none	false			0.0	no place was named
+46	bullets	true	true	0.3584		none	false			0.0	no place was named
+46	numbered_points	true	true			none	false			0.0	no place was named
+46	symbols	true	false	0.9946		none	false			0.0	no place was named
+46	question_marks	true	false	0.9966		none	false			0.0	no place was named
+46	mathematics	true	true	0.5789		none	false			0.0	no place was named
+46	line_breaks	true	false	1.0000		none	false			0.0	no place was named
+46	split_blocks	true	false	0.9643		none	false			0.0	no place was named
+46	indentation	true	true			none	false			0.0	no place was named
+46	capitals	true	false	0.9957		none	false			0.0	no place was named
+46	links	true	true	0.7012		none	false			0.0	no place was named
+46	images	true	true	0.0938		none	false			0.0	no place was named
+46	captions	true	true	0.8909		none	false			0.0	no place was named
+49	titles	false	true	0.7034	0.9403	region	false	A large, bold section heading defining Centripetal Force.	yes	19.9	
+49	sub_titles	false	false	0.9251	0.9721	region	false			0.0	
+49	headings	false	false	0.9031	0.9403	region	false			0.0	
+49	bold	true	false	0.9439		none	false			0.0	no place was named
+49	italics	true	false	0.9899		none	false			0.0	no place was named
+49	underline	true	true			none	false			0.0	no place was named
+49	line_through	true	true			none	false			0.0	no place was named
+49	superscript	true	false	0.9914		none	false			0.0	no place was named
+49	bullets	true	true	0.3584		none	false			0.0	no place was named
+49	numbered_points	true	true			none	false			0.0	no place was named
+49	symbols	true	false	0.9946		none	false			0.0	no place was named
+49	question_marks	true	false	0.9966		none	false			0.0	no place was named
+49	mathematics	false	true	0.5789	0.9730	region	false	Equation showing the relationship between velocity, speed, and direction.	yes	22.0	
+49	line_breaks	true	false	1.0000		none	false			0.0	no place was named
+49	split_blocks	true	false	0.9643		none	false			0.0	no place was named
+49	indentation	true	true			none	false			0.0	no place was named
+49	capitals	true	false	0.9957		none	false			0.0	no place was named
+49	links	true	true	0.7012		none	false			0.0	no place was named
+49	images	true	true	0.0938		none	false			0.0	no place was named
+49	captions	true	true	0.8909		none	false			0.0	no place was named
+149	titles	true	true	0.7034		none	false			0.0	no place was named
+149	sub_titles	false	false	0.9251	0.9610	region	false			0.0	
+149	headings	false	false	0.9031	0.9610	region	false			0.0	
+149	bold	true	false	0.9439		none	false			0.0	no place was named
+149	italics	true	false	0.9899		none	false			0.0	no place was named
+149	underline	true	true			none	false			0.0	no place was named
+149	line_through	true	true			none	false			0.0	no place was named
+149	superscript	true	false	0.9914		none	false			0.0	no place was named
+149	bullets	true	true	0.3584		none	false			0.0	no place was named
+149	numbered_points	true	true			none	false			0.0	no place was named
+149	symbols	true	false	0.9946		none	false			0.0	no place was named
+149	question_marks	true	false	0.9966		none	false			0.0	no place was named
+149	mathematics	false	true	0.5789	0.5170	region	false	An algebraic expression representing relative change in length.	yes	26.7	
+149	line_breaks	true	false	1.0000		none	false			0.0	no place was named
+149	split_blocks	true	false	0.9643		none	false			0.0	no place was named
+149	indentation	true	true			none	false			0.0	no place was named
+149	capitals	true	false	0.9957		none	false			0.0	no place was named
+149	links	true	true	0.7012		none	false			0.0	no place was named
+149	images	true	true	0.0938		none	false			0.0	no place was named
+149	captions	true	true	0.8909		none	false			0.0	no place was named
+150	titles	true	true	0.7034		none	false			0.0	no place was named
+150	sub_titles	false	false	0.9251	0.9576	region	false			0.0	
+150	headings	false	false	0.9031	0.9576	region	false			0.0	
+150	bold	true	false	0.9439		none	false			0.0	no place was named
+150	italics	true	false	0.9899		none	false			0.0	no place was named
+150	underline	true	true			none	false			0.0	no place was named
+150	line_through	true	true			none	false			0.0	no place was named
+150	superscript	true	false	0.9914		none	false			0.0	no place was named
+150	bullets	true	true	0.3584		none	false			0.0	no place was named
+150	numbered_points	true	true			none	false			0.0	no place was named
+150	symbols	true	false	0.9946		none	false			0.0	no place was named
+150	question_marks	true	false	0.9966		none	false			0.0	no place was named
+150	mathematics	false	true	0.5789	0.3296	region	false	Fragment showing a mathematical variable or physics equation term.	yes	33.4	
+150	line_breaks	true	false	1.0000		none	false			0.0	no place was named
+150	split_blocks	true	false	0.9643		none	false			0.0	no place was named
+150	indentation	true	true			none	false			0.0	no place was named
+150	capitals	true	false	0.9957		none	false			0.0	no place was named
+150	links	true	true	0.7012		none	false			0.0	no place was named
+150	images	true	true	0.0938		none	false			0.0	no place was named
+150	captions	false	true	0.8909	0.9110	region	false	Caption describing a machine and its function.	yes	26.4	
+154	titles	true	true	0.7034		none	false			0.0	no place was named
+154	sub_titles	false	false	0.9251	0.9088	region	false			0.0	
+154	headings	false	false	0.9031	0.9088	region	false			0.0	
+154	bold	true	false	0.9439		none	false			0.0	no place was named
+154	italics	true	false	0.9899		none	false			0.0	no place was named
+154	underline	true	true			none	false			0.0	no place was named
+154	line_through	true	true			none	false			0.0	no place was named
+154	superscript	true	false	0.9914		none	false			0.0	no place was named
+154	bullets	true	true	0.3584		none	false			0.0	no place was named
+154	numbered_points	true	true			none	false			0.0	no place was named
+154	symbols	true	false	0.9946		none	false			0.0	no place was named
+154	question_marks	true	false	0.9966		none	false			0.0	no place was named
+154	mathematics	false	true	0.5789	0.4192	region	false	A partial mathematical expression or segment of a larger equation.	yes	35.0	
+154	line_breaks	true	false	1.0000		none	false			0.0	no place was named
+154	split_blocks	true	false	0.9643		none	false			0.0	no place was named
+154	indentation	true	true			none	false			0.0	no place was named
+154	capitals	true	false	0.9957		none	false			0.0	no place was named
+154	links	true	true	0.7012		none	false			0.0	no place was named
+154	images	true	true	0.0938		none	false			0.0	no place was named
+154	captions	true	true	0.8909		none	false			0.0	no place was named
+172	titles	true	true	0.7034		none	false			0.0	no place was named
+172	sub_titles	false	false	0.9251	0.9601	region	false			0.0	
+172	headings	false	false	0.9031	0.9601	region	false			0.0	
+172	bold	true	false	0.9439		none	false			0.0	no place was named
+172	italics	true	false	0.9899		none	false			0.0	no place was named
+172	underline	true	true			none	false			0.0	no place was named
+172	line_through	true	true			none	false			0.0	no place was named
+172	superscript	true	false	0.9914		none	false			0.0	no place was named
+172	bullets	true	true	0.3584		none	false			0.0	no place was named
+172	numbered_points	true	true			none	false			0.0	no place was named
+172	symbols	true	false	0.9946		none	false			0.0	no place was named
+172	question_marks	true	false	0.9966		none	false			0.0	no place was named
+172	mathematics	true	true	0.5789		none	false			0.0	no place was named
+172	line_breaks	true	false	1.0000		none	false			0.0	no place was named
+172	split_blocks	true	false	0.9643		none	false			0.0	no place was named
+172	indentation	true	true			none	false			0.0	no place was named
+172	capitals	true	false	0.9957		none	false			0.0	no place was named
+172	links	true	true	0.7012		none	false			0.0	no place was named
+172	images	true	true	0.0938		none	false			0.0	no place was named
+172	captions	false	true	0.8909	0.9773	region	false	Caption	yes	25.8	
+178	titles	true	true	0.7034		none	false			0.0	no place was named
+178	sub_titles	true	false	0.9251		none	false			0.0	no place was named
+178	headings	true	false	0.9031		none	false			0.0	no place was named
+178	bold	true	false	0.9439		none	false			0.0	no place was named
+178	italics	true	false	0.9899		none	false			0.0	no place was named
+178	underline	true	true			none	false			0.0	no place was named
+178	line_through	true	true			none	false			0.0	no place was named
+178	superscript	true	false	0.9914		none	false			0.0	no place was named
+178	bullets	true	true	0.3584		none	false			0.0	no place was named
+178	numbered_points	true	true			none	false			0.0	no place was named
+178	symbols	true	false	0.9946		none	false			0.0	no place was named
+178	question_marks	true	false	0.9966		none	false			0.0	no place was named
+178	mathematics	false	true	0.5789	0.4200	region	false	An equation displaying the relationship E = MC²	yes	26.3	
+178	line_breaks	true	false	1.0000		none	false			0.0	no place was named
+178	split_blocks	true	false	0.9643		none	false			0.0	no place was named
+178	indentation	true	true			none	false			0.0	no place was named
+178	capitals	true	false	0.9957		none	false			0.0	no place was named
+178	links	true	true	0.7012		none	false			0.0	no place was named
+178	images	true	true	0.0938		none	false			0.0	no place was named
+178	captions	true	true	0.8909		none	false			0.0	no place was named
+228	titles	false	true	0.7034	0.6830	region	false	A prominent heading or section title.	yes	21.8	
+228	sub_titles	false	false	0.9251	0.6753	region	false			0.0	
+228	headings	false	false	0.9031	0.6830	region	false			0.0	
+228	bold	true	false	0.9439		none	false			0.0	no place was named
+228	italics	true	false	0.9899		none	false			0.0	no place was named
+228	underline	true	true			none	false			0.0	no place was named
+228	line_through	true	true			none	false			0.0	no place was named
+228	superscript	true	false	0.9914		none	false			0.0	no place was named
+228	bullets	true	true	0.3584		none	false			0.0	no place was named
+228	numbered_points	true	true			none	false			0.0	no place was named
+228	symbols	true	false	0.9946		none	false			0.0	no place was named
+228	question_marks	true	false	0.9966		none	false			0.0	no place was named
+228	mathematics	true	true	0.5789		none	false			0.0	no place was named
+228	line_breaks	true	false	1.0000		none	false			0.0	no place was named
+228	split_blocks	true	false	0.9643		none	false			0.0	no place was named
+228	indentation	true	true			none	false			0.0	no place was named
+228	capitals	true	false	0.9957		none	false			0.0	no place was named
+228	links	true	true	0.7012		none	false			0.0	no place was named
+228	images	true	true	0.0938		none	false			0.0	no place was named
+228	captions	true	true	0.8909		none	false			0.0	no place was named
+246	titles	true	true	0.7034		none	false			0.0	no place was named
+246	sub_titles	false	false	0.9251	0.9250	region	false			0.0	
+246	headings	false	false	0.9031	0.9250	region	false			0.0	
+246	bold	true	false	0.9439		none	false			0.0	no place was named
+246	italics	true	false	0.9899		none	false			0.0	no place was named
+246	underline	true	true			none	false			0.0	no place was named
+246	line_through	true	true			none	false			0.0	no place was named
+246	superscript	true	false	0.9914		none	false			0.0	no place was named
+246	bullets	true	true	0.3584		none	false			0.0	no place was named
+246	numbered_points	true	true			none	false			0.0	no place was named
+246	symbols	true	false	0.9946		none	false			0.0	no place was named
+246	question_marks	true	false	0.9966		none	false			0.0	no place was named
+246	mathematics	false	true	0.5789	0.8659	region	false	An equation defining linear thermal expansion of a rod.	yes	22.8	
+246	line_breaks	true	false	1.0000		none	false			0.0	no place was named
+246	split_blocks	true	false	0.9643		none	false			0.0	no place was named
+246	indentation	true	true			none	false			0.0	no place was named
+246	capitals	true	false	0.9957		none	false			0.0	no place was named
+246	links	true	true	0.7012		none	false			0.0	no place was named
+246	images	true	true	0.0938		none	false			0.0	no place was named
+246	captions	true	true	0.8909		none	false			0.0	no place was named
+254	titles	true	true	0.7034		none	false			0.0	no place was named
+254	sub_titles	true	false	0.9251		none	false			0.0	no place was named
+254	headings	true	false	0.9031		none	false			0.0	no place was named
+254	bold	true	false	0.9439		none	false			0.0	no place was named
+254	italics	true	false	0.9899		none	false			0.0	no place was named
+254	underline	true	true			none	false			0.0	no place was named
+254	line_through	true	true			none	false			0.0	no place was named
+254	superscript	true	false	0.9914		none	false			0.0	no place was named
+254	bullets	true	true	0.3584		none	false			0.0	no place was named
+254	numbered_points	true	true			none	false			0.0	no place was named
+254	symbols	true	false	0.9946		none	false			0.0	no place was named
+254	question_marks	true	false	0.9966		none	false			0.0	no place was named
+254	mathematics	false	true	0.5789	0.6392	region	false	A physics equation defining velocity, frequency, and wavelength.	Yes	30.1	
+254	line_breaks	true	false	1.0000		none	false			0.0	no place was named
+254	split_blocks	true	false	0.9643		none	false			0.0	no place was named
+254	indentation	true	true			none	false			0.0	no place was named
+254	capitals	true	false	0.9957		none	false			0.0	no place was named
+254	links	true	true	0.7012		none	false			0.0	no place was named
+254	images	true	true	0.0938		none	false			0.0	no place was named
+254	captions	false	true	0.8909	0.8901	region	false	A detailed figure caption describing the photograph's subject and source.	yes	27.8	

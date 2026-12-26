@@ -1,0 +1,407 @@
+{
+ "palettes": {
+  "light": {
+   "page": "#f6f6f7",
+   "fg": "#0a0a0b"
+  },
+  "dark": {
+   "page": "#0c0c0e",
+   "fg": "#f4f4f5"
+  }
+ },
+ "metrics": [
+  {
+   "name": "bee",
+   "grid": 24,
+   "stroke": [
+    1.5
+   ],
+   "relative": 0.0625,
+   "fills": [
+    "none"
+   ],
+   "caps": [
+    "round"
+   ],
+   "joins": [
+    "round"
+   ],
+   "bbox": {
+    "x": 3.75,
+    "y": 4,
+    "width": 17.5,
+    "height": 15.75
+   },
+   "inked": 0.479
+  },
+  {
+   "name": "spider",
+   "grid": 24,
+   "stroke": [
+    1.5
+   ],
+   "relative": 0.0625,
+   "fills": [
+    "none"
+   ],
+   "caps": [
+    "round"
+   ],
+   "joins": [
+    "round"
+   ],
+   "bbox": {
+    "x": 3,
+    "y": 5,
+    "width": 18,
+    "height": 16
+   },
+   "inked": 0.5
+  },
+  {
+   "name": "butterfly",
+   "grid": 24,
+   "stroke": [
+    1.5
+   ],
+   "relative": 0.0625,
+   "fills": [
+    "none"
+   ],
+   "caps": [
+    "round"
+   ],
+   "joins": [
+    "round"
+   ],
+   "bbox": {
+    "x": 2.75,
+    "y": 4.25,
+    "width": 18.5,
+    "height": 15.25
+   },
+   "inked": 0.49
+  },
+  {
+   "name": "peacock",
+   "grid": 24,
+   "stroke": [
+    1.5,
+    2
+   ],
+   "relative": 0.0625,
+   "fills": [
+    "none"
+   ],
+   "caps": [
+    "round"
+   ],
+   "joins": [
+    "round"
+   ],
+   "bbox": {
+    "x": 2.831,
+    "y": 2.75,
+    "width": 18.338,
+    "height": 18.25
+   },
+   "inked": 0.581
+  },
+  {
+   "name": "octopus",
+   "grid": 24,
+   "stroke": [
+    1.5,
+    2
+   ],
+   "relative": 0.0625,
+   "fills": [
+    "none"
+   ],
+   "caps": [
+    "round"
+   ],
+   "joins": [
+    "round"
+   ],
+   "bbox": {
+    "x": 3.25,
+    "y": 3.75,
+    "width": 17.5,
+    "height": 17.5
+   },
+   "inked": 0.532
+  },
+  {
+   "name": "chameleon",
+   "grid": 24,
+   "stroke": [
+    1.5,
+    2
+   ],
+   "relative": 0.0625,
+   "fills": [
+    "none"
+   ],
+   "caps": [
+    "round"
+   ],
+   "joins": [
+    "round"
+   ],
+   "bbox": {
+    "x": 2.75,
+    "y": 6.686,
+    "width": 17.788,
+    "height": 13.064
+   },
+   "inked": 0.403
+  },
+  {
+   "name": "dragonfly",
+   "grid": 24,
+   "stroke": [
+    1.5
+   ],
+   "relative": 0.0625,
+   "fills": [
+    "none"
+   ],
+   "caps": [
+    "round"
+   ],
+   "joins": [
+    "round"
+   ],
+   "bbox": {
+    "x": 3.069,
+    "y": 3.25,
+    "width": 17.863,
+    "height": 18
+   },
+   "inked": 0.558
+  },
+  {
+   "name": "firefly",
+   "grid": 24,
+   "stroke": [
+    1.5
+   ],
+   "relative": 0.0625,
+   "fills": [
+    "none"
+   ],
+   "caps": [
+    "round"
+   ],
+   "joins": [
+    "round"
+   ],
+   "bbox": {
+    "x": 2.75,
+    "y": 2.75,
+    "width": 18.5,
+    "height": 17.75
+   },
+   "inked": 0.57
+  },
+  {
+   "name": "starfish",
+   "grid": 24,
+   "stroke": [
+    1.5,
+    2
+   ],
+   "relative": 0.0625,
+   "fills": [
+    "none"
+   ],
+   "caps": [
+    "round"
+   ],
+   "joins": [
+    "round"
+   ],
+   "bbox": {
+    "x": 3.594,
+    "y": 4.135,
+    "width": 16.813,
+    "height": 16.046
+   },
+   "inked": 0.468
+  },
+  {
+   "name": "coral",
+   "grid": 24,
+   "stroke": [
+    1.5
+   ],
+   "relative": 0.0625,
+   "fills": [
+    "none"
+   ],
+   "caps": [
+    "round"
+   ],
+   "joins": [
+    "round"
+   ],
+   "bbox": {
+    "x": 4.25,
+    "y": 4.25,
+    "width": 16,
+    "height": 17
+   },
+   "inked": 0.472
+  },
+  {
+   "name": "pelican",
+   "grid": 24,
+   "stroke": [
+    1.5,
+    2
+   ],
+   "relative": 0.0625,
+   "fills": [
+    "none"
+   ],
+   "caps": [
+    "round"
+   ],
+   "joins": [
+    "round"
+   ],
+   "bbox": {
+    "x": 4.75,
+    "y": 3,
+    "width": 16.072,
+    "height": 18.25
+   },
+   "inked": 0.509
+  },
+  {
+   "name": "swan",
+   "grid": 24,
+   "stroke": [
+    1.5
+   ],
+   "relative": 0.0625,
+   "fills": [
+    "none"
+   ],
+   "caps": [
+    "round"
+   ],
+   "joins": [
+    "round"
+   ],
+   "bbox": {
+    "x": 2.829,
+    "y": 4.25,
+    "width": 17.421,
+    "height": 15.75
+   },
+   "inked": 0.476
+  },
+  {
+   "name": "owl",
+   "grid": 24,
+   "stroke": [
+    1.5,
+    2
+   ],
+   "relative": 0.0625,
+   "fills": [
+    "none"
+   ],
+   "caps": [
+    "round"
+   ],
+   "joins": [
+    "round"
+   ],
+   "bbox": {
+    "x": 4.75,
+    "y": 3.75,
+    "width": 14.5,
+    "height": 17.5
+   },
+   "inked": 0.441
+  },
+  {
+   "name": "falcon-perch",
+   "grid": 24,
+   "stroke": [
+    1.5,
+    2
+   ],
+   "relative": 0.0625,
+   "fills": [
+    "none"
+   ],
+   "caps": [
+    "round"
+   ],
+   "joins": [
+    "round"
+   ],
+   "bbox": {
+    "x": 6.973,
+    "y": 3,
+    "width": 13.277,
+    "height": 18.179
+   },
+   "inked": 0.419
+  },
+  {
+   "name": "crow",
+   "grid": 24,
+   "stroke": [
+    1.5,
+    2
+   ],
+   "relative": 0.0625,
+   "fills": [
+    "none"
+   ],
+   "caps": [
+    "round"
+   ],
+   "joins": [
+    "round"
+   ],
+   "bbox": {
+    "x": 2.912,
+    "y": 4.5,
+    "width": 18.194,
+    "height": 16.75
+   },
+   "inked": 0.529
+  },
+  {
+   "name": "dog",
+   "grid": 24,
+   "stroke": [
+    1.5,
+    2
+   ],
+   "relative": 0.0625,
+   "fills": [
+    "none"
+   ],
+   "caps": [
+    "round"
+   ],
+   "joins": [
+    "round"
+   ],
+   "bbox": {
+    "x": 2.75,
+    "y": 5,
+    "width": 18.5,
+    "height": 15.75
+   },
+   "inked": 0.506
+  }
+ ]
+}

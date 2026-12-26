@@ -1,0 +1,29 @@
+[package]
+name = "phases"
+version.workspace = true
+edition.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+# The page facts and the routing rule the plan is built from (`crates/extract/src/engine/route.rs`).
+# Taking them rather than re-describing them is the point: `PageClass` and `PageFacts` are the
+# vocabulary `00261`'s estimate and `00271`'s confidence read too, and a second copy of either is
+# the drift. `pdfium-render` comes with it, but it is bound at runtime and not built here, so the
+# cost is compile time and nothing else.
+extract = { path = "../extract" }
+
+# The carried job state is a file on disk — which phase, which pages remain, which leg is running —
+# so it serialises. `00215`'s summarising leg has *no resume*; this is the answer to it.
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# The crate's own failure shapes, so a caller can tell a missing state file from a malformed one
+# from a plan that does not chain (`rust-best-practices` ch. 4) — the same reason `extract` and
+# `ocr` carry it.
+thiserror = "2.0"
+
+# **No reqwest, no tokio, no image crate.** The scheduler is arithmetic over files already on
+# disk: it decides what runs, in what order, holding what. The legs themselves run elsewhere, in
+# `crates/extract`, `crates/ocr`, `crates/summarize` and `ui/`.

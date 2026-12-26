@@ -1,0 +1,412 @@
+{
+  "schema": 3,
+  "status": "finalised",
+  "finalised_on": "2026-12-23",
+  "re_cut_on": "2026-12-23",
+  "canonical": "asciidoc",
+  "outputs": {
+    "original_pdf": {
+      "pages": "original",
+      "page_numbers": "printed",
+      "page_breaks": "metadata"
+    },
+    "a4_pdf": {
+      "status": "optional",
+      "size": "A4",
+      "color": "CMYK",
+      "page_numbers": "new_sequence"
+    },
+    "epub": {
+      "reflowable": true,
+      "page_numbers": false,
+      "contents": "regenerate_from_headings",
+      "index": "regenerate_from_headings"
+    }
+  },
+  "tiers": {
+    "rigid": ["meaning", "reading_order", "structure", "relationships", "assets"],
+    "flexible": ["geometry", "font", "color", "spacing", "columns"]
+  },
+  "coverage": {
+    "scope": "every_element_the_books_carry",
+    "elements": [
+      "titles", "sub_titles", "headings", "bold", "italics", "underline",
+      "line_through", "superscript", "bullets", "numbered_points", "symbols",
+      "question_marks", "mathematics", "line_breaks", "split_blocks",
+      "indentation", "capitals", "links", "images", "captions"
+    ],
+    "presentation_classes": [
+      "double_space", "trailing_whitespace", "tab",
+      "prose_run_unheld", "indented_line"
+    ],
+    "base_book_shows": 19,
+    "question_marks_omitted_from_base_book": true
+  },
+  "elements": {
+    "provisional_core": ["text", "structure", "tables", "figures", "notes", "references"],
+    "optional": ["visual_styling", "decoration", "conditional_blocks"],
+    "re_score_after_books": 100,
+    "current_live_books": 6
+  },
+  "rules": [
+    {
+      "id": "paragraph_gap",
+      "threshold": "relative",
+      "default_points": 8
+    },
+    {
+      "id": "page_break_word_join",
+      "action": "rejoin_fragments",
+      "keep_hyphen": "author_printed_only",
+      "measured": { "cut_words": [550, 504, 261] }
+    },
+    {
+      "id": "fused_words",
+      "action": "split_unless_author_glued",
+      "measured": { "paragraph_breaks_inside_sentences": 712 }
+    },
+    {
+      "id": "paragraph_break_in_sentence",
+      "action": "dissolve",
+      "chosen_over": "preserve"
+    },
+    {
+      "id": "spelling",
+      "correct_in": "document_language_only",
+      "other_language": "leave_as_written",
+      "slang": "leave",
+      "model_pass": "final",
+      "measured": { "words_within_two_edits_missing": [555, 991] }
+    },
+    {
+      "id": "heading_precedence",
+      "order": ["outline", "page_evidence", "classifiers", "model_pass"],
+      "page_evidence": ["isolation_on_own_line", "font_size_against_page"],
+      "model_pass": "gate_driven_see_model_pass_gate",
+      "conflicts": "flag"
+    },
+    {
+      "id": "heading_role_vs_appearance",
+      "role_drives_mark": true,
+      "appearance": "recorded_beside_not_carried_into_text",
+      "example": { "printed": "capitals_underlined", "rendered_was": "italic" },
+      "built": {
+        "the_renderer_imposes_no_appearance": true,
+        "the_appearance_is_recorded_beside_the_heading": false
+      }
+    },
+    {
+      "id": "run_in_heading",
+      "action": "keep_inline",
+      "promoted_to": "section",
+      "test": "capitals_title_closed_by_period_or_colon_with_prose_on_the_same_line",
+      "measured": {
+        "run_in_shapes": 805,
+        "pages_holding_one": 242,
+        "at_the_body_size": 737,
+        "repeated_lines": 10,
+        "titles_kept": 638
+      },
+      "blast_radius": { "tests": 14, "production_callers": 1 }
+    },
+    {
+      "id": "caption_order",
+      "source": "page_evidence",
+      "order_metric": "rejected",
+      "measured": { "score": 0.7101, "pairs": 27415 }
+    },
+    {
+      "id": "elements_without_page_contract",
+      "order": ["page_spans", "classifiers"],
+      "measured": { "held_open_rows": 398, "poetry_book": [95, 104] }
+    },
+    {
+      "id": "tables",
+      "form": "table",
+      "cells": "rows_and_columns_from_page_geometry",
+      "region_from": "layout_classification",
+      "measured": { "regions": 9, "pages": 30, "longest_line_characters": 10765 }
+    },
+    {
+      "id": "picture_size",
+      "source": "plate_dimensions",
+      "formats": ["asciidoc"]
+    },
+    {
+      "id": "picture_captions",
+      "order": ["layout_classification", "heuristics", "model_pass_per_picture"],
+      "model_pass": "runs_when_a_gate_opens",
+      "measured": { "citations_without_caption": 58 }
+    },
+    {
+      "id": "drawn_figures",
+      "order": ["read_the_drawing", "model_pass_on_a_crop"],
+      "note": "a page with no picture object is a stopped strategy for the object; reading the drawing is a pass on a crop",
+      "measured": { "page_13_image_objects": 0, "recovered_from_book": 147 }
+    },
+    {
+      "id": "page_ranges",
+      "every_chapter_carries_pages": true,
+      "gap": "named_defect_stops_clean_claim",
+      "measured": { "absent_ranges": 31 }
+    },
+    {
+      "id": "untitled_chapter_names",
+      "source": "model_pass_per_chapter",
+      "metadata": "marked_ai_generated",
+      "reason": "comprehension_and_organisation",
+      "measured": { "poetry_chapters_untitled": 10, "canonical_without_headings": [91, 133] }
+    },
+    {
+      "id": "two_copies",
+      "words": "must_match",
+      "rules": "must_agree",
+      "comparison": "by_title_not_by_position",
+      "word_counts_compared": false,
+      "word_counts_reason": "the_markdown_is_made_for_the_model_and_differs_legitimately",
+      "legitimate_differences": ["a_link_carrying_only_its_domain", "an_image_description_in_place_of_the_image"],
+      "unresolved": "vision_on_the_unexplained_part_only",
+      "defect_only_when": "meaning_varies",
+      "allowed_differences": ["two_columns_restored_as_one"],
+      "measured": {
+        "titles_shared": [1292, 1293],
+        "relative_order_preserved": true,
+        "common_subsequence": [779, 782],
+        "unique_titles": { "canonical": 782, "derived": 826 },
+        "extra_unique_titles": 44,
+        "titles_at_the_same_position": 6,
+        "shift": { "max": 466, "mean": 33.5 },
+        "words_apart_by_count": 3949,
+        "words_apart_on_the_body": 1651,
+        "metadata_comment_lines": 1338,
+        "extra_sections": 57,
+        "titles_only_in_the_markdown": 51,
+        "titles_only_in_the_canonical": 1,
+        "superseded": { "words_apart": 540, "characters_apart": 3048, "chapters_differing": [27, 31] }
+      }
+    },
+    {
+      "id": "languages",
+      "supported": "english",
+      "unsupported": "leave_words_as_written_and_log_book",
+      "excluded_today": ["arabic_x2"],
+      "arabic_recognizer_available": true
+    },
+    {
+      "id": "page_furniture",
+      "prose": false,
+      "metadata": true,
+      "page_numbers": "pdf_only"
+    },
+    {
+      "id": "unsupported_element",
+      "action": "preserve_and_mark_unresolved_in_task",
+      "publication": "visible_warning"
+    },
+    {
+      "id": "model_use",
+      "requests": "one_problem_per_request",
+      "stage": "after_all_deterministic_rules",
+      "acceptance": "deterministic_check_then_safe_heuristic_fallback",
+      "when_a_gate_opens": "runs_not_offered"
+    },
+    {
+      "id": "model_pass_gate",
+      "gates": {
+        "a": "the_classification_does_not_apply_to_the_element",
+        "b": "the_element_confidence_is_under_the_bar"
+      },
+      "bar": 0.9,
+      "runs": true,
+      "offered": false,
+      "suspicion_count": "review_aid_not_trigger",
+      "reversed_on": "2026-12-23",
+      "supersedes": "the judge line in 00371"
+    },
+    {
+      "id": "model_pass_crop",
+      "source": "the_region_tightened_to_the_element",
+      "fallback": "the_element_own_box_from_the_page_spans",
+      "fallback_marked": true,
+      "scope": "the_exact_place_not_the_page",
+      "measured": { "held_open_rows": 398, "image_objects_not_pictures_pct": 88.6, "image_objects": 9688 }
+    },
+    {
+      "id": "element_confidence",
+      "per_element": true,
+      "figures": ["the_element_own_evidence_agreement", "the_classifier_own_score"],
+      "decides": "the_lower_of_the_two",
+      "report": "both_when_they_disagree",
+      "bar": 0.9
+    },
+    {
+      "id": "reader_vision",
+      "after_publication": ["asciidoc", "epub", "pdf"],
+      "purpose": "fix_defects_the_pipeline_did_not_detect",
+      "before_publication_sample": { "pages": 5, "of": 365 },
+      "trust_rule_kept": true,
+      "measured_of_the_model": {
+        "agreeing_pages": [0, 19],
+        "agreeing_pages_second_set": [0, 70],
+        "page_prints": "1779-1831",
+        "model_read": "1772-1851"
+      }
+    },
+    {
+      "id": "classifier_test",
+      "measure": "agreement_with_the_page_own_evidence",
+      "page_evidence": ["spans", "drawing", "image_objects"],
+      "pool": { "live": 6, "excluded_non_english": 2, "tested": 4 },
+      "bar_to_beat": { "regions": 5956, "labels": 19, "sub_titles": 437, "pages": [365, 365] },
+      "decides": "which_combination_is_in_force",
+      "gate_a_blocked_until": "the_test_names_a_combination"
+    },
+    {
+      "id": "example_pictures",
+      "action": "deterministic_placeholders",
+      "download": false
+    }
+  ],
+  "confidence": {
+    "bar": 0.9,
+    "a_page_under_the_bar": "named_defect",
+    "per_element": true,
+    "element_figure": "the_lower_of_the_element_agreement_and_the_classifier_score",
+    "empty_element": "no_figure_and_the_gate_opens",
+    "one_figure_absent": "the_other_decides_and_the_absence_is_carried",
+    "disagreement": "the_pair_straddles_the_bar",
+    "carried_by": "crates/editorial/src/element.rs",
+    "reported_by": "--element-confidence NAME, writing element-confidence.tsv, over 25 scopes",
+    "clean_only_when_no_page_is_under": true,
+    "recognised_page_scores": 0.85,
+    "measured": {
+      "pages": 527,
+      "at_0.95_and_up": 381,
+      "between_0.80_and_0.95": 120,
+      "between_0.50_and_0.80": 26,
+      "below_0.50": 0,
+      "capture_pages_queued": [50, 1890],
+      "carried_book_review_set": [16, 365]
+    },
+    "measured_per_element": {
+      "book": "Science of Everyday Things, Volume 2",
+      "scopes": 25,
+      "elements": 20,
+      "presentation_classes": 5,
+      "carrying_a_figure": 17,
+      "carrying_none": 8,
+      "gates_open": 23,
+      "gate_a_open": 20,
+      "gate_b_open": 3,
+      "straddling_the_bar": 3,
+      "reproducible": "a re-run returns the same 25 rows byte for byte",
+      "the_evidence_reads_whole": "every element the chapter carries reads 0.99 or above on the words; the classifier's own score is what discriminates",
+      "the_place": "the chapter's page range, and it cannot be narrower — a chapter is the whole outline entry and no line carries a page number",
+      "the_marks_that_are_naming": { "images": 0.0938, "links": 0.7012, "bullets": 0.3584, "why": "the pipeline's own file names read against the page's words; recorded and not corrected, because a second tokeniser is the copy that drifts" },
+      "top": [
+        { "scope": "titles", "lines": 467, "regions": 48, "evidence": 0.987, "classifier": 0.7034, "figure": 0.7034, "gate": "B", "pair": true },
+        { "scope": "mathematics", "lines": 53, "regions": 213, "evidence": 0.9912, "classifier": 0.5789, "figure": 0.5789, "gate": "B", "pair": true },
+        { "scope": "captions", "lines": 46, "regions": 64, "evidence": 0.9978, "classifier": 0.8909, "figure": 0.8909, "gate": "B", "pair": true },
+        { "scope": "headings", "lines": 721, "regions": 485, "evidence": 0.9917, "classifier": 0.9031, "figure": 0.9031, "gate": "shut", "pair": false },
+        { "scope": "sub_titles", "lines": 254, "regions": 437, "evidence": 1.0, "classifier": 0.9251, "figure": 0.9251, "gate": "shut", "pair": false },
+        { "scope": "symbols", "lines": 883, "regions": 0, "evidence": 0.9946, "classifier": null, "figure": 0.9946, "gate": "A", "pair": false },
+        { "scope": "links", "lines": 821, "regions": 0, "evidence": 0.7012, "classifier": null, "figure": 0.7012, "gate": "A", "pair": false },
+        { "scope": "bullets", "lines": 79, "regions": 0, "evidence": 0.3584, "classifier": null, "figure": 0.3584, "gate": "A", "pair": false },
+        { "scope": "images", "lines": 92, "regions": 0, "evidence": 0.0938, "classifier": null, "figure": 0.0938, "gate": "A", "pair": false }
+      ]
+    },
+    "measured_pass": {
+      "book": "Science of Everyday Things, Volume 2",
+      "carried_by": "--element-pass NAME, writing element-pass.tsv",
+      "pages": [16, 16],
+      "run": "9 min 51 s wall, 364.8 s user at 62 % cpu",
+      "rows": 320,
+      "gates_open": 296,
+      "places": 42,
+      "from_a_region": 39,
+      "from_the_fallback": 3,
+      "marked": 3,
+      "passes": 18,
+      "seconds_each": 27.3,
+      "seconds_total": 492,
+      "agreed": 18,
+      "passes_by_element": { "mathematics": 9, "captions": 4, "bold": 3, "titles": 2 },
+      "elements_with_a_page_side_place": 4,
+      "elements_with_none": 16,
+      "the_edition_marks_are_not_on_the_page": "the detectors read the AsciiDoc the pipeline wrote; 0 of 20 fired over a page's own lines and the first run cut 0 crops",
+      "the_fallback_reads_wrong": "all 3 marked rows are bold and their marks read as inline formulas, body text and a heading — the box came from the page's lines and not from the model's reading",
+      "one_crop_per_page_per_element": "the bound is the page, because a page carrying thirty title lines has thirty places",
+      "the_figures_read_whole": "Gate B reads the whole book and the named pages select the crops; a one-page read measured 0.0000 against 0.9870 over the book"
+    }
+  },
+  "agreement": {
+    "recorded_2026_12_19": { "whole": 0.9827, "prose": 0.9936, "numbers": 0.8827, "order": 0.9965 },
+    "remeasured_2026_12_23_broken_pairing": { "whole": 0.1317, "prose": 0.1240, "numbers": 0.0436, "order": 0.7096 },
+    "remeasured_2026_12_23_after_the_fix": { "whole": 0.9824, "prose": 0.9933, "numbers": 0.8949, "order": 0.9957 },
+    "distance_from_the_recorded": { "whole": 0.0003, "prose": 0.0003, "numbers": 0.0122, "order": 0.0008 },
+    "cause": "the_page_to_chapter_pairing_indexed_31_map_entries_into_1307_derived_files",
+    "evidence": "page 9 prints Frame of Reference and was paired with the contributors page, sharing 3 of its 169 long words",
+    "fixed": "the_pairing_now_takes_the_copy_whose_count_matches_the_map"
+  },
+  "claim": "a_measured_edition_with_named_defects",
+  "stage_failure": {
+    "preserve": true,
+    "mark_unresolved_in_task": true,
+    "warning_names_the_stage": true,
+    "warning_names_what_would_prevent_it": true
+  },
+  "stopped_strategies": [
+    { "id": "two_models_at_once", "figure": "one slot on the endpoint" },
+    { "id": "fetching_what_restoration_needs", "figure": "15 GB on disk against a 200 MB budget; 9.9 GB read by no leg" },
+    { "id": "recovering_a_page_with_no_picture_object", "figure": "147 recovered, none from page 13" },
+    { "id": "restarting_a_summarising_run", "figure": "300 s per chapter, no resume; being un-stopped by a resume leg" }
+  ],
+  "classifier": {
+    "in_force": "the_first",
+    "the_second_is_the_measured_candidate_that_did_not_take_the_place": true,
+    "measured_of_the_first": {
+      "pages": [365, 365],
+      "regions": 5956,
+      "labels": 19,
+      "sub_titles": 437,
+      "pages_holding_sub_titles": 257
+    },
+    "the_second": {
+      "never_run": false,
+      "bytes_on_disk": 56,
+      "read_by_any_leg": false,
+      "read_by_the_measurement": true,
+      "labels": 11,
+      "sub_titles_on_the_reference_book": 861
+    },
+    "which_combination_is_in_force": "decided_by_the_test_not_by_choice",
+    "test": {
+      "measure": "agreement_with_the_page_own_evidence",
+      "books_run": 6,
+      "books_rankable": 5,
+      "printed_lines": 50769,
+      "agreement_first": 84.14,
+      "agreement_second": 82.84,
+      "margin_points": 1.30,
+      "books_won_first": 3,
+      "books_won_second": 2,
+      "regions_first": 10641,
+      "regions_second": 9284,
+      "sub_titles_first": 606,
+      "sub_titles_second": 1279,
+      "sub_title_ratio": 2.11,
+      "one_entry_ranks_nothing": "the scan with no text layer carries 0 printed lines over 9 pages",
+      "reverses_the_reader_of_2026-12-23": true,
+      "gate_a": "buildable_against_a_named_combination"
+    }
+  },
+  "acceptance": "reader_revise_final_adoc_epub_pdf_and_report",
+  "pending": [
+    "re_score_core_after_100_books",
+    "record_the_book_s_own_heading_appearance_beside_the_heading",
+    "read_a_drawn_rule_as_a_picture_mark",
+    "build_the_per_element_confidence_figure",
+    "build_the_crop_and_the_automatic_pass",
+    "read_the_word_gap_from_the_original_pages_and_prompt_the_reader"
+  ]
+}

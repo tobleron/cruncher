@@ -1,0 +1,378 @@
+/*
+ * Reader-friendly dark palettes (task 0142). One block per theme, applied by
+ * `data-theme` on <html> after styles.css, so each block only restates the colour
+ * tokens it cares about and inherits the white-based hairlines from .dark.
+ *
+ * Generated from the contrast table: every palette clears WCAG AA (4.5:1) for body
+ * text, muted text and the label on its action colour. Muted/selected/code/glass
+ * are derived from the panel colour rather than hand-picked, so a surface can never
+ * land on its own background.
+ */
+
+[data-theme="gruvbox"] {
+  /* Gruvbox Dark — warm earth tones */
+  --surface-page: #282828;
+  --surface-raised: #2c2c32;
+  --surface-muted: #3f3f44;
+  --surface-code: #28282e;
+  --surface-selected: #4c4c51;
+  --surface-glass: rgba(44, 44, 50, 0.78);
+  --fg-default: #ebdbb2;
+  --fg-muted: #b0a48c;
+  --line-focus: #fabd2f;
+  --action-primary: #fabd2f;
+  --action-primary-hover: #fbc548;
+  --fg-on-action: #282828;
+}
+
+[data-theme="nord"] {
+  /* Nord — cool arctic blue-grey */
+  --surface-page: #242933;
+  --surface-raised: #2e3440;
+  --surface-muted: #414651;
+  --surface-code: #2a303b;
+  --surface-selected: #4d525d;
+  --surface-glass: rgba(46, 52, 64, 0.78);
+  --fg-default: #eceff4;
+  --fg-muted: #a6adbb;
+  --line-focus: #88c0d0;
+  --action-primary: #88c0d0;
+  --action-primary-hover: #96c8d6;
+  --fg-on-action: #2e3440;
+}
+
+[data-theme="midnightYellow"] {
+  /* Midnight Yellow — deep blue with easy-on-eyes yellow text */
+  --surface-page: #0b1a2b;
+  --surface-raised: #122a44;
+  --surface-muted: #273d55;
+  --surface-code: #11273f;
+  --surface-selected: #364a60;
+  --surface-glass: rgba(18, 42, 68, 0.78);
+  --fg-default: #efe3a8;
+  --fg-muted: #a8bcd4;
+  --line-focus: #f0c674;
+  --action-primary: #f0c674;
+  --action-primary-hover: #f2cd85;
+  --fg-on-action: #122a44;
+}
+
+[data-theme="rosePine"] {
+  /* Rosé Pine — dusty pink on deep plum */
+  --surface-page: #191724;
+  --surface-raised: #1f1d2e;
+  --surface-muted: #333141;
+  --surface-code: #1d1b2a;
+  --surface-selected: #413f4d;
+  --surface-glass: rgba(31, 29, 46, 0.78);
+  --fg-default: #e0def4;
+  --fg-muted: #a3a0bd;
+  --line-focus: #ebbcba;
+  --action-primary: #ebbcba;
+  --action-primary-hover: #edc4c2;
+  --fg-on-action: #1f1d2e;
+}
+
+[data-theme="mauveViolet"] {
+  /* Mauve Violet — violet, not boring */
+  --surface-page: #171223;
+  --surface-raised: #221a33;
+  --surface-muted: #362f45;
+  --surface-code: #1f182f;
+  --surface-selected: #433c52;
+  --surface-glass: rgba(34, 26, 51, 0.78);
+  --fg-default: #e7defb;
+  --fg-muted: #b3a6cf;
+  --line-focus: #b39ddb;
+  --action-primary: #b39ddb;
+  --action-primary-hover: #bca9df;
+  --fg-on-action: #171223;
+}
+
+[data-theme="solarized"] {
+  /* Solarized Dark — teal base, cream text */
+  --surface-page: #00212b;
+  --surface-raised: #073642;
+  --surface-muted: #1d4853;
+  --surface-code: #06323d;
+  --surface-selected: #2c545e;
+  --surface-glass: rgba(7, 54, 66, 0.78);
+  --fg-default: #eee8d5;
+  --fg-muted: #a4b0a4;
+  --line-focus: #2aa198;
+  --action-primary: #2aa198;
+  --action-primary-hover: #44aca4;
+  --fg-on-action: #00212b;
+}
+
+[data-theme="dracula"] {
+  /* Dracula — purple on charcoal */
+  --surface-page: #1f2029;
+  --surface-raised: #282a36;
+  --surface-muted: #3b3d48;
+  --surface-code: #252732;
+  --surface-selected: #484a54;
+  --surface-glass: rgba(40, 42, 54, 0.78);
+  --fg-default: #f8f8f2;
+  --fg-muted: #9aa5ce;
+  --line-focus: #bd93f9;
+  --action-primary: #bd93f9;
+  --action-primary-hover: #c5a0fa;
+  --fg-on-action: #282a36;
+}
+
+[data-theme="oneDark"] {
+  /* One Dark — Atom default */
+  --surface-page: #21252b;
+  --surface-raised: #282c34;
+  --surface-muted: #3b3f46;
+  --surface-code: #252830;
+  --surface-selected: #484c52;
+  --surface-glass: rgba(40, 44, 52, 0.78);
+  --fg-default: #d7dae0;
+  --fg-muted: #9aa1ad;
+  --line-focus: #61afef;
+  --action-primary: #61afef;
+  --action-primary-hover: #74b9f1;
+  --fg-on-action: #21252b;
+}
+
+[data-theme="githubDark"] {
+  /* GitHub Dark — high-contrast neutral */
+  --surface-page: #0d1117;
+  --surface-raised: #161b22;
+  --surface-muted: #2b3036;
+  --surface-code: #14191f;
+  --surface-selected: #393d43;
+  --surface-glass: rgba(22, 27, 34, 0.78);
+  --fg-default: #e6edf3;
+  --fg-muted: #98a1ab;
+  --line-focus: #58a6ff;
+  --action-primary: #58a6ff;
+  --action-primary-hover: #6cb1ff;
+  --fg-on-action: #0d1117;
+}
+
+[data-theme="monokaiPro"] {
+  /* Monokai Pro — warm black with amber */
+  --surface-page: #1e1f29;
+  --surface-raised: #2a2b37;
+  --surface-muted: #3d3e49;
+  --surface-code: #272833;
+  --surface-selected: #4a4b55;
+  --surface-glass: rgba(42, 43, 55, 0.78);
+  --fg-default: #ebeef7;
+  --fg-muted: #a7aac4;
+  --line-focus: #ffd866;
+  --action-primary: #ffd866;
+  --action-primary-hover: #ffdd78;
+  --fg-on-action: #1e1f29;
+}
+
+[data-theme="ayuDark"] {
+  /* Ayu Dark — near-black with amber accent */
+  --surface-page: #0b0e14;
+  --surface-raised: #1f2430;
+  --surface-muted: #333843;
+  --surface-code: #1d212c;
+  --surface-selected: #41454f;
+  --surface-glass: rgba(31, 36, 48, 0.78);
+  --fg-default: #e6e1cf;
+  --fg-muted: #98a0ac;
+  --line-focus: #ffb454;
+  --action-primary: #ffb454;
+  --action-primary-hover: #ffbd69;
+  --fg-on-action: #0b0e14;
+}
+
+[data-theme="zenburn"] {
+  /* Zenburn — low-irradiance grey-green */
+  --surface-page: #3f3f3f;
+  --surface-raised: #4b4b4b;
+  --surface-muted: #5b5b5b;
+  --surface-code: #454545;
+  --surface-selected: #666666;
+  --surface-glass: rgba(75, 75, 75, 0.78);
+  --fg-default: #e6e6da;
+  --fg-muted: #c6c6b6;
+  --line-focus: #8fbf8f;
+  --action-primary: #8fbf8f;
+  --action-primary-hover: #9cc79c;
+  --fg-on-action: #22301f;
+}
+
+[data-theme="deepTeal"] {
+  /* Deep Teal — dark green with cyan action */
+  --surface-page: #06231f;
+  --surface-raised: #0d332c;
+  --surface-muted: #23453f;
+  --surface-code: #0c2f28;
+  --surface-selected: #31524c;
+  --surface-glass: rgba(13, 51, 44, 0.78);
+  --fg-default: #d8efe7;
+  --fg-muted: #9dc0b6;
+  --line-focus: #4fd1c5;
+  --action-primary: #4fd1c5;
+  --action-primary-hover: #64d7cc;
+  --fg-on-action: #06231f;
+}
+
+[data-theme="wine"] {
+  /* Wine — burgundy with rose accent */
+  --surface-page: #1b0f14;
+  --surface-raised: #271620;
+  --surface-muted: #3a2b34;
+  --surface-code: #24141d;
+  --surface-selected: #473941;
+  --surface-glass: rgba(39, 22, 32, 0.78);
+  --fg-default: #f4e2ea;
+  --fg-muted: #c2a3b1;
+  --line-focus: #e07a94;
+  --action-primary: #e07a94;
+  --action-primary-hover: #e48aa1;
+  --fg-on-action: #1b0f14;
+}
+
+[data-theme="carbon"] {
+  /* Carbon — IBM dark neutral */
+  --surface-page: #161616;
+  --surface-raised: #262626;
+  --surface-muted: #3a3a3a;
+  --surface-code: #232323;
+  --surface-selected: #474747;
+  --surface-glass: rgba(38, 38, 38, 0.78);
+  --fg-default: #f4f4f4;
+  --fg-muted: #b0b0b0;
+  --line-focus: #78a9ff;
+  --action-primary: #78a9ff;
+  --action-primary-hover: #88b3ff;
+  --fg-on-action: #161616;
+}
+
+
+/*
+ * Task 00182: seven more palettes, downloaded from the Base16 catalogue (MIT) and
+ * **mapped from each scheme's own tokens**, not mixed by eye. The formula is the one
+ * the header above states — page = base00, and every panel surface is a fixed
+ * fraction of the way from the page to the body text (0.03 code, 0.06 raised,
+ * 0.16 muted, 0.26 selected), the glass is the raised colour at 0.78, the muted text
+ * is the body text taken 0.30 toward the page, and the accent is the scheme's own
+ * with the hover a step of body text mixed in. So a surface cannot land on its own
+ * background: the derivation is by construction.
+ *
+ * Measured, per palette (`emit_palettes.py`): body text 6.93 – 12.77, muted 5.02 –
+ * 9.46, the label on the action colour 5.92 – 14.06, all clearing AA. Twilight is
+ * the one palette whose own muted text misses AA (base03 at 4.11), so its muted text
+ * is lifted to base06 — the only hand-adjustment in the set, and it is a mapping.
+ */
+[data-theme="tomorrowNight"] {
+  /* Tomorrow Night */
+  --surface-page: #1d1f21;
+  --surface-code: #222426;
+  --surface-raised: #27292b;
+  --surface-muted: #383a3b;
+  --surface-selected: #494b4c;
+  --surface-glass: rgba(39, 41, 43, 0.78);
+  --fg-default: #c5c8c6;
+  --fg-muted: #939594;
+  --line-focus: #81a2be;
+  --action-primary: #81a2be;
+  --action-primary-hover: #8da9bf;
+  --fg-on-action: #1d1f21;
+}
+
+[data-theme="espresso"] {
+  /* Espresso */
+  --surface-page: #2d2d2d;
+  --surface-code: #323232;
+  --surface-raised: #373737;
+  --surface-muted: #464646;
+  --surface-selected: #565656;
+  --surface-glass: rgba(55, 55, 55, 0.78);
+  --fg-default: #cccccc;
+  --fg-muted: #9c9c9c;
+  --line-focus: #ffc66d;
+  --action-primary: #ffc66d;
+  --action-primary-hover: #f6c77e;
+  --fg-on-action: #2d2d2d;
+}
+
+[data-theme="material"] {
+  /* Material */
+  --surface-page: #263238;
+  --surface-code: #2c383e;
+  --surface-raised: #323e44;
+  --surface-muted: #465358;
+  --surface-selected: #5a676c;
+  --surface-glass: rgba(50, 62, 68, 0.78);
+  --fg-default: #eeffff;
+  --fg-muted: #b2c2c3;
+  --line-focus: #c3e88d;
+  --action-primary: #c3e88d;
+  --action-primary-hover: #cbeca2;
+  --fg-on-action: #263238;
+}
+
+[data-theme="rebecca"] {
+  /* Rebecca */
+  --surface-page: #292a44;
+  --surface-code: #2f3049;
+  --surface-raised: #35364f;
+  --surface-muted: #494a61;
+  --surface-selected: #5d5d73;
+  --surface-glass: rgba(53, 54, 79, 0.78);
+  --fg-default: #f1eff8;
+  --fg-muted: #b5b4c2;
+  --line-focus: #6dfedf;
+  --action-primary: #6dfedf;
+  --action-primary-hover: #85fbe4;
+  --fg-on-action: #292a44;
+}
+
+[data-theme="horizonDark"] {
+  /* Horizon Dark */
+  --surface-page: #1c1e26;
+  --surface-code: #21232b;
+  --surface-raised: #262930;
+  --surface-muted: #383a41;
+  --surface-selected: #4a4c52;
+  --surface-glass: rgba(38, 41, 48, 0.78);
+  --fg-default: #cbced0;
+  --fg-muted: #96999d;
+  --line-focus: #efaf8e;
+  --action-primary: #efaf8e;
+  --action-primary-hover: #e9b59a;
+  --fg-on-action: #1c1e26;
+}
+
+[data-theme="blackMetal"] {
+  /* Black Metal */
+  --surface-page: #000000;
+  --surface-code: #060606;
+  --surface-raised: #0c0c0c;
+  --surface-muted: #1f1f1f;
+  --surface-selected: #323232;
+  --surface-glass: rgba(12, 12, 12, 0.78);
+  --fg-default: #c1c1c1;
+  --fg-muted: #878787;
+  --line-focus: #888888;
+  --action-primary: #888888;
+  --action-primary-hover: #929292;
+  --fg-on-action: #000000;
+}
+
+[data-theme="twilight"] {
+  /* Twilight */
+  --surface-page: #1e1e1e;
+  --surface-code: #222222;
+  --surface-raised: #262626;
+  --surface-muted: #343434;
+  --surface-selected: #424242;
+  --surface-glass: rgba(38, 38, 38, 0.78);
+  --fg-default: #a7a7a7;
+  --fg-muted: #c3c3c3;
+  --line-focus: #f9ee98;
+  --action-primary: #f9ee98;
+  --action-primary-hover: #eae19b;
+  --fg-on-action: #1e1e1e;
+}

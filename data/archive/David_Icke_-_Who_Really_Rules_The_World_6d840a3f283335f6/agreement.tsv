@@ -1,0 +1,108 @@
+page	chunk	original	present	missing	added	coverage	faithfulness	prose	words	numbers	digits	order	kept	displaced	confidence	note
+1	llm/00000_Who Really Rules The World_pdf.md	197	180	17	1089	0.9137	0.1418	0.9477	153	0.0000	8	0.9895	94	1	-	under 0.95
+2	llm/00000_Who Really Rules The World_pdf.md	327	311	16	958	0.9511	0.2451	0.9707	273	0.0000	8	1.0000	145	0	-	
+3	llm/00000_Who Really Rules The World_pdf.md	328	311	17	958	0.9482	0.2451	0.9670	273	0.0000	8	1.0000	129	0	-	under 0.95
+4	llm/00000_Who Really Rules The World_pdf.md	358	342	16	927	0.9553	0.2695	0.9739	307	0.1111	9	1.0000	161	0	-	
+5	llm/00000_Who Really Rules The World_pdf.md	198	159	39	1110	0.8030	0.1253	0.8239	159	0.0000	8	0.9524	60	3	-	under 0.95
+6	llm/00001_Additional recommended free reading_ _ DAVID ICKE E-BOOKS AVAILABLE ON THE INTERNET_ _pdf-files.md	227	120	107	42	0.5286	0.7407	0.4972	177	0.1111	9	0.9333	98	7	-	under 0.95
+7	llm/00002_Additional recommended free reading_ _ INTERNET.md	30	3	27	35	0.1000	0.0789	0.0000	10	0.0000	6	1.0000	0	0	-	under 0.95
+8	llm/00003_Additional recommended free reading_ _ DAVID ICKE VIDEO AVAILABLE ON THE INTERNET_ _avi-files.md	29	4	25	45	0.1379	0.0816	0.0833	12	0.1111	9	1.0000	0	0	-	under 0.95
+9	llm/00003_Additional recommended free reading_ _ DAVID ICKE VIDEO AVAILABLE ON THE INTERNET_ _avi-files.md	83	11	72	38	0.1325	0.2245	0.0656	61	0.1111	9	0.6667	4	2	-	under 0.95
+10	llm/00004_David Icke - Children of the Matrix - The Biggest Secret - Reptilian Agenda - Freedom Road _ www_dav.md	92	30	62	39	0.3261	0.4348	0.1765	68	0.5556	9	0.9091	10	1	-	under 0.95
+11	llm/00005_David Icke - Children of the Matrix - The Biggest Secret - Reptilian Agenda - Freedom Road.md	60	9	51	74	0.1500	0.1084	0.0833	36	0.0000	8	0.6667	2	1	-	under 0.95
+12	llm/00006_- David Icke -.md	58	6	52	57	0.1034	0.0952	0.1111	27	0.0769	13	0.5000	1	1	-	under 0.95
+13	llm/00006_- David Icke -.md	79	4	75	59	0.0506	0.0635	0.0256	39	0.1250	8	1.0000	0	0	-	under 0.95
+14	llm/00006_- David Icke -.md	123	10	113	53	0.0813	0.1587	0.0690	87	0.1250	8	0.3333	1	2	-	under 0.95
+15	llm/00006_- David Icke -.md	53	8	45	55	0.1509	0.1270	0.0714	28	0.1250	8	0.0000	0	1	-	under 0.95
+16	llm/00006_- David Icke -.md	45	7	38	56	0.1556	0.1111	0.0909	22	0.1250	8	0.0000	0	1	-	under 0.95
+17	llm/00006_- David Icke -.md	31	5	26	58	0.1613	0.0794	0.1000	10	0.1250	8	1.0000	0	0	-	under 0.95
+18	llm/00007_Welcome to David Icke_s WebSite _ www_davidicke_com.md	157	12	145	39	0.0764	0.2353	0.0259	116	0.0000	15	1.0000	2	0	-	under 0.95
+19	llm/00007_Welcome to David Icke_s WebSite _ www_davidicke_com.md	109	12	97	39	0.1101	0.2353	0.0141	71	0.0000	9	1.0000	0	0	-	under 0.95
+20	llm/00008_David Icke in Stoke on Trent_ England.md	163	25	138	67	0.1534	0.2717	0.0800	125	0.2727	11	0.6250	5	3	-	under 0.95
+21	llm/00008_David Icke in Stoke on Trent_ England.md	188	20	168	72	0.1064	0.2174	0.0420	143	0.2308	13	0.8571	6	1	-	under 0.95
+22	llm/00009_David Icke in Stoke on Trent_ England _ Deutsch.md	110	3	107	16	0.0273	0.1579	0.0000	73	0.0000	9	1.0000	0	0	-	under 0.95
+23	llm/00009_David Icke in Stoke on Trent_ England _ Deutsch.md	82	3	79	16	0.0366	0.1579	0.0000	51	0.0000	9	1.0000	0	0	-	under 0.95
+24	llm/00009_David Icke in Stoke on Trent_ England _ Deutsch.md	76	3	73	16	0.0395	0.1579	0.0000	52	0.0000	12	1.0000	0	0	-	under 0.95
+25	llm/00009_David Icke in Stoke on Trent_ England _ Deutsch.md	121	4	117	15	0.0331	0.2105	0.0111	90	0.0000	18	1.0000	0	0	-	under 0.95
+26	llm/00010_David Icke in Stoke on Trent_ England _ NEGATIV_ SEIT WANN_ DIE REPTIL CONNECTION.md	184	21	163	127	0.1141	0.1419	0.0530	151	0.1111	9	0.5625	9	7	-	under 0.95
+27	llm/00010_David Icke in Stoke on Trent_ England _ NEGATIV_ SEIT WANN_ DIE REPTIL CONNECTION.md	330	18	312	130	0.0545	0.1216	0.0255	275	0.1111	9	0.7059	24	10	-	under 0.95
+28	llm/00010_David Icke in Stoke on Trent_ England _ NEGATIV_ SEIT WANN_ DIE REPTIL CONNECTION.md	237	18	219	130	0.0759	0.1216	0.0363	193	0.1111	9	0.6190	13	8	-	under 0.95
+29	llm/00010_David Icke in Stoke on Trent_ England _ NEGATIV_ SEIT WANN_ DIE REPTIL CONNECTION.md	320	22	298	126	0.0688	0.1486	0.0409	269	0.1111	9	0.6364	28	16	-	under 0.95
+30	llm/00010_David Icke in Stoke on Trent_ England _ NEGATIV_ SEIT WANN_ DIE REPTIL CONNECTION.md	288	20	268	128	0.0694	0.1351	0.0375	240	0.0909	11	0.5769	15	11	-	under 0.95
+31	llm/00010_David Icke in Stoke on Trent_ England _ NEGATIV_ SEIT WANN_ DIE REPTIL CONNECTION.md	93	16	77	132	0.1720	0.1081	0.1231	65	0.1000	10	0.7500	6	2	-	under 0.95
+32	llm/00011_Welcome to the David Icke Site _ Ordering Information.md	135	13	122	185	0.0963	0.0657	0.0345	116	0.1200	25	0.7500	3	1	-	under 0.95
+33	llm/00012_Welcome to the David Icke Site _ David Icke Talks in London_ England.md	105	11	94	4	0.1048	0.7333	0.1061	66	0.2143	14	0.8750	7	1	-	under 0.95
+34	llm/00012_Welcome to the David Icke Site _ David Icke Talks in London_ England.md	287	4	283	11	0.0139	0.2667	0.0000	242	0.1053	19	1.0000	0	0	-	under 0.95
+35	llm/00012_Welcome to the David Icke Site _ David Icke Talks in London_ England.md	253	5	248	10	0.0198	0.3333	0.0049	205	0.1333	15	1.0000	2	0	-	under 0.95
+36	llm/00012_Welcome to the David Icke Site _ David Icke Talks in London_ England.md	71	5	66	10	0.0704	0.3333	0.0244	41	0.2222	9	1.0000	2	0	-	under 0.95
+37	llm/00012_Welcome to the David Icke Site _ David Icke Talks in London_ England.md	231	5	226	10	0.0216	0.3333	0.0053	190	0.1538	13	1.0000	2	0	-	under 0.95
+38	llm/00012_Welcome to the David Icke Site _ David Icke Talks in London_ England.md	354	5	349	10	0.0141	0.3333	0.0034	292	0.1429	14	1.0000	2	0	-	under 0.95
+39	llm/00012_Welcome to the David Icke Site _ David Icke Talks in London_ England.md	226	5	221	10	0.0221	0.3333	0.0055	182	0.1429	14	1.0000	0	0	-	under 0.95
+40	llm/00012_Welcome to the David Icke Site _ David Icke Talks in London_ England.md	286	5	281	10	0.0175	0.3333	0.0040	248	0.2222	9	1.0000	4	0	-	under 0.95
+41	llm/00012_Welcome to the David Icke Site _ David Icke Talks in London_ England.md	149	5	144	10	0.0336	0.3333	0.0094	106	0.1429	14	1.0000	1	0	-	under 0.95
+42	llm/00012_Welcome to the David Icke Site _ David Icke Talks in London_ England.md	167	4	163	11	0.0240	0.2667	0.0000	128	0.1667	12	1.0000	0	0	-	under 0.95
+43	llm/00012_Welcome to the David Icke Site _ David Icke Talks in London_ England.md	154	6	148	9	0.0390	0.4000	0.0169	118	0.1579	19	1.0000	1	0	-	under 0.95
+44	llm/00012_Welcome to the David Icke Site _ David Icke Talks in London_ England.md	310	5	305	10	0.0161	0.3333	0.0039	256	0.1538	13	1.0000	3	0	-	under 0.95
+45	llm/00012_Welcome to the David Icke Site _ David Icke Talks in London_ England.md	249	7	242	8	0.0281	0.4667	0.0140	214	0.1000	20	1.0000	2	0	-	under 0.95
+46	llm/00012_Welcome to the David Icke Site _ David Icke Talks in London_ England.md	170	5	165	10	0.0294	0.3333	0.0079	127	0.0870	23	1.0000	1	0	-	under 0.95
+47	llm/00012_Welcome to the David Icke Site _ David Icke Talks in London_ England.md	212	5	207	10	0.0236	0.3333	0.0064	156	0.1667	18	1.0000	0	0	-	under 0.95
+48	llm/00012_Welcome to the David Icke Site _ David Icke Talks in London_ England.md	61	5	56	10	0.0820	0.3333	0.0286	35	0.1667	12	1.0000	0	0	-	under 0.95
+49	llm/00012_Welcome to the David Icke Site _ David Icke Talks in London_ England.md	106	4	102	11	0.0377	0.2667	0.0000	76	0.2000	10	1.0000	0	0	-	under 0.95
+50	llm/00012_Welcome to the David Icke Site _ David Icke Talks in London_ England.md	352	5	347	10	0.0142	0.3333	0.0034	292	0.1818	11	1.0000	12	0	-	under 0.95
+51	llm/00012_Welcome to the David Icke Site _ David Icke Talks in London_ England.md	136	5	131	10	0.0368	0.3333	0.0097	103	0.1000	20	1.0000	0	0	-	under 0.95
+52	llm/00012_Welcome to the David Icke Site _ David Icke Talks in London_ England.md	230	7	223	8	0.0304	0.4667	0.0165	182	0.1250	24	1.0000	3	0	-	under 0.95
+53	llm/00012_Welcome to the David Icke Site _ David Icke Talks in London_ England.md	108	4	104	11	0.0370	0.2667	0.0000	74	0.1538	13	1.0000	0	0	-	under 0.95
+54	llm/00012_Welcome to the David Icke Site _ David Icke Talks in London_ England.md	245	5	240	10	0.0204	0.3333	0.0051	196	0.1176	17	1.0000	6	0	-	under 0.95
+55	llm/00012_Welcome to the David Icke Site _ David Icke Talks in London_ England.md	296	6	290	9	0.0203	0.4000	0.0082	243	0.1333	15	1.0000	6	0	-	under 0.95
+56	llm/00012_Welcome to the David Icke Site _ David Icke Talks in London_ England.md	140	6	134	9	0.0429	0.4000	0.0204	98	0.1579	19	1.0000	1	0	-	under 0.95
+57	llm/00012_Welcome to the David Icke Site _ David Icke Talks in London_ England.md	276	5	271	10	0.0181	0.3333	0.0043	230	0.1429	14	1.0000	2	0	-	under 0.95
+58	llm/00012_Welcome to the David Icke Site _ David Icke Talks in London_ England.md	316	5	311	10	0.0158	0.3333	0.0038	266	0.1538	13	1.0000	4	0	-	under 0.95
+59	llm/00012_Welcome to the David Icke Site _ David Icke Talks in London_ England.md	347	6	341	9	0.0173	0.4000	0.0072	277	0.1667	12	0.8000	4	1	-	under 0.95
+60	llm/00012_Welcome to the David Icke Site _ David Icke Talks in London_ England.md	254	5	249	10	0.0197	0.3333	0.0048	208	0.1667	12	1.0000	2	0	-	under 0.95
+61	llm/00012_Welcome to the David Icke Site _ David Icke Talks in London_ England.md	168	5	163	10	0.0298	0.3333	0.0076	132	0.2000	10	1.0000	3	0	-	under 0.95
+62	llm/00012_Welcome to the David Icke Site _ David Icke Talks in London_ England.md	189	6	183	9	0.0317	0.4000	0.0132	151	0.2500	12	1.0000	2	0	-	under 0.95
+63	llm/00012_Welcome to the David Icke Site _ David Icke Talks in London_ England.md	135	5	130	10	0.0370	0.3333	0.0104	96	0.1667	12	1.0000	0	0	-	under 0.95
+64	llm/00012_Welcome to the David Icke Site _ David Icke Talks in London_ England.md	33	4	29	11	0.1212	0.2667	0.0000	10	0.2222	9	1.0000	0	0	-	under 0.95
+65	llm/00013_Welcome to the David Icke Site _ David Icke_s.md	217	4	213	35	0.0184	0.1026	0.0112	178	0.0833	12	0.8333	5	1	-	under 0.95
+66	llm/00014_Welcome to the David Icke Site _ The Great Illusion.md	389	2	387	23	0.0051	0.0800	0.0000	329	0.0000	17	1.0000	0	0	-	under 0.95
+67	llm/00014_Welcome to the David Icke Site _ The Great Illusion.md	292	2	290	23	0.0068	0.0800	0.0000	255	0.0000	16	1.0000	0	0	-	under 0.95
+68	llm/00014_Welcome to the David Icke Site _ The Great Illusion.md	325	1	324	24	0.0031	0.0400	0.0000	283	0.0000	21	1.0000	0	0	-	under 0.95
+69	llm/00014_Welcome to the David Icke Site _ The Great Illusion.md	307	2	305	23	0.0065	0.0800	0.0000	248	0.0000	9	1.0000	0	0	-	under 0.95
+70	llm/00014_Welcome to the David Icke Site _ The Great Illusion.md	305	2	303	23	0.0066	0.0800	0.0000	245	0.0000	13	1.0000	0	0	-	under 0.95
+71	llm/00014_Welcome to the David Icke Site _ The Great Illusion.md	277	2	275	23	0.0072	0.0800	0.0000	237	0.0000	14	1.0000	0	0	-	under 0.95
+72	llm/00014_Welcome to the David Icke Site _ The Great Illusion.md	264	1	263	24	0.0038	0.0400	0.0000	217	0.0000	16	1.0000	0	0	-	under 0.95
+73	llm/00014_Welcome to the David Icke Site _ The Great Illusion.md	162	2	160	23	0.0123	0.0800	0.0000	134	0.0000	21	1.0000	0	0	-	under 0.95
+74	llm/00015_Can You Help Bring David.md	82	8	74	342	0.0976	0.0229	0.0735	68	0.0000	16	1.0000	1	0	-	under 0.95
+75	llm/00015_Can You Help Bring David.md	76	14	62	336	0.1842	0.0400	0.1207	58	0.0000	9	0.5000	2	2	-	under 0.95
+76	llm/00016_Enemy of Freedom.md	205	5	200	30	0.0244	0.1429	0.0116	173	0.0000	8	1.0000	3	0	-	under 0.95
+77	llm/00016_Enemy of Freedom.md	273	1	272	34	0.0037	0.0286	0.0000	236	0.0000	9	1.0000	0	0	-	under 0.95
+78	llm/00016_Enemy of Freedom.md	281	3	278	32	0.0107	0.0857	0.0044	226	0.0000	10	1.0000	0	0	-	under 0.95
+79	llm/00016_Enemy of Freedom.md	235	1	234	34	0.0043	0.0286	0.0000	203	0.0000	13	1.0000	0	0	-	under 0.95
+80	llm/00016_Enemy of Freedom.md	237	2	235	33	0.0084	0.0571	0.0000	199	0.0000	11	1.0000	0	0	-	under 0.95
+81	llm/00016_Enemy of Freedom.md	264	5	259	30	0.0189	0.1429	0.0096	209	0.0000	12	0.0000	0	1	-	under 0.95
+82	llm/00016_Enemy of Freedom.md	274	5	269	30	0.0182	0.1429	0.0090	222	0.0000	9	1.0000	1	0	-	under 0.95
+83	llm/00016_Enemy of Freedom.md	248	3	245	32	0.0121	0.0857	0.0050	201	0.0000	8	1.0000	1	0	-	under 0.95
+84	llm/00016_Enemy of Freedom.md	289	3	286	32	0.0104	0.0857	0.0040	251	0.0000	8	1.0000	0	0	-	under 0.95
+85	llm/00016_Enemy of Freedom.md	266	4	262	31	0.0150	0.1143	0.0045	222	0.0000	11	1.0000	0	0	-	under 0.95
+86	llm/00016_Enemy of Freedom.md	254	2	252	33	0.0079	0.0571	0.0045	221	0.0000	9	1.0000	1	0	-	under 0.95
+87	llm/00016_Enemy of Freedom.md	278	5	273	30	0.0180	0.1429	0.0043	230	0.0000	9	1.0000	0	0	-	under 0.95
+88	llm/00016_Enemy of Freedom.md	244	1	243	34	0.0041	0.0286	0.0000	209	0.0000	9	1.0000	0	0	-	under 0.95
+89	llm/00016_Enemy of Freedom.md	237	4	233	31	0.0169	0.1143	0.0050	202	0.0000	10	1.0000	0	0	-	under 0.95
+90	llm/00016_Enemy of Freedom.md	83	2	81	33	0.0241	0.0571	0.0147	68	0.0000	14	1.0000	0	0	-	under 0.95
+91	llm/00017_Enemy of Freedom _ BUSH TAKES THE OATH.md	222	3	219	29	0.0135	0.0938	0.0109	184	0.0000	10	0.7500	6	2	-	under 0.95
+92	llm/00017_Enemy of Freedom _ BUSH TAKES THE OATH.md	264	4	260	28	0.0152	0.1250	0.0133	225	0.0000	13	0.6667	6	3	-	under 0.95
+93	llm/00017_Enemy of Freedom _ BUSH TAKES THE OATH.md	339	3	336	29	0.0088	0.0938	0.0069	291	0.0000	11	0.7500	6	2	-	under 0.95
+94	llm/00017_Enemy of Freedom _ BUSH TAKES THE OATH.md	304	4	300	28	0.0132	0.1250	0.0114	264	0.0000	11	0.7333	11	4	-	under 0.95
+95	llm/00017_Enemy of Freedom _ BUSH TAKES THE OATH.md	142	2	140	30	0.0141	0.0625	0.0082	122	0.0000	21	1.0000	6	0	-	under 0.95
+96	llm/00018_Enemy of Freedom _ Navigation Option.md	134	0	134	5	0.0000	0.0000	0.0000	111	0.0000	16	1.0000	0	0	-	under 0.95
+97	llm/00019_Enemy of Freedom _ Navigation Option.md	192	0	192	6	0.0000	0.0000	0.0000	161	0.0000	10	1.0000	0	0	-	under 0.95
+98	llm/00019_Enemy of Freedom _ Navigation Option.md	369	1	368	5	0.0027	0.1667	0.0032	312	0.0000	13	1.0000	0	0	-	under 0.95
+99	llm/00019_Enemy of Freedom _ Navigation Option.md	85	0	85	6	0.0000	0.0000	0.0000	69	0.0000	20	1.0000	0	0	-	under 0.95
+100	llm/00020_Enemy of Freedom _ Main Features Page.md	113	1	112	6	0.0088	0.1429	0.0000	93	0.0000	13	1.0000	0	0	-	under 0.95
+101	llm/00021_Enemy of Freedom _ Bridge of Love.md	199	1	198	2	0.0050	0.3333	0.0000	159	0.0000	10	1.0000	0	0	-	under 0.95
+102	llm/00021_Enemy of Freedom _ Bridge of Love.md	348	1	347	2	0.0029	0.3333	0.0000	282	0.0000	16	1.0000	0	0	-	under 0.95
+103	llm/00021_Enemy of Freedom _ Bridge of Love.md	161	1	160	2	0.0062	0.3333	0.0000	118	0.0000	21	1.0000	0	0	-	under 0.95
+104	llm/00021_Enemy of Freedom _ Bridge of Love.md	142	1	141	2	0.0070	0.3333	0.0000	119	0.0000	19	1.0000	0	0	-	under 0.95
+105	llm/00022_Enemy of Freedom _ Reptilian Archives.md	157	0	157	5	0.0000	0.0000	0.0000	125	0.0000	14	1.0000	0	0	-	under 0.95
+106	llm/00023_Enemy of Freedom _ How to Contact Us.md	71	0	71	35	0.0000	0.0000	0.0000	57	0.0000	19	1.0000	0	0	-	under 0.95
+107	llm/00023_Enemy of Freedom _ How to Contact Us.md	111	2	109	33	0.0180	0.0571	0.0112	89	0.0000	13	1.0000	0	0	-	under 0.95

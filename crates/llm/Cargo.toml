@@ -1,0 +1,18 @@
+[package]
+name = "llm"
+version.workspace = true
+edition.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+reqwest = { version = "0.12", default-features = false, features = ["json", "blocking", "native-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+# **A picture on the wire** (task `00289`). The endpoint carries images natively and asks for one as a
+# `data:` URL, which is the encoded bytes of the PNG and nothing else — so the leg is an encoding and not a
+# second service. The version is the one already in the workspace lock, reached transitively, so no new
+# dependency enters the tree (`cargo tree -i base64`).
+base64 = "0.23"

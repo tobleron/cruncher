@@ -1,0 +1,31 @@
+# CRUNCHER's redraw leg — `baidu/Unlimited-SVG`, quantised. Approved by the reader 2026-12-15:
+# "Download the unlimited svg package until I decide on the rest with aria2 resumeable and proper
+# naming in models folder."
+#
+# Resumable, one after the other:
+#
+#     aria2c -c -x 4 -s 4 --conf-path=/tmp/aria2-norpc.conf -i docs/download-list-unlimited-svg.txt
+#
+# `--conf-path` is the reader's own aria2 daemon holding port 6800, so the run takes an
+# RPC-free configuration instead of ~/.aria2/aria2.conf. Every entry carries an explicit `out=` so
+# the file lands under a name a reader recognises rather than the blob's checksum.
+#
+# Sizes measured off the Hugging Face API (`?blobs=true`), 2026-12-15: 3.68 GiB in total.
+
+# The vision-language model, Q8_0 — the whole redraw leg's weights (2 981.2 MB)
+https://huggingface.co/markldn/Unlimited-SVG-GGUF/resolve/main/Unlimited-SVG-Q8_0.gguf
+  out=unlimited-svg/Unlimited-SVG-Q8_0.gguf
+  dir=portable_tools/models
+
+# The projection file that carries the image into the model (787.0 MB). Without it the endpoint
+# answers `500 image input is not supported`, which is what the development model does on this machine.
+https://huggingface.co/markldn/Unlimited-SVG-GGUF/resolve/main/mmproj-Unlimited-SVG-F16.gguf
+  out=unlimited-svg/mmproj-Unlimited-SVG-F16.gguf
+  dir=portable_tools/models
+
+# The card, which carries the temperature guidance the pipeline's own setting is taken from:
+# "CAD, diagrams, charts, and other images that need exact detail consistency: keep the
+# temperature low (e.g. 0-0.3)". Greedy by default, which is the deterministic setting.
+https://huggingface.co/markldn/Unlimited-SVG-GGUF/resolve/main/README.md
+  out=unlimited-svg/README.md
+  dir=portable_tools/models

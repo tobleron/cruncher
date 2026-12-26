@@ -1,0 +1,43 @@
+document: David Icke - The Biggest Secret Companion Book Instructions How To Protect.pdf
+entries:
+- end_page: 1
+  end_pdf_page: 1
+  level: 0
+  page_range: 1-1
+  start_page: 1
+  start_pdf_page: 1
+  title: Unstructured pages 1-1
+- end_page: 2
+  end_pdf_page: 2
+  level: 0
+  page_range: 2-2
+  start_page: 2
+  start_pdf_page: 2
+  title: Unstructured pages 2-2
+- end_page: 3
+  end_pdf_page: 3
+  level: 0
+  page_range: 3-3
+  start_page: 3
+  start_pdf_page: 3
+  title: Unstructured pages 3-3
+extraction_quality:
+  checked_pages: 3
+  garbled_pages: []
+  image_only_pages: []
+  low_text_pages: []
+page_numbering:
+  non_pdf_locations: null
+  printed_page_labels: not inferred unless explicitly present in PDF page labels
+  start_page_end_page_semantics: 1-based physical page positions in the source PDF
+processed_at: '2026-11-29T01:25:12.068229'
+structure_detection:
+  confidence: low; pages were grouped for retrieval because no reliable chapter boundaries
+    were found
+  method: physical_page_groups
+  target_characters: 2000
+total_pages: 3
+warnings:
+- No reliable chapter/section starts were detected. Chunks follow physical page groups
+  for retrieval and must not be treated as semantic chapters; use OCR if pages contain
+  scanned text.

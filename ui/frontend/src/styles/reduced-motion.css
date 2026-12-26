@@ -1,0 +1,52 @@
+/* App — reduced-motion.css
+ *
+ * The `prefers-reduced-motion` list, and the narrow-viewport rules. Last, so it overrides.
+ *
+ * Split out of `styles.css` in task 00169 step 0, from the recurring 00001
+ * architecture audit: the file was 1200 lines across 11 concerns and every task
+ * cited it by absolute line number. Every rule below is verbatim from its original
+ * range — no selector moved and no declaration was edited — so the cascade is
+ * preserved by the import order in `main.js`.
+ */
+
+/* ---------- reduced motion ---------- */
+/* The UI animates opacity/transform only; drop the motion when asked for. The signature
+   is disabled as a whole rather than rule by rule (task 00164). Task 00167 adds the
+   shared dialog frame to the list, so every modal card drops on the same signature. */
+/* The list is exhaustive by name (§2), so two corrections (recurring 00006):
+   `.book-hero` was missing — the opened-book state animates on `appear` (`chat.css`) and a
+   reader who asked for no motion still got it — and `.pair-backdrop` was a dead name: the
+   backdrop is `.dialog-backdrop` for every consumer (`Dialog.svelte`, portalled), `slotClass`
+   lands on the card, so no markup ever carried the pair's own backdrop class. */
+@media (prefers-reduced-motion: reduce) {
+  .thought-bar, .pair-dialog, .pair-prompt,
+  .dialog-backdrop, .dialog-card, .book-hero { animation: none; }
+  /* The bulb's light settles at full strength (00153 chose half, for a blink that no longer
+     exists). Task 00200 made that the **default** — `thoughts.css` settles the same layer the
+     same way for every reader — so this line is the record that the two paths agree, kept by
+     name so a future signal does not silently reintroduce a pulse here. */
+  .thought-bulb .bulb-glow { animation: none; opacity: 1; }
+  .pbar-fill, .msg.leaving, .msg-actions, .side-col, .thought-bar .chev,
+  .check-btn, .block-tools, .note-x { transition: none; }
+  .note-bubble { animation: none; }
+  /* Task 00187: the idle bulb's *departure* is on the signature too, so it joins the
+     list by name. The fade runs to `opacity: 0`; with the animation dropped the element
+     would sit at its resting opacity and never leave, so the end state is settled here —
+     invisible, like the removed placeholder it replaces. */
+  .thought-bulb.leaving { animation: none; opacity: 0; }
+  /* Task 00199, and a gap the same shape as the one above: `.note-bubble.leaving` was
+     listed only as `.note-bubble`, and `.note-bubble.leaving` is the higher-specificity
+     selector, so the exit animation survived the request for none. Both departures are
+     listed by their own name, and the end state is settled at `opacity: 0` — with the
+     animation dropped the row would sit at its resting opacity and never leave. */
+  .thought-bar.leaving, .note-bubble.leaving { animation: none; opacity: 0; }
+}
+
+
+/* Below 760px the whole right pair slides off-canvas (task 0135 moved the rule from
+   `.sidebar` to the wrapper; task 00166 moved it again to the pair, so both bars
+   travel together instead of one being left behind). */
+@media (max-width: 760px) {
+  .right-pair { position: fixed; right: 0; top: 0; bottom: 0; transform: translateX(100%); transition: transform var(--motion-enter) var(--motion-ease); z-index: 10; }
+  .right-pair.open { transform: translateX(0); }
+}

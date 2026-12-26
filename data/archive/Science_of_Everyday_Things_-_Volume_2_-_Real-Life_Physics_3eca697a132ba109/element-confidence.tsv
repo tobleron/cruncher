@@ -1,0 +1,26 @@
+scope	kind	lines	tokens	regions	evidence	classifier	figure	gate_a	gate_b	pair
+titles	element	467	1458	48	0.9870	0.7034	0.7034	false	true	true
+sub_titles	element	254	845	437	1.0000	0.9251	0.9251	false	false	false
+headings	element	721	2303	485	0.9917	0.9031	0.9031	false	false	false
+bold	element	12	2230	0	0.9439		0.9439	true	false	false
+italics	element	222	43758	0	0.9899		0.9899	true	false	false
+underline	element	0	0	0				true	true	false
+line_through	element	0	0	0				true	true	false
+superscript	element	52	15277	0	0.9914		0.9914	true	false	false
+bullets	element	79	519	0	0.3584		0.3584	true	true	false
+numbered_points	element	0	0	0				true	true	false
+symbols	element	883	172606	0	0.9946		0.9946	true	false	false
+question_marks	element	84	21120	0	0.9966		0.9966	true	false	false
+mathematics	element	53	15394	213	0.9912	0.5789	0.5789	false	true	true
+line_breaks	element	2	4	0	1.0000		1.0000	true	false	false
+split_blocks	element	151	14565	0	0.9643		0.9643	true	false	false
+indentation	element	0	0	0				true	true	false
+capitals	element	535	2771	0	0.9957		0.9957	true	false	false
+links	element	821	7781	0	0.7012		0.7012	true	true	false
+images	element	92	736	0	0.0938		0.0938	true	true	false
+captions	element	46	461	64	0.9978	0.8909	0.8909	false	true	true
+double_space	presentation	1	226	0	1.0000		1.0000	true	false	false
+trailing_whitespace	presentation	0	0	0				true	true	false
+tab	presentation	0	0	0				true	true	false
+prose_run_unheld	presentation	0	0	0				true	true	false
+indented_line	presentation	0	0	0				true	true	false

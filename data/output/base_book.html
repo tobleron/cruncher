@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A compact book carrying every element a reader expects.">
+<meta name="keywords" content="base, model, ebook">
+<meta name="author" content="Jane A. Author">
+<title>The Name of the Book</title>
+
+<style>
+
+:root { --ink: #1a1a1a; --rule: #c8c0b4; --panel: #f4f1ea; }
+
+body {
+  margin: 0 auto;
+  max-width: 34rem;
+  padding: 3rem 1.5rem 6rem;
+  font: 1rem/1.6 Georgia, "Times New Roman", serif;
+  color: var(--ink);
+  background: #fdfcfa;
+}
+
+/* **One line of spacing between paragraphs**, which is the reader's own test. */
+.paragraph { margin: 0 0 1rem; }
+.lead { font-size: 1.1rem; }
+
+h1, h2, h3, h4, h5, h6 { font-family: Georgia, serif; font-weight: 600; line-height: 1.25; margin: 2rem 0 0.75rem; }
+h1 { font-size: 1.9rem; margin-top: 0; }
+h2 { font-size: 1.45rem; border-bottom: 1px solid var(--rule); padding-bottom: 0.3rem; }
+h3 { font-size: 1.15rem; }
+/* **No appearance the book did not print** (task `00394`, the finalised standard's heading rule). An `h4` carried
+   `font-style: italic` here, and the science book prints none of its sub-headings that way: it prints them in capitals
+   with an underline. A one-sheet renderer cannot know a book's own appearance, so the sheet sets the **role** — the
+   level's size — and leaves the appearance to the marks the book carries. */
+h4 { font-size: 1rem; }
+h5 { font-size: 0.95rem; letter-spacing: 0.04em; }
+h6 { font-size: 0.9rem; }
+
+/* **A caption sits under the picture**, which is the ruling of 2026-12-18 and what the
+   renderer does with a title written above the block. */
+.imageblock { margin: 2rem 0; text-align: center; }
+.imageblock .title { font-size: 0.85rem; margin-top: 0.5rem; color: #4a4a4a; }
+img { max-width: 100%; height: auto; }
+
+.ulist, .olist, .dlist { margin: 0 0 1rem; padding-left: 1.4rem; }
+.ulist li, .olist li { margin: 0 0 0.35rem; }
+.dlist dt { font-weight: 600; margin-top: 0.75rem; }
+.dlist dd { margin: 0 0 0.5rem 1.4rem; }
+.hdlist1 { font-weight: 600; }
+
+/* **Indentation is the element the books carry most** — 330 of 365 pages on the science
+   book — so a set-off passage is set in and not flattened into the prose. */
+.indented { padding-left: 2rem; }
+
+.verseblock { margin: 1.5rem 2rem; }
+.verseblock .content { font-family: "Courier New", monospace; font-size: 0.92rem; line-height: 1.5; white-space: pre-wrap; }
+
+.tableblock { border-collapse: collapse; width: 100%; margin: 1.5rem 0; font-size: 0.9rem; }
+.tableblock th, .tableblock td { border: 1px solid var(--rule); padding: 0.4rem 0.6rem; text-align: left; }
+.tableblock th { background: var(--panel); }
+
+.admonitionblock { border-left: 3px solid var(--rule); background: var(--panel); padding: 0.75rem 1rem; margin: 1.5rem 0; }
+.admonitionblock .title { font-weight: 600; }
+
+.exampleblock, .literalblock, .listingblock, .openblock, .sidebarblock {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  padding: 0.75rem 1rem;
+  margin: 1.5rem 0;
+}
+.literalblock .content, .listingblock .content { font-family: "Courier New", monospace; font-size: 0.9rem; white-space: pre-wrap; }
+.sidebarblock .title { font-weight: 600; }
+
+.quoteblock { margin: 1.5rem 2rem; font-style: italic; }
+.quoteblock .attribution { font-style: normal; font-size: 0.85rem; margin-top: 0.5rem; }
+
+.title { font-weight: 600; }
+.author, .email { font-size: 0.9rem; }
+.footnotes { border-top: 1px solid var(--rule); margin-top: 3rem; padding-top: 1rem; font-size: 0.85rem; }
+.bibliography { font-size: 0.9rem; }
+.underline { text-decoration: underline; }
+
+</style>
+</head>
+<body class="book">
+<div id="header">
+<h1>The Name of the Book</h1>
+<div class="details">
+<span id="author" class="author">Jane A. Author</span><br>
+<span id="email" class="email"><a href="mailto:jane@example.com">jane@example.com</a></span><br>
+<span id="revnumber">version 1.0,</span>
+<span id="revdate">2026-12-22</span>
+<br><span id="revremark">First edition</span>
+</div>
+</div>
+<div id="content">
+<div id="preamble">
+<div class="sectionbody">
+
+<div class="paragraph">
+<p>The cover carries the image and the title. It carries no prose.</p>
+</div>
+
+<div class="imageblock">
+<div class="content">
+<img src="p00001-00.png" alt="Placeholder cover">
+</div>
+<div class="title">Figure 1. Placeholder cover</div>
+</div>
+</div>
+</div>
+
+<div class="sect1">
+<h2 id="_the_name_of_the_book">The Name of the Book</h2>
+<div class="sectionbody">
+
+<div class="sect2">
+<h3 id="_a_second_work_by_the_same_author">A Second Work by the Same Author</h3>
+
+<div class="paragraph">
+<p><span class="underline">An underlined line##struck through##big##small</span></p>
+</div>
+
+<div style="page-break-after: always;"></div>
+</div>
+</div>
+</div>
+
+<div class="sect1">
+<h2 id="_foreword">Foreword</h2>
+<div class="sectionbody">
+
+<div class="paragraph">
+<p>Written by someone other than the author. It runs before the book&#8217;s own voice.</p>
+</div>
+
+<div class="paragraph lead">
+<p>The first paragraph of a preface is set larger, which is what a lead paragraph is.</p>
+</div>
+
+<div class="paragraph">
+<p>The rest of the preface is ordinary prose, and it carries <strong>bold</strong>, <em>italic</em>,
+<strong><em>bold italic</em></strong>, <code>monospace</code>, <mark>highlight</mark>, <sup>superscript</sup> and <sub>subscript</sub>, because
+these six marks are the ones the layout preserves.</p>
+</div>
+
+<div class="quoteblock">
+<blockquote>
+
+<div class="paragraph">
+<p>A quotation the book prints in full, attributed on the block.</p>
+</div>
+</blockquote>
+
+<div class="attribution">
+&#8212; The Author of Another Book<br>
+<cite>A Letter</cite>
+</div>
+</div>
+
+<div class="paragraph">
+<p>"An attribution set off from the paragraph." &#8212; J. Q. Public, 1999</p>
+</div>
+
+<div style="page-break-after: always;"></div>
+</div>
+</div>
+
+<div class="sect1">
+<h2 id="_publisher_information">Publisher Information</h2>
+<div class="sectionbody">
+
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 1. The imprint</caption>
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Role</th>
+<th class="tableblock halign-left valign-top">Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Editor</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Jane A. Author</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Senior Editor</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kimberley A. McGrath</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Project Editor</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Robyn V. Young</p></td>
+</tr>
+</tbody>
+</table>
+
+<div style="page-break-after: always;"></div>
+</div>
+</div>
+
+<div class="sect1">
+<h2 id="_colophon">Colophon</h2>
+<div class="sectionbody">
+
+<div class="paragraph">
+<p>Copyright © 2026 The Publisher. 27500 Drake Road, Farmington Hills, Michigan 48331.</p>
+</div>
+
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 2. All rights reserved</caption>
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Field</th>
+<th class="tableblock halign-left valign-top">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ISBN (set)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0-0000-0000-0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ISBN (volume)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0-0000-0001-8</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Library of Congress</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Q162.K678 2026</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Printed</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">United States of America</p></td>
+</tr>
+</tbody>
+</table>
+
+<div class="paragraph">
+<p>The paper meets ANSI Z39.48-1984. No part of this book may be reproduced without
+permission in writing from the publisher.</p>
+</div>
+</div>
+</div>
+
+<div class="sect1">
+<h2 id="_contents">Contents</h2>
+<div class="sectionbody">
+
+<div class="paragraph">
+<p>The table of contents is generated by <code>:toc:</code> from the section levels below. It is
+<strong>not</strong> the index: the contents is built from the headings and the index from the
+index terms, and a book carries both.</p>
+</div>
+
+<div style="page-break-after: always;"></div>
+</div>
+</div>
+
+<div class="sect1">
+<h2 id="_chapter_one_the_first_subject">Chapter One: The First Subject</h2>
+<div class="sectionbody">
+
+<div class="paragraph">
+<p>A chapter carries the heading levels a book sets, because a chapter is where they are
+set. What follows is the subject of this chapter, and each section is a part of it.</p>
+</div>
+</div>
+</div>
+
+<div class="sect1">
+<h2 id="_a_section_level_two">A Section, Level Two</h2>
+<div class="sectionbody">
+
+<div class="paragraph">
+<p>A body is whatever has a mass, and the first subject of a physics book is what that mass
+does when something acts on it.</p>
+</div>
+
+<div class="sect2">
+<h3 id="_a_subsection_level_three">A Subsection, Level Three</h3>
+
+<div class="paragraph">
+<p>The action is measured against the body&#8217;s own state before and after it, and the two
+readings are set beside each other.</p>
+</div>
+
+<div class="sect3">
+<h4 id="_a_sub_subsection_level_four">A Sub-subsection, Level Four</h4>
+
+<div class="paragraph">
+<p>The measurement is repeated on a second body, and the agreement between the two is what
+the section concludes on.</p>
+</div>
+
+<div class="sect4">
+<h5 id="_a_level_five_heading">A Level Five Heading</h5>
+
+<div class="paragraph">
+<p>A heading this small is set under the paragraph it belongs to and not above it.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="sect1">
+<h2 id="_a_heading_kept_out_of_the_contents">A Heading Kept Out of the Contents</h2>
+<div class="sectionbody">
+
+<div class="paragraph">
+<p>A discrete heading prints on the page and is not listed in the contents.</p>
+</div>
+
+<div style="page-break-after: always;"></div>
+</div>
+</div>
+
+<div class="sect1">
+<h2 id="anchor-one">Cross-References and Anchors</h2>
+<div class="sectionbody">
+
+<div class="paragraph">
+<p>Go to <a href="#tables">the tables</a> in the next chapter, or <a href="#anchor-one">back here</a>. A named
+link: <a href="https://example.com">Example</a>. An internal reference to the book&#8217;s own sources:
+<a href="#bibliography">the references</a>.</p>
+</div>
+
+<div class="paragraph">
+<p>Every reference above resolves to an anchor this document carries, and the renderer is
+run to prove it rather than assumed.</p>
+</div>
+
+<div class="paragraph">
+<p>A footnote carries evidence.<sup class="footnote">[<a id="_footnoteref_1" class="footnote" href="#_footnotedef_1" title="View footnote.">1</a>]</sup></p>
+</div>
+
+<div class="paragraph">
+<p>A numbered note carries its evidence to the foot of the page, where the book prints
+them, and a second passage can reuse the same note.footnote:source[The page&#8217;s own
+copy, quoted in full, and read from the archive.]</p>
+</div>
+
+<div class="paragraph">
+<p>The note is reused here, and the reader meets one note and not two.footnote:source[]</p>
+</div>
+
+<div class="paragraph">
+<p>Index terms are marked inline: ((momentum)) and ((momentum, linear)).</p>
+</div>
+
+<div style="page-break-after: always;"></div>
+</div>
+</div>
+
+<div class="sect1">
+<h2 id="_lists">Lists</h2>
+<div class="sectionbody">
+
+<div class="sect2">
+<h3 id="_unordered_three_levels">Unordered, Three Levels</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>Level one</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Level two</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Level three</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Another item at level one</p>
+</li>
+</ul>
+</div>
+</div>
+
+<div class="sect2">
+<h3 id="_ordered_three_levels">Ordered, Three Levels</h3>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>First step</p>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>Sub-step</p>
+<div class="olist lowerroman">
+<ol class="lowerroman" type="i">
+<li>
+<p>Sub-sub-step</p>
+</li>
+</ol>
+</div>
+</li>
+</ol>
+</div>
+</li>
+<li>
+<p>Second step</p>
+</li>
+</ol>
+</div>
+</div>
+
+<div class="sect2">
+<h3 id="_a_checklist">A Checklist</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>[x] Done</p>
+</li>
+<li>
+<p>[ ] To do</p>
+</li>
+</ul>
+</div>
+</div>
+
+<div class="sect2">
+<h3 id="_a_description_list">A Description List</h3>
+
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Term</dt>
+<dd>
+<p>The definition of the term, on the same line.</p>
+</dd>
+<dt class="hdlist1">Another term</dt>
+<dd>
+<p>The definition, carried on the line below.</p>
+
+<div class="paragraph">
+<p>A second paragraph attached to the same term.</p>
+</div>
+</dd>
+</dl>
+</div>
+
+<div style="page-break-after: always;"></div>
+</div>
+</div>
+</div>
+
+<div class="sect1">
+<h2 id="_set_off_from_the_margin">Set Off From the Margin</h2>
+<div class="sectionbody">
+
+<div class="paragraph">
+<p>A book sets a passage apart from the prose that leads to it by setting it in from the
+margin, and the edition carries that indent rather than flattening it into prose. The
+books carry it heavily: <strong>330 of 365</strong> pages on <strong>Science of Everyday Things</strong>, <strong>95 of 100</strong>
+on <strong>Encyclopedia Britannica</strong>, <strong>24 of 33</strong> on <strong>A Selection of Poetry by Rumi</strong>.</p>
+</div>
+
+<div class="paragraph indented">
+<p>The definition is set in from the margin, because a book sets a definition apart
+  from the prose that leads to it.<br>
+  The second line of the same passage is set in as well, and the two lines are one
+  paragraph and not two.</p>
+</div>
+
+<div class="paragraph">
+<p>The passage ends and the prose resumes at the margin, which is what tells the reader the
+set-off passage has finished.</p>
+</div>
+
+<div style="page-break-after: always;"></div>
+</div>
+</div>
+
+<div class="sect1">
+<h2 id="_admonitions">Admonitions</h2>
+<div class="sectionbody">
+
+<div class="paragraph">
+<p>THE RUBRICS THIS BOOK PRINTS</p>
+</div>
+
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+A note, and the rubric a reference book prints as <strong>Concept</strong>.
+</td>
+</tr>
+</table>
+</div>
+
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Tip</div>
+</td>
+<td class="content">
+A tip, and the rubric printed as <strong>How It Works</strong>.
+</td>
+</tr>
+</table>
+</div>
+
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Important</div>
+</td>
+<td class="content">
+Important information.
+</td>
+</tr>
+</table>
+</div>
+
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Warning</div>
+</td>
+<td class="content">
+A warning.
+</td>
+</tr>
+</table>
+</div>
+
+<div class="admonitionblock caution">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Caution</div>
+</td>
+<td class="content">
+Be careful.
+</td>
+</tr>
+</table>
+</div>
+
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Warning</div>
+</td>
+<td class="content">
+
+<div class="paragraph">
+<p>A block admonition holds more than one paragraph, and a list.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The first point</p>
+</li>
+<li>
+<p>The second point</p>
+</li>
+</ul>
+</div>
+</td>
+</tr>
+</table>
+</div>
+
+<div style="page-break-after: always;"></div>
+</div>
+</div>
+
+<div class="sect1">
+<h2 id="_chapter_two_the_second_subject">Chapter Two: The Second Subject</h2>
+<div class="sectionbody">
+
+<div class="paragraph">
+<p>The second subject is measured, and this chapter carries the marks a measured book uses:
+the tables, the figures, the equations and the side panels that hold a term apart.</p>
+</div>
+</div>
+</div>
+
+<div class="sect1">
+<h2 id="tables">Tables</h2>
+<div class="sectionbody">
+
+<div class="paragraph">
+<p>A table is set where the text refers to it, and not in a gallery of tables.</p>
+</div>
+
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 3. Measurements</caption>
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Quantity</th>
+<th class="tableblock halign-left valign-top">Value</th>
+<th class="tableblock halign-left valign-top">Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Mass</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">kg</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Volume</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">m<sup>3</sup></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Density</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.5</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">kg/m<sup>3</sup></p></td>
+</tr>
+</tbody>
+</table>
+
+<div class="paragraph">
+<p>The density above is the mass divided by the volume, and the book writes the division with
+the marks the page carries rather than with an equation environment.</p>
+</div>
+
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 4. Ruled and aligned</caption>
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Subject</th>
+<th class="tableblock halign-left valign-top">Measured</th>
+<th class="tableblock halign-left valign-top">Observed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">First</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">12</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">11.9</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Second</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">34</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">34.1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Total</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">46</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">46.0</p></td>
+</tr>
+</tbody>
+</table>
+
+<div style="page-break-after: always;"></div>
+</div>
+</div>
+
+<div class="sect1">
+<h2 id="_figures">Figures</h2>
+<div class="sectionbody">
+
+<div class="paragraph">
+<p>Every figure carries its own number and caption, and the caption names the figure —
+which is what <code>:figure-caption:</code> is for. <strong>The caption is written in the mark AsciiDoc
+defines for it, above the block</strong>, and the printed page puts it under the picture.</p>
+</div>
+
+<div class="imageblock">
+<div class="content">
+<img src="p00002-01.png" alt="Placeholder figure">
+</div>
+<div class="title">Figure 2. Placeholder figure</div>
+</div>
+
+<div class="paragraph">
+<p>The forces act along the body&#8217;s own axes, and the diagram shows the direction each one
+takes: → along the plane and ↑ against it.</p>
+</div>
+p = m \cdot v
+
+<div class="paragraph">
+<p>The momentum is the product of the mass and the velocity, and the equation is set apart
+from the prose because the reader follows it line by line.</p>
+</div>
+
+<div style="page-break-after: always;"></div>
+</div>
+</div>
+
+<div class="sect1">
+<h2 id="_verse">Verse</h2>
+<div class="sectionbody">
+
+<div class="paragraph">
+<p>A book prints verse in the shape the poem has, and the marks below are the ones a rule
+reads off the page.</p>
+</div>
+
+<div class="verseblock">
+<div class="title">A poem, set as verse with its own lines kept</div>
+<pre class="content">The fog comes
+on little cat feet.</pre>
+
+<div class="attribution">
+&#8212; Carl Sandburg<br>
+<cite>Fog</cite>
+</div>
+</div>
+
+<div class="verseblock">
+<div class="title">A psalm, where the line ends on a mark and the stanza is a gap</div>
+<pre class="content">The Lord is my shepherd;
+I shall not want.
+
+He maketh me to lie down in green pastures:
+He leadeth me beside the still waters.
+
+He restoreth my soul:
+He leadeth me in the paths of righteousness
+For his name&#8217;s sake.</pre>
+
+<div class="attribution">
+&#8212; Psalm 23
+</div>
+</div>
+
+<div class="verseblock">
+<div class="title">A numbered hymn, and the credit a translation carries</div>
+<pre class="content">1  Abide with me; fast falls the eventide.
+2  The darkness deepens; Lord, with me abide.
+3  When other helpers fail and comforts flee,
+4  Help of the helpless, O abide with me.
+
+<em>Translated by A. Translator, from the original.</em></pre>
+
+<div class="attribution">
+&#8212; Hymn 123
+</div>
+</div>
+
+<div class="quoteblock">
+<div class="title">The same words set as prose</div>
+<blockquote>
+
+<div class="paragraph">
+<p>Abide with me, for fast falls the eventide and the darkness deepens, Lord, with me
+abide; and when other helpers fail and comforts flee, help of the helpless, O abide
+with me.</p>
+</div>
+</blockquote>
+
+</div>
+
+<div style="page-break-after: always;"></div>
+</div>
+</div>
+
+<div class="sect1">
+<h2 id="_the_books_own_apparatus">The Book&#8217;s Own Apparatus</h2>
+<div class="sectionbody">
+
+<div class="sidebarblock">
+<div class="content">
+
+<div class="dlist">
+<div class="title">KEY TERMS</div>
+<dl>
+<dt class="hdlist1">Momentum</dt>
+<dd>
+<p>The product of mass and velocity.</p>
+</dd>
+<dt class="hdlist1">Inertia</dt>
+<dd>
+<p>The resistance of a body to a change in motion.</p>
+</dd>
+</dl>
+</div>
+</div>
+</div>
+
+<div class="exampleblock">
+<div class="title">Example 1. A Worked Example</div>
+<div class="content">
+
+<div class="paragraph">
+<p>Step one is stated, then step two, and the reader follows both.</p>
+</div>
+</div>
+</div>
+
+<div class="literalblock">
+<div class="title">A literal block, where the spacing and the marks are both kept</div>
+<div class="content">
+<pre>The page prints this with *no formatting* and with its own spacing.</pre>
+</div>
+</div>
+
+<div class="openblock">
+<div class="content">
+
+<div class="paragraph">
+<p>An open block is a flexible container. A book uses it where a passage is held
+together and not marked as a note, an example or a quote.</p>
+</div>
+</div>
+</div>
+
+<div class="paragraph">
+<p>A line break inside a paragraph, with a space and a plus:</p>
+</div>
+
+<div class="paragraph">
+<p>+
+the text continues on the next line and is still one paragraph.</p>
+</div>
+<p>The publisher prints this line in its own type.</p>
+
+<div class="paragraph">
+<p>ifdef::backend-html5[]
+This passage is shown on the reader&#8217;s screen and not in the printed edition.
+endif::[]</p>
+</div>
+
+<div class="paragraph">
+<p>ifndef::backend-pdf[]
+And this one is shown whenever the book is not printed.
+endif::[]</p>
+</div>
+
+<div class="paragraph">
+<p>ifeval::["first" == "first"]
+The first edition says so, because a second edition would change the line.
+endif::[]</p>
+</div>
+
+<div style="page-break-after: always;"></div>
+</div>
+</div>
+
+<div class="sect1">
+<h2 id="_tables_of_constants">Appendix A: Tables of Constants</h2>
+<div class="sectionbody">
+
+<div class="paragraph">
+<p>An appendix is numbered as a letter and not as a chapter.</p>
+</div>
+
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 5. Constants</caption>
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Quantity</th>
+<th class="tableblock halign-left valign-top">Value</th>
+<th class="tableblock halign-left valign-top">Unit</th>
+<th class="tableblock halign-left valign-top">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Speed of light</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">299 792 458</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">m/s</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">exact</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Gravity</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9.806 65</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">m/s<sup>2</sup></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">standard</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Angle</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">180</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">°</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">half a turn</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Tolerance</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">± 0.5</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">measured</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ratio</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3 : 1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">× 3 by ÷ 3</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Approximation</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">≈ 1.41</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">square root of two</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Section</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">§ 4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">cross-referenced</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Marked</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">•</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">a bullet the page sets</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Verified</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">✓</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">checked against the page</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Rejected</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">✗</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">not found on the page</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Price</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">€ 12</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the edition&#8217;s own currency</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="sect1">
+<h2 id="bibliography">References</h2>
+<div class="sectionbody">
+<div class="ulist bibliography">
+<ul class="bibliography">
+<li>
+<p>[[[ref1]]] Author, A. 'The Title'. Publisher, 2020.</p>
+</li>
+<li>
+<p>[[[ref2,Label]]] Author, B. 'Another Title'. 2021.</p>
+</li>
+</ul>
+</div>
+
+<div class="paragraph">
+<p>See <a href="#bibliography">References</a> for the figures behind the second chapter. A reference to a single
+entry is written against the section and not against the entry, because the entry&#8217;s own
+anchor mark is not rendered by the Rust renderer and would leave the link dead.</p>
+</div>
+</div>
+</div>
+
+<div class="sect1">
+<h2 id="glossary">Glossary</h2>
+<div class="sectionbody">
+
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Momentum</dt>
+<dd>
+<p>The product of mass and velocity.</p>
+</dd>
+</dl>
+</div>
+</div>
+</div>
+
+<div class="sect1">
+<h2 id="_index">Index</h2>
+<div class="sectionbody">
+
+<div class="paragraph">
+<p>Momentum, 3, 7. Inertia, 3. See <a href="#glossary">the glossary</a> for the definitions.</p>
+</div>
+
+<div style="page-break-after: always;"></div>
+</div>
+</div>
+
+<div class="sect1">
+<h2 id="_about_the_author">About the Author</h2>
+<div class="sectionbody">
+
+<div class="paragraph">
+<p>Jane A. Author writes about physics for readers who have none.</p>
+</div>
+</div>
+</div>
+
+<div class="sect1">
+<h2 id="_colophon_of_the_edition">Colophon of the Edition</h2>
+<div class="sectionbody">
+
+<div class="paragraph">
+<p>Set in AsciiDoc. Built from the canonical copy, from which every other format is
+converted.</p>
+</div>
+</div>
+</div>
+</div>
+<div id="footnotes">
+<hr>
+<div class="footnote" id="_footnotedef_1">
+<a href="#_footnoteref_1">1</a>. The source is the page&#8217;s own copy.
+</div>
+</div>
+<div id="footer">
+<div id="footer-text">
+Version 1.0<br>
+Last updated 2026-12-23 20:11:14 +0200
+</div>
+</div>
+</body>
+</html>

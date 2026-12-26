@@ -1,0 +1,17 @@
+{
+  "algorithm": "sha256",
+  "scope": "cksum, original source, map.yaml, chunks_adoc/*.adoc, chunks_md/*.md, and figures/*.png",
+  "files": {
+    "chunks_adoc/00000_Continued Fractions.adoc": "1e633d6217063ffa928486cdc097118a91a5f8de8eb434d7bc82cc46c584b2cc",
+    "chunks_md/00000_Continued Fractions.md": "63508e74b98074a28aa6580c643ad4dc87c535e2baee793659f9a025c0a7efb3",
+    "chunks_md/00001_equation x 2.md": "a1c93a9af5721242a288322b3e4bb719145e0d8ef909fe8bf189ddafc3115b04",
+    "chunks_md/00002_a 2_ Fugue.md": "e7b565f5db173f306eacec6bee3608808546b2cbe918b18cdcc5d7c72562aba6",
+    "chunks_md/00003_3_ Counterpoint on a Canto Fermo.md": "f54d9d2a4be264abebb38b380ec141b8674bb42956b3a23301935ce01fa9e3de",
+    "cksum": "e161559f8029be695f4d81fe78216501c94ed2e5443260c2088fc648905e8e64",
+    "confidence.tsv": "4172463d01e363cff2703d444d7368abdd80999eeb2ee62492a9c4972c52c698",
+    "figures.tsv": "73c69dc6f77acb5d11fdf3320703cca22bd86673b4aa99be608227dd7b21b658",
+    "map.yaml": "4f7abe54508f17c66398ef9c28976e61aa76fded1a0b250b099967ebac40d9e0",
+    "original.pdf": "e978fd692cf0da8ba5500d45654bd57f7fcbce1453285f967368fa38cfe2b39a",
+    "search_index.json": "aee93b0f54cadf7b05f6c5c5158327df0366432886d373bc5fd3d0992dfbe11a"
+  }
+}

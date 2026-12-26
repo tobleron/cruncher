@@ -1,0 +1,680 @@
+[
+ {
+  "question": "What is the table of contents of this book?",
+  "results": [
+   {
+    "file": "chunk_010_The Secret Rituals of the O_T_O.md",
+    "chapter": "The Secret Rituals of the O.T.O.",
+    "page_range": [
+     25,
+     26
+    ],
+    "score": 20.97659827992899,
+    "content_sha256": "850d8ac623a2b8b114cbec31523b6080256f66de9d9ff7a748ad81d92efbf98d"
+   },
+   {
+    "file": "chunk_004_The Secret Rituals of the O_T_O.md",
+    "chapter": "The Secret Rituals of the O.T.O.",
+    "page_range": [
+     6,
+     9
+    ],
+    "score": 10.774524886595234,
+    "content_sha256": "09310e2ce55fc74aa2279cd758d24966a45e7f7d546e0d4318e158abf0daa996"
+   },
+   {
+    "file": "chunk_012_The Secret Rituals of the O_T_O.md",
+    "chapter": "The Secret Rituals of the O.T.O.",
+    "page_range": [
+     28,
+     33
+    ],
+    "score": 10.500215050273074,
+    "content_sha256": "31e375728ce5229a39039e0dbc1c2b147530429bcfeea552a593ebae070046ac"
+   }
+  ]
+ },
+ {
+  "question": "How many chapters does this book have and what are their page ranges?",
+  "results": [
+   {
+    "file": "chunk_007_The Secret Rituals of the O_T_O.md",
+    "chapter": "The Secret Rituals of the O.T.O.",
+    "page_range": [
+     18,
+     20
+    ],
+    "score": 35.15113261340619,
+    "content_sha256": "0dfac68d72f6f607a5e2d3c93de17d2e527238368056ec1946aac9e95d2f6fc0"
+   },
+   {
+    "file": "chunk_028_The Secret Rituals of the O_T_O.md",
+    "chapter": "The Secret Rituals of the O.T.O.",
+    "page_range": [
+     154,
+     165
+    ],
+    "score": 19.894346211156744,
+    "content_sha256": "b9bbbefa5f3e34d51f6e00e4db201f3560c4c771be7a002c30378e138275e7ba"
+   },
+   {
+    "file": "chunk_027_The Secret Rituals of the O_T_O.md",
+    "chapter": "The Secret Rituals of the O.T.O.",
+    "page_range": [
+     147,
+     153
+    ],
+    "score": 17.734149225879936,
+    "content_sha256": "266709dc5b8f6574f553532122895bd88221cebbcf34f915a92dcaccdebaecc3"
+   }
+  ]
+ },
+ {
+  "question": "Who or what rules the world?",
+  "results": [
+   {
+    "file": "chunk_004_The Secret Rituals of the O_T_O.md",
+    "chapter": "The Secret Rituals of the O.T.O.",
+    "page_range": [
+     6,
+     9
+    ],
+    "score": 46.577201717533384,
+    "content_sha256": "2d05f975ae8e399f1a6aad0cb6481c94dafb3790b8a96631da82dec3de4e1a6a"
+   }
+  ]
+ },
+ {
+  "question": "What are the bloodlines and how do they pass on?",
+  "results": [
+   {
+    "file": "chunk_015_The Secret Rituals of the O_T_O.md",
+    "chapter": "The Secret Rituals of the O.T.O.",
+    "page_range": [
+     49,
+     63
+    ],
+    "score": 27.653361306778486,
+    "content_sha256": "3c3b086c2f0481d57b1b7fd3d7c0937e975365c3763ccedd8debc64cc02643d5"
+   },
+   {
+    "file": "chunk_013_The Secret Rituals of the O_T_O.md",
+    "chapter": "The Secret Rituals of the O.T.O.",
+    "page_range": [
+     34,
+     47
+    ],
+    "score": 23.751972298650436,
+    "content_sha256": "79a8a1141b9d6f07d13bd755fe37a9b3f9441cfd7a8bae4faa6ed3f403313df8"
+   },
+   {
+    "file": "chunk_017_The Secret Rituals of the O_T_O.md",
+    "chapter": "The Secret Rituals of the O.T.O.",
+    "page_range": [
+     65,
+     83
+    ],
+    "score": 21.04665055576116,
+    "content_sha256": "8eeb810b3f3052e4103e10f2912d1b6ab4a3c637c029e30df851f679ae4774c2"
+   },
+   {
+    "file": "chunk_021_The Secret Rituals of the O_T_O.md",
+    "chapter": "The Secret Rituals of the O.T.O.",
+    "page_range": [
+     108,
+     116
+    ],
+    "score": 14.705948137588877,
+    "content_sha256": "8c4552da803929e97cfb25c72c24d9111e38f1c8f2cc66fed4353e74e8ce5972"
+   }
+  ]
+ },
+ {
+  "question": "What is the dream world we believe to be real?",
+  "results": [
+   {
+    "file": "chunk_007_The Secret Rituals of the O_T_O.md",
+    "chapter": "The Secret Rituals of the O.T.O.",
+    "page_range": [
+     18,
+     20
+    ],
+    "score": 41.08737063205113,
+    "content_sha256": "ea0080758e44b755c7b75eb485eb695a9dcaa2c98db46435b854170e72625267"
+   },
+   {
+    "file": "chunk_004_The Secret Rituals of the O_T_O.md",
+    "chapter": "The Secret Rituals of the O.T.O.",
+    "page_range": [
+     6,
+     9
+    ],
+    "score": 31.806676615600274,
+    "content_sha256": "ebf209316b102d3533881dee98424b039130d94ba09ebf681ca91d476c82039b"
+   },
+   {
+    "file": "chunk_035_sroto_notes.md",
+    "chapter": "sroto_notes",
+    "page_range": [
+     193,
+     193
+    ],
+    "score": 22.58532049879676,
+    "content_sha256": "61b1936ba8610a80969316056015310f84ea06384b3e5ae7d7e4e782d0917777"
+   }
+  ]
+ },
+ {
+  "question": "What happens in the time loop?",
+  "results": [
+   {
+    "file": "chunk_053_sroto_notes.md",
+    "chapter": "sroto_notes",
+    "page_range": [
+     211,
+     211
+    ],
+    "score": 9.5129616037565,
+    "content_sha256": "a12d0484696acbbf5be0445ce2bfc9b45e1848018a4cc90b76c765f22496840a"
+   },
+   {
+    "file": "chunk_076_sroto_notes.md",
+    "chapter": "sroto_notes",
+    "page_range": [
+     234,
+     234
+    ],
+    "score": 9.5129616037565,
+    "content_sha256": "575d645fdd7dcf67cc1ecc0dd59d08ceaed4abed2028aa2d2f7ac3ef4901046f"
+   },
+   {
+    "file": "chunk_032_The Secret Rituals of the O_T_O.md",
+    "chapter": "The Secret Rituals of the O.T.O.",
+    "page_range": [
+     190,
+     190
+    ],
+    "score": 8.288689625756703,
+    "content_sha256": "fff745f6fedb32108cfd2378b6a6aa139f23057e1f71f6bbd9ea19a9b2486a4a"
+   },
+   {
+    "file": "chunk_007_The Secret Rituals of the O_T_O.md",
+    "chapter": "The Secret Rituals of the O.T.O.",
+    "page_range": [
+     18,
+     20
+    ],
+    "score": 7.742401184937049,
+    "content_sha256": "dc5e848f434e05bd011373fef48a1677db0447e68cc034f6f6955c80d1cc499a"
+   },
+   {
+    "file": "chunk_005_The Secret Rituals of the O_T_O.md",
+    "chapter": "The Secret Rituals of the O.T.O.",
+    "page_range": [
+     10,
+     14
+    ],
+    "score": 7.679273511034028,
+    "content_sha256": "65e7bc81e0776b1f2c000a60157c887fc7d9d42c6893880f81365d0fd624acb2"
+   }
+  ]
+ },
+ {
+  "question": "What is the biggest secret?",
+  "results": [
+   {
+    "file": "chunk_002_The Secret Rituals of the O_T_O.md",
+    "chapter": "The Secret Rituals of the O.T.O.",
+    "page_range": [
+     3,
+     3
+    ],
+    "score": 6.266989123782966,
+    "content_sha256": "6320bd73577827b5d495f6f50adcdf6dc59d2e9d725c6c7820b375330cc84746"
+   },
+   {
+    "file": "chunk_032_The Secret Rituals of the O_T_O.md",
+    "chapter": "The Secret Rituals of the O.T.O.",
+    "page_range": [
+     190,
+     190
+    ],
+    "score": 6.21871010477496,
+    "content_sha256": "fff745f6fedb32108cfd2378b6a6aa139f23057e1f71f6bbd9ea19a9b2486a4a"
+   },
+   {
+    "file": "chunk_019_The Secret Rituals of the O_T_O.md",
+    "chapter": "The Secret Rituals of the O.T.O.",
+    "page_range": [
+     85,
+     106
+    ],
+    "score": 6.156254670427637,
+    "content_sha256": "2a4ffe528d86b0aa0c3d365f5626a6006ac1b17251380d25fed576610b915b04"
+   },
+   {
+    "file": "chunk_017_The Secret Rituals of the O_T_O.md",
+    "chapter": "The Secret Rituals of the O.T.O.",
+    "page_range": [
+     65,
+     83
+    ],
+    "score": 6.031080878842987,
+    "content_sha256": "bf89a5a30de7a24f6dd0af0be2f444207290d57e7994ae5467a9ddf8ab8339af"
+   },
+   {
+    "file": "chunk_027_The Secret Rituals of the O_T_O.md",
+    "chapter": "The Secret Rituals of the O.T.O.",
+    "page_range": [
+     147,
+     153
+    ],
+    "score": 5.996818195735304,
+    "content_sha256": "6405797578a0efa81eb1a0526e6b6401684b22c14b53955d206940008d134e01"
+   }
+  ]
+ },
+ {
+  "question": "Who are the reptilians?",
+  "results": []
+ },
+ {
+  "question": "What is the planetary dark box?",
+  "results": [
+   {
+    "file": "chunk_027_The Secret Rituals of the O_T_O.md",
+    "chapter": "The Secret Rituals of the O.T.O.",
+    "page_range": [
+     147,
+     153
+    ],
+    "score": 19.687632645779637,
+    "content_sha256": "013b33181785e723235c0a50bc06224f9df16e9d39fa665564833a5d8861be10"
+   },
+   {
+    "file": "chunk_031_The Secret Rituals of the O_T_O.md",
+    "chapter": "The Secret Rituals of the O.T.O.",
+    "page_range": [
+     185,
+     189
+    ],
+    "score": 16.264604532943924,
+    "content_sha256": "d9bdc9427b751e5e472600cd25cf06c295676574d8641d82c669d1185fae7310"
+   }
+  ]
+ },
+ {
+  "question": "What did Alice in Wonderland have to do with the World Trade Center?",
+  "results": [
+   {
+    "file": "chunk_035_sroto_notes.md",
+    "chapter": "sroto_notes",
+    "page_range": [
+     193,
+     193
+    ],
+    "score": 22.58532049879676,
+    "content_sha256": "61b1936ba8610a80969316056015310f84ea06384b3e5ae7d7e4e782d0917777"
+   },
+   {
+    "file": "chunk_004_The Secret Rituals of the O_T_O.md",
+    "chapter": "The Secret Rituals of the O.T.O.",
+    "page_range": [
+     6,
+     9
+    ],
+    "score": 20.500559039869383,
+    "content_sha256": "2d05f975ae8e399f1a6aad0cb6481c94dafb3790b8a96631da82dec3de4e1a6a"
+   }
+  ]
+ },
+ {
+  "question": "What is the secret ritual of the O.T.O.?",
+  "results": [
+   {
+    "file": "chunk_032_The Secret Rituals of the O_T_O.md",
+    "chapter": "The Secret Rituals of the O.T.O.",
+    "page_range": [
+     190,
+     190
+    ],
+    "score": 24.454462743484964,
+    "content_sha256": "fff745f6fedb32108cfd2378b6a6aa139f23057e1f71f6bbd9ea19a9b2486a4a"
+   },
+   {
+    "file": "chunk_054_sroto_notes.md",
+    "chapter": "sroto_notes",
+    "page_range": [
+     212,
+     212
+    ],
+    "score": 19.800549979800913,
+    "content_sha256": "4de56c246b48c82c7df1d25109a7d36017ecebc4c98aae7ae475a3b2067415a8"
+   },
+   {
+    "file": "chunk_036_sroto_notes.md",
+    "chapter": "sroto_notes",
+    "page_range": [
+     194,
+     194
+    ],
+    "score": 19.241122313342412,
+    "content_sha256": "c9eb76bcf8d1a4f68acbcfe9b35f61ca5a272868f642e8716aa7fb0c2e25ca41"
+   },
+   {
+    "file": "chunk_012_The Secret Rituals of the O_T_O.md",
+    "chapter": "The Secret Rituals of the O.T.O.",
+    "page_range": [
+     28,
+     33
+    ],
+    "score": 17.15489579193263,
+    "content_sha256": "63b54599bc244c836a78c2be02a1ff4e1433885d67c1a99ea5dabd398343163d"
+   }
+  ]
+ },
+ {
+  "question": "How does mind control work?",
+  "results": [
+   {
+    "file": "chunk_031_The Secret Rituals of the O_T_O.md",
+    "chapter": "The Secret Rituals of the O.T.O.",
+    "page_range": [
+     185,
+     189
+    ],
+    "score": 21.296937280229383,
+    "content_sha256": "9b503a8c7ca0dd84f3428692f026976cbb4c9ef9d176bf8349e2a36134103146"
+   },
+   {
+    "file": "chunk_032_The Secret Rituals of the O_T_O.md",
+    "chapter": "The Secret Rituals of the O.T.O.",
+    "page_range": [
+     190,
+     190
+    ],
+    "score": 16.745411054830125,
+    "content_sha256": "fff745f6fedb32108cfd2378b6a6aa139f23057e1f71f6bbd9ea19a9b2486a4a"
+   },
+   {
+    "file": "chunk_028_The Secret Rituals of the O_T_O.md",
+    "chapter": "The Secret Rituals of the O.T.O.",
+    "page_range": [
+     154,
+     165
+    ],
+    "score": 16.435459916510528,
+    "content_sha256": "2f9f83c013fb9c1eb7fb9cd023e26c289a4d15a36c5488bc7af9760db25ccaa1"
+   },
+   {
+    "file": "chunk_030_The Secret Rituals of the O_T_O.md",
+    "chapter": "The Secret Rituals of the O.T.O.",
+    "page_range": [
+     167,
+     184
+    ],
+    "score": 14.415450716970955,
+    "content_sha256": "765e8a6d5d5d30297aa9b067b1195df804aee8499739e9d4ce55b5436b1e608d"
+   }
+  ]
+ },
+ {
+  "question": "What is infinite love?",
+  "results": [
+   {
+    "file": "chunk_030_The Secret Rituals of the O_T_O.md",
+    "chapter": "The Secret Rituals of the O.T.O.",
+    "page_range": [
+     167,
+     184
+    ],
+    "score": 15.353994032655807,
+    "content_sha256": "328a998dbfa50b01662949e1716dfddcae3fd3d2ede78528d01aeb59a2cc06c4"
+   },
+   {
+    "file": "chunk_004_The Secret Rituals of the O_T_O.md",
+    "chapter": "The Secret Rituals of the O.T.O.",
+    "page_range": [
+     6,
+     9
+    ],
+    "score": 14.280573021176801,
+    "content_sha256": "09310e2ce55fc74aa2279cd758d24966a45e7f7d546e0d4318e158abf0daa996"
+   },
+   {
+    "file": "chunk_023_The Secret Rituals of the O_T_O.md",
+    "chapter": "The Secret Rituals of the O.T.O.",
+    "page_range": [
+     118,
+     131
+    ],
+    "score": 11.405923317113908,
+    "content_sha256": "3e1a6b68092662c7a31b319fc15dbc6823613db10932077b4a8367cf9fcdef06"
+   },
+   {
+    "file": "chunk_019_The Secret Rituals of the O_T_O.md",
+    "chapter": "The Secret Rituals of the O.T.O.",
+    "page_range": [
+     85,
+     106
+    ],
+    "score": 10.878466724006785,
+    "content_sha256": "ac4a5714cc19fd039c982561d1d1a69de5e2e9b3aa7bcbf22ddce7a66a63e100"
+   },
+   {
+    "file": "chunk_012_The Secret Rituals of the O_T_O.md",
+    "chapter": "The Secret Rituals of the O.T.O.",
+    "page_range": [
+     28,
+     33
+    ],
+    "score": 10.494984155080259,
+    "content_sha256": "04df64c9f6128d1bc6abe62dc4e3e207089d2504ad27347d0c30c547b6847d3f"
+   }
+  ]
+ },
+ {
+  "question": "What is the protocol of the learned elders of Zion?",
+  "results": [
+   {
+    "file": "chunk_017_The Secret Rituals of the O_T_O.md",
+    "chapter": "The Secret Rituals of the O.T.O.",
+    "page_range": [
+     65,
+     83
+    ],
+    "score": 18.41758936063442,
+    "content_sha256": "c02e7a22fa1bb0b4b4f51f4ec3059bd2efe9125516ffd0cf29ab6eb0f98b0961"
+   },
+   {
+    "file": "chunk_004_The Secret Rituals of the O_T_O.md",
+    "chapter": "The Secret Rituals of the O.T.O.",
+    "page_range": [
+     6,
+     9
+    ],
+    "score": 17.57546612707024,
+    "content_sha256": "2187dac3285b3c87bf5a4840d267946b19b6c0a80c55a1ad5b93e2b52d51d80f"
+   }
+  ]
+ },
+ {
+  "question": "What is the robots' rebellion about?",
+  "results": []
+ },
+ {
+  "question": "What does this book say about the Moon?",
+  "results": [
+   {
+    "file": "chunk_061_sroto_notes.md",
+    "chapter": "sroto_notes",
+    "page_range": [
+     219,
+     219
+    ],
+    "score": 14.485639028334347,
+    "content_sha256": "996f0d2b88baa8387a74a3db9d6a432a12b93898ac8f7716e6b8e916d238c0ff"
+   },
+   {
+    "file": "chunk_030_The Secret Rituals of the O_T_O.md",
+    "chapter": "The Secret Rituals of the O.T.O.",
+    "page_range": [
+     167,
+     184
+    ],
+    "score": 13.781605337207878,
+    "content_sha256": "5c1d410e1c84fd636631f0fbc7bc6c2bdfcf7b90b0eaa6f1379262f2255e87f3"
+   },
+   {
+    "file": "chunk_017_The Secret Rituals of the O_T_O.md",
+    "chapter": "The Secret Rituals of the O.T.O.",
+    "page_range": [
+     65,
+     83
+    ],
+    "score": 12.331015553836167,
+    "content_sha256": "4826130723fd84927f8ceb62dd9cb1e7412f0d31dc232b658b73e5c443473f27"
+   },
+   {
+    "file": "chunk_023_The Secret Rituals of the O_T_O.md",
+    "chapter": "The Secret Rituals of the O.T.O.",
+    "page_range": [
+     118,
+     131
+    ],
+    "score": 10.92847491825981,
+    "content_sha256": "b5d1a6a442dbf7105da139cd3a7a268cb52d0d4f9173c6db5ea7611b87d1f511"
+   },
+   {
+    "file": "chunk_019_The Secret Rituals of the O_T_O.md",
+    "chapter": "The Secret Rituals of the O.T.O.",
+    "page_range": [
+     85,
+     106
+    ],
+    "score": 10.044092097154511,
+    "content_sha256": "154e7e0fa93cf4a233d1ab3b3eb4f71bca522e8aaf0d84fddcd084012321e71f"
+   }
+  ]
+ },
+ {
+  "question": "What is the Second Coming?",
+  "results": [
+   {
+    "file": "chunk_008_The Secret Rituals of the O_T_O.md",
+    "chapter": "The Secret Rituals of the O.T.O.",
+    "page_range": [
+     21,
+     23
+    ],
+    "score": 22.721899851753367,
+    "content_sha256": "384af3b321df67bc0702576a68488fd1e4dfcdbe585c6a23da3c854c284ec8c4"
+   },
+   {
+    "file": "chunk_012_The Secret Rituals of the O_T_O.md",
+    "chapter": "The Secret Rituals of the O.T.O.",
+    "page_range": [
+     28,
+     33
+    ],
+    "score": 17.367888437286783,
+    "content_sha256": "f05e9a2d462944e4081e373e591afc98198ace126ab6ba6f5e49a706ab5187b2"
+   },
+   {
+    "file": "chunk_015_The Secret Rituals of the O_T_O.md",
+    "chapter": "The Secret Rituals of the O.T.O.",
+    "page_range": [
+     49,
+     63
+    ],
+    "score": 11.824552321683832,
+    "content_sha256": "12b3fa7a40939e6e5f027084142186d450ac75c41253b42a5b24d2fadbe9b456"
+   },
+   {
+    "file": "chunk_002_The Secret Rituals of the O_T_O.md",
+    "chapter": "The Secret Rituals of the O.T.O.",
+    "page_range": [
+     3,
+     3
+    ],
+    "score": 11.80862860932399,
+    "content_sha256": "6320bd73577827b5d495f6f50adcdf6dc59d2e9d725c6c7820b375330cc84746"
+   },
+   {
+    "file": "chunk_017_The Secret Rituals of the O_T_O.md",
+    "chapter": "The Secret Rituals of the O.T.O.",
+    "page_range": [
+     65,
+     83
+    ],
+    "score": 11.415091501711007,
+    "content_sha256": "530be5f9ef0ed4f22f5440f52884bc59d08bf9010f1a825c7efb5dcc6d800916"
+   }
+  ]
+ },
+ {
+  "question": "What does the author conclude?",
+  "results": [
+   {
+    "file": "chunk_038_sroto_notes.md",
+    "chapter": "sroto_notes",
+    "page_range": [
+     196,
+     196
+    ],
+    "score": 75.41330523780854,
+    "content_sha256": "b425e7eab0cdc953369fbd28c8eda6cdba239bdff24446a36eddcf187f28f1d2"
+   }
+  ]
+ },
+ {
+  "question": "What does the first chapter or first article of this book cover?",
+  "results": [
+   {
+    "file": "chunk_048_sroto_notes.md",
+    "chapter": "sroto_notes",
+    "page_range": [
+     206,
+     206
+    ],
+    "score": 49.55352600975121,
+    "content_sha256": "ea54f81666d563044262f5c0d4e5ec7ce8de5845c584dbefb3ef3a6fe519acff"
+   },
+   {
+    "file": "chunk_004_The Secret Rituals of the O_T_O.md",
+    "chapter": "The Secret Rituals of the O.T.O.",
+    "page_range": [
+     6,
+     9
+    ],
+    "score": 40.577486738836896,
+    "content_sha256": "2d05f975ae8e399f1a6aad0cb6481c94dafb3790b8a96631da82dec3de4e1a6a"
+   },
+   {
+    "file": "chunk_019_The Secret Rituals of the O_T_O.md",
+    "chapter": "The Secret Rituals of the O.T.O.",
+    "page_range": [
+     85,
+     106
+    ],
+    "score": 28.54011373529426,
+    "content_sha256": "02c8006c863c30ffb53cd84fd647c95fd68c39c4b5da2d6b8d58de3b24eef9d2"
+   }
+  ]
+ },
+ {
+  "question": "Summarise this book in one paragraph.",
+  "results": [
+   {
+    "file": "chunk_004_The Secret Rituals of the O_T_O.md",
+    "chapter": "The Secret Rituals of the O.T.O.",
+    "page_range": [
+     6,
+     9
+    ],
+    "score": 35.13413688206749,
+    "content_sha256": "0f33fbe4e6cea4e51499424258cfef4e169fb2819c98d4ad37e613672166467e"
+   }
+  ]
+ }
+]

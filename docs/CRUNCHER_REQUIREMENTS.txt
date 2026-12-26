@@ -1,0 +1,26 @@
+
+
+
+**The finished edition is read for its shape, and the reader's list is the definition** (task `00409`, 2026-12-25):
+*"Sentence structure, word structure, headings, lists, tables, figures, geometry and layout, proper formatting,
+everything that naturally appears in an ebook format that is highly polished."* The rules live in
+`crates/editorial::edition_shape` — **23** shapes over the reader's four families, plus the space rules measured off
+`docs/base_book.adoc` (**0** double spaces, **0** trailing-whitespace lines, **4** indented lines, **148** blank lines,
+one between every pair of blocks) and the geometry a printed page leaves behind. `--edition-entry NAME | all` runs them
+over the assembled `book.adoc` and writes `edition.tsv`, and **changes nothing**: the vision pass confirms a suspicion
+and the deterministic rule change sits behind that, in the reader's order of 2026-12-24.
+
+**A count is read before it is trusted.** The first writing of the leg returned **2 547** flags over the six live books
+and its samples were the book's own furniture — `:figure-caption: Figure`, `// pages 1-3`, `[verse]` — an ISBN read as
+a broken word, and lines of Rumi read as cut sentences. Four rules took it to **1 353**: the furniture is not prose, a
+hyphen inside a line is hyphenation and not a defect, a paragraph and not a line carries the cut rules, and a caption
+is set in capitals. The reader's own instruction of 2026-12-24 governs how the numbers are judged — *"you did not look
+at the output? The final output is what matters, if it's bad then the assembled book will be bad."*
+
+**The session's own model work is foreground** (reader, 2026-12-26: *"no background task using the model. All
+foreground"*). The main session does the work and waits for the result; **at most one sub-agent** leaves it, in
+sequence and only where its files are disjoint and its local build work overlaps the next step; nothing is fanned out
+into the background, and `Workflow` is not run on a custom model. **Background is left for work with no model in it**
+— the Telegram watcher, a long build or test run. **The exception is the product's own model passes**: the local model
+configured in Cruncher, Gemma and its vision included, reading a page for the book restoration itself, which is the
+pipeline's work and not the session's. The rule is `tasks/_Tasks.md` → *Completing a Task*.

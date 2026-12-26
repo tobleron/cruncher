@@ -1,0 +1,32 @@
+chunk	marks	demotions	printer_runs	splits	credits	spacing	spaces	punctuation	titles
+chunks/00000_Front matter.adoc	4	1	0	2	6	6	0	1	0
+chunks/00001_General Concepts.adoc	0	0	0	0	0	0	0	0	0
+chunks/00002_Frame of Reference.adoc	0	0	0	13	7	7	0	0	0
+chunks/00003_Kinematics and Dynamics.adoc	0	0	0	11	5	5	0	0	0
+chunks/00004_Density and Volume.adoc	0	0	0	1	2	2	0	0	0
+chunks/00005_Conservation Laws.adoc	20	0	0	13	6	6	0	0	0
+chunks/00006_Centripetal Force.adoc	0	0	0	7	7	7	0	0	0
+chunks/00007_Friction.adoc	0	0	0	12	7	7	0	0	0
+chunks/00008_Laws of Motion.adoc	1	0	0	21	15	15	0	1	0
+chunks/00009_Projectile Motion.adoc	0	0	0	5	5	5	0	0	0
+chunks/00010_Torque.adoc	0	0	0	7	1	1	0	0	0
+chunks/00011_Fluid Mechanics.adoc	0	0	0	8	5	5	0	0	0
+chunks/00012_Aerodynamics.adoc	4	0	0	45	17	17	0	0	0
+chunks/00013_Statics and Equilibrium.adoc	0	0	0	5	5	5	0	0	0
+chunks/00014_Pressure.adoc	2	0	0	11	2	2	0	0	0
+chunks/00015_Elasticity.adoc	0	0	0	6	1	1	0	0	0
+chunks/00016_Work and Energy.adoc	0	0	0	0	0	0	0	0	0
+chunks/00017_Mechanical Advantage and Simple Machines.adoc	0	0	0	27	5	5	0	0	0
+chunks/00018_Energy.adoc	4	0	0	14	9	9	0	0	0
+chunks/00019_Thermodynamics.adoc	2	0	0	24	6	6	3	0	0
+chunks/00020_Structure of Matter.adoc	0	0	0	19	7	7	1	0	0
+chunks/00021_Thermodynamics.adoc	1	0	0	22	17	17	0	0	0
+chunks/00022_Temperature.adoc	0	0	0	11	7	7	0	0	0
+chunks/00023_Thermal Expansion.adoc	6	0	0	29	17	17	0	1	0
+chunks/00024_Resonance.adoc	0	0	0	11	1	1	0	0	0
+chunks/00025_Interference.adoc	0	0	0	8	2	2	0	0	0
+chunks/00026_Diffraction.adoc	2	0	0	7	7	7	0	0	0
+chunks/00027_Doppler Effect.adoc	3	0	0	31	9	9	0	1	0
+chunks/00028_Light and Electromagnetism.adoc	0	2	0	17	5	5	0	0	0
+chunks/00029_Electromagnetic Spectrum.adoc	4	0	0	22	1	1	0	0	0
+chunks/00030_Light.adoc	2	0	0	30	14	14	0	0	0

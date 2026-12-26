@@ -1,0 +1,42 @@
+chapter	defect	count	sample	kind
+chunks_adoc/00000_Encyclopedia Britannica.adoc	superscript	0	the base model carries 4 of it	defect
+chunks_adoc/00000_Encyclopedia Britannica.adoc	indentation	0	the base model carries 4 of it	defect
+chunks_adoc/00000_Encyclopedia Britannica.adoc	capitals	0	the base model carries 5 of it	defect
+chunks_adoc/00000_Encyclopedia Britannica.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks_adoc/00000_Encyclopedia Britannica.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks_adoc/00000_Encyclopedia Britannica.adoc	bullets	0	the base model carries 8 of it	no_page_evidence
+chunks_adoc/00000_Encyclopedia Britannica.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks_adoc/00000_Encyclopedia Britannica.adoc	line_breaks	0	the base model carries 50 of it	no_page_evidence
+chunks_adoc/00000_Encyclopedia Britannica.adoc	split_blocks	0	the base model carries 39 of it	no_page_evidence
+chunks_adoc/00000_Encyclopedia Britannica.adoc	links	0	the base model carries 27 of it	no_page_evidence
+chunks_adoc/00001_Encyclopedia Britannica.adoc	capitals	0	the base model carries 5 of it	defect
+chunks_adoc/00001_Encyclopedia Britannica.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks_adoc/00001_Encyclopedia Britannica.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks_adoc/00001_Encyclopedia Britannica.adoc	bullets	0	the base model carries 8 of it	no_page_evidence
+chunks_adoc/00001_Encyclopedia Britannica.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks_adoc/00001_Encyclopedia Britannica.adoc	line_breaks	0	the base model carries 50 of it	no_page_evidence
+chunks_adoc/00001_Encyclopedia Britannica.adoc	links	0	the base model carries 27 of it	no_page_evidence
+chunks_adoc/00002_Articles in This Volume So Signed.adoc	sub_titles	0	the base model carries 8 of it	defect
+chunks_adoc/00002_Articles in This Volume So Signed.adoc	indentation	0	the base model carries 4 of it	defect
+chunks_adoc/00002_Articles in This Volume So Signed.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks_adoc/00002_Articles in This Volume So Signed.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks_adoc/00002_Articles in This Volume So Signed.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks_adoc/00002_Articles in This Volume So Signed.adoc	line_breaks	0	the base model carries 50 of it	no_page_evidence
+chunks_adoc/00003_Encyclopaedia Britannica Eleventh Edition.adoc	sub_titles	0	the base model carries 8 of it	defect
+chunks_adoc/00003_Encyclopaedia Britannica Eleventh Edition.adoc	indentation	0	the base model carries 4 of it	defect
+chunks_adoc/00003_Encyclopaedia Britannica Eleventh Edition.adoc	captions	0	the base model carries 19 of it	defect
+chunks_adoc/00003_Encyclopaedia Britannica Eleventh Edition.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks_adoc/00003_Encyclopaedia Britannica Eleventh Edition.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks_adoc/00003_Encyclopaedia Britannica Eleventh Edition.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks_adoc/00003_Encyclopaedia Britannica Eleventh Edition.adoc	line_breaks	0	the base model carries 50 of it	no_page_evidence
+chunks_adoc/00004_Continental Shelf_continued Fractions.adoc	indentation	0	the base model carries 4 of it	defect
+chunks_adoc/00004_Continental Shelf_continued Fractions.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks_adoc/00004_Continental Shelf_continued Fractions.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks_adoc/00004_Continental Shelf_continued Fractions.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks_adoc/00005_Continued Fractions.adoc	indentation	0	the base model carries 4 of it	defect
+chunks_adoc/00005_Continued Fractions.adoc	captions	0	the base model carries 19 of it	defect
+chunks_adoc/00005_Continued Fractions.adoc	prose_run_unheld	6	Ml Mi U%	defect
+chunks_adoc/00005_Continued Fractions.adoc	underline	0	the base model carries 1 of it	no_page_evidence
+chunks_adoc/00005_Continued Fractions.adoc	line_through	0	the base model carries 1 of it	no_page_evidence
+chunks_adoc/00005_Continued Fractions.adoc	numbered_points	0	the base model carries 2 of it	no_page_evidence
+chunks_adoc/00005_Continued Fractions.adoc	line_breaks	0	the base model carries 50 of it	no_page_evidence

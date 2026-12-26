@@ -1,0 +1,145 @@
+document: David Icke - Alice In Wonderland And The Wtc Disaster.Pdf
+entries:
+- actual_page_count: 6
+  end_page: 6
+  end_pdf_page: 6
+  end_printed_page: null
+  level: 1
+  page_range: 1-6
+  raw_text_available: true
+  start_page: 1
+  start_pdf_page: 1
+  start_printed_page: null
+  summary_available: false
+  summary_page_range_pdf: null
+  summary_page_range_printed: null
+  summary_scope: null
+  title: Alice In Wonderland And The World Trade Center Disaster
+  title_pdf_page: 1
+  title_printed_page: null
+- actual_page_count: 2
+  end_page: 8
+  end_pdf_page: 8
+  end_printed_page: null
+  level: 0
+  page_range: 7-8
+  raw_text_available: true
+  start_page: 7
+  start_pdf_page: 7
+  start_printed_page: null
+  summary_available: false
+  summary_page_range_pdf: null
+  summary_page_range_printed: null
+  summary_scope: null
+  title: Come on, what are we waiting for?
+  title_pdf_page: 7
+  title_printed_page: null
+- actual_page_count: 14
+  end_page: 22
+  end_pdf_page: 22
+  end_printed_page: null
+  level: 2
+  page_range: 9-22
+  raw_text_available: true
+  start_page: 9
+  start_pdf_page: 9
+  start_printed_page: null
+  summary_available: false
+  summary_page_range_pdf: null
+  summary_page_range_printed: null
+  summary_scope: null
+  title: The Biggest Secret - an Interview with David Icke~ Articles by David Icke
+  title_pdf_page: 9
+  title_printed_page: null
+- actual_page_count: 4
+  end_page: 26
+  end_pdf_page: 26
+  end_printed_page: null
+  level: 2
+  page_range: 23-26
+  raw_text_available: true
+  start_page: 23
+  start_pdf_page: 23
+  start_printed_page: null
+  summary_available: false
+  summary_page_range_pdf: null
+  summary_page_range_printed: null
+  summary_scope: null
+  title: Bridge of Love USA
+  title_pdf_page: 23
+  title_printed_page: null
+extraction_quality:
+  checked_pages: 26
+  garbled_pages: []
+  image_only_pages: []
+  low_text_pages: []
+outline_destination_checks:
+  rejected_candidates: []
+  unverified_candidates:
+  - expected_terms:
+    - alice
+    - in
+    - wonderland
+    - world
+    - trade
+    - center
+    - disaster
+    matched_terms:
+    - alice
+    - in
+    - wonderland
+    - world
+    - disaster
+    physical_page: 1
+    title: Alice In Wonderland And The World Trade Center Disaster
+page_numbering:
+  back_matter_detection: explicit PDF outline titles + page-leading headings; no printed-page
+    inference
+  back_matter_page_count: 0
+  back_matter_pdf_pages: []
+  back_matter_start_pdf_page: null
+  back_matter_titles: []
+  content_end_pdf_page: null
+  content_end_source: null
+  content_end_verified: false
+  content_page_count: null
+  content_start_pdf_page: null
+  first_chapter_start_pdf_page: null
+  first_chapter_start_printed_page: null
+  first_chapter_title: null
+  first_chapter_title_pdf_page: null
+  first_chapter_title_printed_page: null
+  front_matter_page_count: null
+  front_matter_pdf_pages: []
+  main_content_page_count: null
+  non_pdf_locations: null
+  original_pdf_page_count: 26
+  page_labels_embedded: false
+  pdf_page_index_base: 1
+  printed_numbering_restarts: null
+  printed_page_count: null
+  printed_page_labels: explicit PDF page labels are preserved; printed numbering is
+    not inferred
+  printed_page_labels_embedded: false
+  printed_page_map: []
+  printed_page_offset: null
+  start_page_end_page_aliases: start_page/end_page are retained; start_pdf_page/end_pdf_page
+    are authoritative for PDFs
+  start_page_end_page_semantics: 1-based physical page positions in the source PDF
+  total_pdf_pages: 26
+  unnumbered_pdf_pages: null
+processed_at: '2026-12-13T19:38:50.643528'
+structure_detection:
+  confidence: outline is primary; supplemental starts need source review
+  method: embedded_outline_supplemented_with_text_and_layout
+  supplemental_candidates:
+  - confidence: text/layout candidate; review against source
+    physical_page: 7
+    title: Come on, what are we waiting for?
+total_pages: 26
+total_pdf_pages: 26
+warnings:
+- Some embedded outline titles were only partially supported by nearby extracted text;
+  review outline_destination_checks.
+- The embedded PDF outline was supplemented with text/layout heading candidates because
+  it may omit sections; review supplemental starts against the source.
